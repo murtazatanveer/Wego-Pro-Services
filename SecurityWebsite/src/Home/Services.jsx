@@ -17,7 +17,7 @@ function Services() {
       <section className="py-20 px-4 md:px-8 bg-gray-50">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 reveal">
-            <p className="text-blue-600 font-semibold tracking-wide mb-2 text-base md:text-lg">
+            <p className="text-blue-600 font-bold tracking-wide mb-2 text-base md:text-2xl ">
               THE SERVICES
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800">

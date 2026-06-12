@@ -1,5 +1,6 @@
 import { useAppContext } from "../Context/AppContext";
 import SkeletonLoader from "./SkeletonLoader";
+
 function About() {
   const { logo, logoImageLoaded, setImageLoaded } = useAppContext();
 
@@ -63,11 +64,12 @@ function About() {
                   className="w-full h-auto object-cover"
                   onLoad={() => setImageLoaded("logoImageLoaded")}
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div>
+                {/* REMOVED: The gradient overlay that was darkening the image */}
+                {/* <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div> */}
               </div>
 
               {/* Experience Badge */}
-              <div className="absolute -top-6 -right-6 bg-linear-to-br from-yellow-400 to-yellow-600 text-white p-6 rounded-2xl shadow-2xl transform rotate-6 hover:rotate-0 transition-all duration-300">
+              <div className="absolute -top-6 -right-6 bg-gradient-to-br from-yellow-400 to-yellow-600 text-white p-6 rounded-2xl shadow-2xl transform rotate-6 hover:rotate-0 transition-all duration-300">
                 <div className="flex flex-col items-center">
                   <span className="text-4xl md:text-5xl font-bold">25+</span>
                   <span className="text-sm md:text-base font-light mt-1">
@@ -77,7 +79,7 @@ function About() {
               </div>
 
               {/* Emergency Call Badge */}
-              <div className="absolute -bottom-6 -left-6 bg-linear-to-br from-blue-600 to-blue-800 text-white p-5 rounded-2xl shadow-2xl transform -rotate-6 hover:rotate-0 transition-all duration-300">
+              <div className="absolute -bottom-6 -left-6 bg-gradient-to-br from-blue-600 to-blue-800 text-white p-5 rounded-2xl shadow-2xl transform -rotate-6 hover:rotate-0 transition-all duration-300">
                 <div className="flex items-center gap-3">
                   <div className="bg-white p-2 rounded-lg">
                     <svg
