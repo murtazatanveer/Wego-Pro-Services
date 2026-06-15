@@ -1,8 +1,10 @@
+import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../Context/AppContext";
 import SkeletonLoader from "./SkeletonLoader";
 
 function About() {
   const { logo, logoImageLoaded, setImageLoaded } = useAppContext();
+  const navigate = useNavigate();
 
   return (
     <>
@@ -43,7 +45,12 @@ function About() {
                   remain competitive within a very fast-paced sector.
                 </p>
               </div>
-              <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+              <button
+                onClick={() => {
+                  navigate("/about-us");
+                }}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+              >
                 Learn More About Us
               </button>
             </div>
@@ -54,7 +61,7 @@ function About() {
                 <SkeletonLoader className="w-full h-96 rounded-2xl" />
               )}
               <div
-                className={`relative rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-500 hover:scale-105 ${
+                className={`relative rounded-2xl overflow-hidden ${
                   logoImageLoaded ? "block" : "hidden"
                 }`}
               >
@@ -64,26 +71,29 @@ function About() {
                   className="w-full h-auto object-cover"
                   onLoad={() => setImageLoaded("logoImageLoaded")}
                 />
-                {/* REMOVED: The gradient overlay that was darkening the image */}
-                {/* <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div> */}
               </div>
 
-              {/* Experience Badge */}
-              <div className="absolute -top-6 -right-6 bg-gradient-to-br from-yellow-400 to-yellow-600 text-white p-6 rounded-2xl shadow-2xl transform rotate-6 hover:rotate-0 transition-all duration-300">
-                <div className="flex flex-col items-center">
-                  <span className="text-4xl md:text-5xl font-bold">25+</span>
-                  <span className="text-sm md:text-base font-light mt-1">
+              {/* Experience Badge - Reduced size on mobile */}
+              <div className="absolute -top-4 -right-4 md:-top-6 md:-right-6 bg-gradient-to-br from-yellow-400 to-yellow-600 text-white rounded-2xl shadow-2xl transform rotate-6 hover:rotate-0 transition-all duration-300">
+                <div className="flex flex-col items-center p-3 md:p-6">
+                  <span className="text-2xl md:text-4xl lg:text-5xl font-bold">
+                    5+
+                  </span>
+                  <span className="text-xs md:text-sm lg:text-base font-light mt-0.5 md:mt-1">
                     Years of Experience
                   </span>
                 </div>
               </div>
 
-              {/* Emergency Call Badge */}
-              <div className="absolute -bottom-6 -left-6 bg-gradient-to-br from-blue-600 to-blue-800 text-white p-5 rounded-2xl shadow-2xl transform -rotate-6 hover:rotate-0 transition-all duration-300">
-                <div className="flex items-center gap-3">
-                  <div className="bg-white p-2 rounded-lg">
+              {/* Emergency Call Badge - Reduced size on mobile */}
+              <a
+                href="tel:447424370084"
+                className="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 bg-gradient-to-br from-blue-600 to-blue-800 text-white rounded-2xl shadow-2xl transform -rotate-6 hover:rotate-0 transition-all duration-300"
+              >
+                <div className="flex items-center gap-2 md:gap-3 p-3 md:p-5">
+                  <div className="bg-white p-1.5 md:p-2 rounded-lg">
                     <svg
-                      className="w-6 h-6 text-blue-600"
+                      className="w-4 h-4 md:w-6 md:h-6 text-blue-600"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -97,15 +107,15 @@ function About() {
                     </svg>
                   </div>
                   <div>
-                    <span className="text-xs font-medium">
-                      Emergency Call 24/7
+                    <span className="text-[10px] md:text-xs font-medium">
+                      Call Us 24/7
                     </span>
-                    <span className="text-lg md:text-xl font-bold block">
-                      0330 056 2268
+                    <span className="text-sm md:text-lg lg:text-xl font-bold block">
+                      +44 7424 370084
                     </span>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>

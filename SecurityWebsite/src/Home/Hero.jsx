@@ -1,7 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../Context/AppContext";
 import SkeletonLoader from "./SkeletonLoader";
 
 function Hero() {
+  const navigate = useNavigate();
   const { homePageImg, heroImageLoaded, setImageLoaded } = useAppContext();
 
   return (
@@ -34,10 +36,20 @@ function Hero() {
               People, Property, and Peace of Mind.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
-                Get Free Consultation
+              <button
+                onClick={() => {
+                  navigate("/services");
+                }}
+                className=" cursor-pointer bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+              >
+                View All Services
               </button>
-              <button className="border-2 border-white hover:bg-white hover:text-gray-900 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300">
+              <button
+                onClick={() => {
+                  navigate("/contact-us");
+                }}
+                className=" cursor-pointer border-2 border-white hover:bg-white hover:text-gray-900 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300"
+              >
                 Contact Us
               </button>
             </div>

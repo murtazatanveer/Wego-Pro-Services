@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import membership from "./assets/Membership3.png";
 import sia from "./assets/Sia.png";
 import british from "./assets/British.png";
@@ -115,27 +115,6 @@ function Membership() {
   const handleImageLoad = (id) => {
     setImageLoaded((prev) => ({ ...prev, [id]: true }));
   };
-
-  // Scroll animation observer
-  useEffect(() => {
-    const handleScroll = () => {
-      const reveals = document.querySelectorAll(".reveal");
-      reveals.forEach((element) => {
-        const windowHeight = window.innerHeight;
-        const revealTop = element.getBoundingClientRect().top;
-        const revealPoint = 150;
-
-        if (revealTop < windowHeight - revealPoint) {
-          element.classList.add("active");
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <main className="bg-gray-50">

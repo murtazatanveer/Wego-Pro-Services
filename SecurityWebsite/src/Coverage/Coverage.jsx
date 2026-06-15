@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import coverage from "./assets/Coverage.png";
+import { useNavigate } from "react-router-dom";
 
 function Coverage() {
   const [coverageLoaded, setCoverageLoaded] = useState(false);
-
+  const navigate = useNavigate();
   // Cities data organized by region
   const citiesByRegion = {
     "North West": [
@@ -89,27 +90,6 @@ function Coverage() {
       description: "Trusted businesses",
     },
   ];
-
-  // Scroll animation observer
-  useEffect(() => {
-    const handleScroll = () => {
-      const reveals = document.querySelectorAll(".reveal");
-      reveals.forEach((element) => {
-        const windowHeight = window.innerHeight;
-        const revealTop = element.getBoundingClientRect().top;
-        const revealPoint = 150;
-
-        if (revealTop < windowHeight - revealPoint) {
-          element.classList.add("active");
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <main className="bg-gray-50">
@@ -266,7 +246,10 @@ function Coverage() {
             {allCities.map((city, index) => (
               <div
                 key={city}
-                className={`group relative bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 overflow-hidden reveal`}
+                onClick={() => {
+                  navigate("/services");
+                }}
+                className={` cursor-pointer group relative bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 overflow-hidden reveal`}
                 style={{ transitionDelay: `${(index % 10) * 50}ms` }}
               >
                 <div className="p-4 text-center">

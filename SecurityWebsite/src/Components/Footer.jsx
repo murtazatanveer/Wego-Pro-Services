@@ -1,30 +1,43 @@
+import logo from "./assets/DarkLogo.png";
+import companyLogo from "../Context/assets/Logo.png";
+
 function Footer() {
   return (
     <>
-      {" "}
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 py-12 px-4 md:px-8">
-        <div className="container mx-auto max-w-7xl">
+      {/* Footer with Background Image */}
+      <footer
+        className="relative text-gray-300 py-12 px-4 md:px-8 overflow-hidden"
+        style={{
+          backgroundImage: `url(${logo})`,
+          backgroundSize: "contain",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundColor: "#111827",
+        }}
+      >
+        {/* Dark Gradient Overlay for text readability - REDUCED OPACITY */}
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-900/85 via-gray-900/80 to-gray-900/85"></div>
+
+        {/* Content Container */}
+        <div className="relative z-10 container mx-auto max-w-7xl">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Column 1: Logo & About */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-5 h-5 text-white"
-                  >
-                    <path d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" />
-                  </svg>
+              <div className="flex items-center gap-3">
+                {/* Company Logo */}
+                <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg transform transition-transform hover:scale-105 ring-2 ring-blue-400/50 overflow-hidden">
+                  <img
+                    src={companyLogo}
+                    alt="Company Logo"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div>
                   <h2 className="text-white font-bold text-lg leading-tight">
-                    ABC SECURITY
+                    Wego Pro
                     <br />
                     <span className="text-xs font-normal tracking-wider">
-                      SERVICES LIMITED
+                      LTD
                     </span>
                   </h2>
                 </div>
@@ -39,7 +52,7 @@ function Footer() {
                     <a
                       key={social}
                       href="#"
-                      className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110"
+                      className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110 hover:shadow-lg"
                     >
                       <svg
                         className="w-4 h-4 text-white"
@@ -81,7 +94,7 @@ function Footer() {
                   <li key={link}>
                     <a
                       href="#"
-                      className="hover:text-blue-400 transition-colors duration-300"
+                      className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
                     >
                       {link}
                     </a>
@@ -89,8 +102,10 @@ function Footer() {
                 ))}
                 <li>
                   <a
-                    href="#"
-                    className="text-blue-400 hover:text-blue-300 transition-colors duration-300 font-medium"
+                    href="https://www.gov.uk/terrorism-national-emergency"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:text-blue-300 transition-colors duration-300 font-medium hover:translate-x-1 inline-block"
                   >
                     Threat Level
                   </a>
@@ -102,35 +117,66 @@ function Footer() {
             <div>
               <h3 className="text-white font-bold text-lg mb-4">Contact Us</h3>
               <ul className="space-y-2 text-sm">
-                <li className="flex items-center gap-2">
-                  <svg
-                    className="w-4 h-4 text-blue-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                  <span>0330 056 2268, 0745533024 (24hrs)</span>
-                </li>
                 <li>
                   <a
-                    href="mailto:sales@abcsecurityservices.co.uk"
-                    className="hover:text-blue-400 transition-colors"
+                    href="tel:447424370084"
+                    className="flex items-center gap-2 group"
                   >
+                    <svg
+                      className="w-4 h-4 text-blue-400 group-hover:text-blue-300 transition-colors duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      />
+                    </svg>
+                    <span>+44 7424 370084</span>
+                  </a>
+                </li>
+                <li className="group">
+                  <a
+                    href="mailto:sales@abcsecurityservices.co.uk"
+                    className="hover:text-blue-400 transition-colors duration-300 flex items-center gap-2"
+                  >
+                    <svg
+                      className="w-4 h-4 text-blue-400 group-hover:text-blue-300 transition-colors duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
+                    </svg>
                     sales@abcsecurityservices.co.uk
                   </a>
                 </li>
-                <li>
+                <li className="group">
                   <a
                     href="mailto:info@abcsecurityservices.co.uk"
-                    className="hover:text-blue-400 transition-colors"
+                    className="hover:text-blue-400 transition-colors duration-300 flex items-center gap-2"
                   >
+                    <svg
+                      className="w-4 h-4 text-blue-400 group-hover:text-blue-300 transition-colors duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
+                    </svg>
                     info@abcsecurityservices.co.uk
                   </a>
                 </li>
@@ -143,9 +189,9 @@ function Footer() {
                 Office Locations
               </h3>
               <ul className="space-y-3 text-sm">
-                <li className="flex gap-2">
+                <li className="flex gap-2 group">
                   <svg
-                    className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"
+                    className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0 group-hover:text-yellow-400 transition-colors duration-300"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -182,4 +228,5 @@ function Footer() {
     </>
   );
 }
+
 export default Footer;

@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { useAppContext } from "../Context/AppContext";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 function Header() {
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
-  const { isMenuOpen, setMenuOpen } = useAppContext();
+  const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
+  const { isMenuOpen, setMenuOpen, logo, logoImageLoaded, setImageLoaded } =
+    useAppContext();
+  const location = useLocation();
 
   const getPath = (itemName) => {
     switch (itemName) {
@@ -21,6 +24,37 @@ function Header() {
     }
   };
 
+  // Function to check if a link is active
+  const isActive = (path) => {
+    return location.pathname === path;
+  };
+
+  // Function to check if About Us dropdown is active
+  const isAboutActive = () => {
+    return (
+      location.pathname === "/about-us" ||
+      location.pathname === "/accreditation-and-membership"
+    );
+  };
+
+  // Function to check if Services dropdown is active
+  const isServicesActive = () => {
+    return (
+      location.pathname === "/services/construction-security" ||
+      location.pathname === "/services/cleaning-services" ||
+      location.pathname === "/services/event-security" ||
+      location.pathname === "/services/gate-house-security" ||
+      location.pathname === "/services/reception-and-concierge" ||
+      location.pathname === "/services/eviction-and-bailiffs" ||
+      location.pathname === "/services/waking-watch-fire-marshals" ||
+      location.pathname === "/services/meter-reading" ||
+      location.pathname === "/services/theatres-halls-security" ||
+      location.pathname === "/services/cctv-solar-tower" ||
+      location.pathname === "/services/healthcare-security" ||
+      location.pathname === "/services/school-college-security"
+    );
+  };
+
   // Function to toggle menu
   const toggleMenu = () => {
     setMenuOpen(!isMenuOpen);
@@ -34,6 +68,13 @@ function Header() {
   // Function to toggle About Us dropdown on click
   const toggleAboutDropdown = () => {
     setIsAboutDropdownOpen(!isAboutDropdownOpen);
+    setIsServicesDropdownOpen(false);
+  };
+
+  // Function to toggle Services dropdown on click
+  const toggleServicesDropdown = () => {
+    setIsServicesDropdownOpen(!isServicesDropdownOpen);
+    setIsAboutDropdownOpen(false);
   };
 
   // Function to close About Us dropdown
@@ -41,34 +82,68 @@ function Header() {
     setIsAboutDropdownOpen(false);
   };
 
+  // Function to close Services dropdown
+  const closeServicesDropdown = () => {
+    setIsServicesDropdownOpen(false);
+  };
+
+  // Services list items with their paths
+  const servicesList = [
+    { name: "Construction Security", path: "/services/construction-security" },
+    { name: "Cleaning Services", path: "/services/cleaning-services" },
+    { name: "Event Security", path: "/services/event-security" },
+    { name: "Gate House Security", path: "/services/gate-house-security" },
+    {
+      name: "Reception and Concierge",
+      path: "/services/reception-and-concierge",
+    },
+    { name: "Eviction and Bailiffs", path: "/services/eviction-and-bailiffs" },
+    {
+      name: "Waking Watch/Fire Marshals",
+      path: "/services/waking-watch-fire-marshals",
+    },
+    { name: "Meter Reading for Properties", path: "/services/meter-reading" },
+    {
+      name: "Theatres and Halls Security",
+      path: "/services/theatres-halls-security",
+    },
+    { name: "CCTV Solar Tower", path: "/services/cctv-solar-tower" },
+    { name: "Healthcare Security", path: "/services/healthcare-security" },
+    {
+      name: "School and College Security",
+      path: "/services/school-college-security",
+    },
+  ];
+
   return (
     <>
       <header className="w-full bg-gray-900/90 backdrop-blur-sm py-4 relative z-10">
         <div className="container mx-auto px-4 md:px-8">
           {/* Mobile View: Logo and Hamburger centered vertically */}
           <div className="flex flex-col items-center gap-4 md:hidden">
-            {/* Logo - Centered */}
+            {/* Logo - Centered with Image from Context */}
             <Link
               to="/home"
               className="flex items-center gap-3"
               onClick={closeMenu}
             >
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center shadow-lg transform transition-transform hover:scale-105 ring-2 ring-blue-400/50">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="w-6 h-6 text-white"
-                >
-                  <path d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" />
-                </svg>
-              </div>
+              {!logoImageLoaded && (
+                <div className="w-12 h-12 rounded-full animate-pulse bg-gray-600"></div>
+              )}
+              <img
+                src={logo}
+                alt="Wego Pro Logo"
+                className={`w-12 h-12 object-cover rounded-full shadow-lg transform transition-transform hover:scale-105 ring-2 ring-blue-400/50 transition-opacity duration-500 ${
+                  logoImageLoaded ? "opacity-100" : "opacity-0"
+                }`}
+                onLoad={() => setImageLoaded("logoImageLoaded")}
+              />
               <div>
                 <h1 className="text-white font-bold text-lg leading-tight">
-                  ABC SECURITY
+                  Wego Pro
                   <br />
                   <span className="text-xs font-normal text-blue-300 tracking-wider">
-                    SERVICES LIMITED
+                    LTD
                   </span>
                 </h1>
               </div>
@@ -107,28 +182,29 @@ function Header() {
 
           {/* Desktop View: Logo and Contact Info side by side */}
           <div className="hidden md:flex flex-row items-center justify-between gap-4">
-            {/* Logo */}
+            {/* Logo with Image from Context */}
             <Link
               to="/home"
               className="flex items-center gap-3"
               onClick={closeMenu}
             >
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center shadow-lg transform transition-transform hover:scale-105 ring-2 ring-blue-400/50">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="w-6 h-6 text-white"
-                >
-                  <path d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" />
-                </svg>
-              </div>
+              {!logoImageLoaded && (
+                <div className="w-12 h-12 rounded-full animate-pulse bg-gray-600"></div>
+              )}
+              <img
+                src={logo}
+                alt="Wego Pro Logo"
+                className={`w-12 h-12 object-cover rounded-full shadow-lg transform transition-transform hover:scale-105 ring-2 ring-blue-400/50 transition-opacity duration-500 ${
+                  logoImageLoaded ? "opacity-100" : "opacity-0"
+                }`}
+                onLoad={() => setImageLoaded("logoImageLoaded")}
+              />
               <div>
                 <h1 className="text-white font-bold text-lg leading-tight">
-                  ABC SECURITY
+                  Wego Pro
                   <br />
                   <span className="text-xs font-normal text-blue-300 tracking-wider">
-                    SERVICES LIMITED
+                    LTD
                   </span>
                 </h1>
               </div>
@@ -137,7 +213,10 @@ function Header() {
             {/* Contact Info Desktop */}
             <div className="flex items-center gap-4">
               {/* Email Card */}
-              <div className="group relative overflow-hidden bg-white/10 backdrop-blur-md rounded-2xl px-5 py-2.5 border border-white/20 hover:border-blue-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20">
+              <a
+                href="mailto:sales@abcsecurityservices.co.uk"
+                className=" cursor-pointer group relative overflow-hidden bg-white/10 backdrop-blur-md rounded-2xl px-5 py-2.5 border border-white/20 hover:border-blue-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
+              >
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-md">
                     <svg
@@ -164,10 +243,13 @@ function Header() {
                   </div>
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 via-blue-600/0 to-blue-600/20 group-hover:translate-x-full transition-transform duration-500"></div>
-              </div>
+              </a>
 
               {/* Phone Card */}
-              <div className="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl px-5 py-2.5 shadow-lg hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300">
+              <a
+                href="tel:447424370084"
+                className=" cursor-pointer group relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl px-5 py-2.5 shadow-lg hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300"
+              >
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
                     <svg
@@ -186,15 +268,15 @@ function Header() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[10px] text-blue-200 font-semibold uppercase tracking-wider">
-                      24/7 Emergency
+                      24/7 Available
                     </span>
                     <span className="text-white text-base font-bold tracking-wide">
-                      0330 056 2268
+                      +44 7424 370084
                     </span>
                   </div>
                 </div>
                 <div className="absolute inset-0 rounded-2xl animate-ping-slow opacity-30 bg-blue-400"></div>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -209,20 +291,27 @@ function Header() {
               <nav className="flex flex-col md:flex-row items-center gap-2 md:gap-1 w-full md:w-auto">
                 <Link
                   to="/home"
-                  className="relative group px-4 py-2 text-gray-300 hover:text-white font-medium transition-all duration-300 rounded-lg hover:bg-white/10 w-full md:w-auto text-center"
+                  className={`relative group px-4 py-2 font-medium transition-all duration-300 rounded-lg w-full md:w-auto text-center cursor-pointer ${
+                    isActive("/home")
+                      ? "text-white bg-white/10"
+                      : "text-gray-300 hover:text-white hover:bg-white/10"
+                  }`}
                   onClick={closeMenu}
                 >
                   <span className="relative z-10">Home</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 via-blue-600/0 to-blue-600/0 group-hover:from-blue-600/20 group-hover:via-blue-500/20 group-hover:to-blue-600/20 rounded-lg transition-all duration-500"></div>
-                  <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
                   <span className="absolute inset-0 opacity-0 group-hover:opacity-100 blur-md bg-blue-500/20 rounded-lg transition-opacity duration-300"></span>
                 </Link>
 
-                {/* About Us with Click Dropdown - No hover, only click */}
+                {/* About Us with Click Dropdown */}
                 <div className="relative w-full md:w-auto">
                   <button
                     onClick={toggleAboutDropdown}
-                    className="relative group px-4 py-2 text-gray-300 hover:text-white font-medium transition-all duration-300 rounded-lg hover:bg-white/10 inline-flex items-center justify-center gap-1 w-full md:w-auto"
+                    className={`relative group px-4 py-2 font-medium transition-all duration-300 rounded-lg hover:bg-white/10 inline-flex items-center justify-center gap-1 w-full md:w-auto cursor-pointer ${
+                      isAboutActive()
+                        ? "text-white bg-white/10"
+                        : "text-gray-300 hover:text-white"
+                    }`}
                   >
                     <span className="relative z-10">About Us</span>
                     <svg
@@ -241,16 +330,19 @@ function Header() {
                       />
                     </svg>
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 via-blue-600/0 to-blue-600/0 group-hover:from-blue-600/20 group-hover:via-blue-500/20 group-hover:to-blue-600/20 rounded-lg transition-all duration-500"></div>
-                    <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
                     <span className="absolute inset-0 opacity-0 group-hover:opacity-100 blur-md bg-blue-500/20 rounded-lg transition-opacity duration-300"></span>
                   </button>
 
-                  {/* Dropdown Menu - Opens only on click */}
+                  {/* About Dropdown Menu */}
                   {isAboutDropdownOpen && (
                     <div className="md:absolute top-full left-0 mt-2 w-full md:w-64 bg-gray-900/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/10 overflow-hidden z-50">
                       <Link
                         to="/about-us"
-                        className="flex items-center gap-3 px-4 py-3 text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group"
+                        className={`flex items-center gap-3 px-4 py-3 transition-all duration-200 group cursor-pointer ${
+                          isActive("/about-us")
+                            ? "text-white bg-white/15"
+                            : "text-gray-300 hover:text-white hover:bg-white/10"
+                        }`}
                         onClick={() => {
                           closeMenu();
                           closeAboutDropdown();
@@ -283,7 +375,11 @@ function Header() {
 
                       <Link
                         to="/accreditation-and-membership"
-                        className="flex items-center gap-3 px-4 py-3 text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group"
+                        className={`flex items-center gap-3 px-4 py-3 transition-all duration-200 group cursor-pointer ${
+                          isActive("/accreditation-and-membership")
+                            ? "text-white bg-white/15"
+                            : "text-gray-300 hover:text-white hover:bg-white/10"
+                        }`}
                         onClick={() => {
                           closeMenu();
                           closeAboutDropdown();
@@ -317,22 +413,102 @@ function Header() {
                   )}
                 </div>
 
-                {/* Other Navigation Links */}
-                {["Social Values", "Services", "Coverage", "Contact Us"].map(
-                  (item) => (
-                    <Link
-                      key={item}
-                      to={getPath(item)}
-                      className="relative group px-4 py-2 text-gray-300 hover:text-white font-medium transition-all duration-300 rounded-lg hover:bg-white/10 w-full md:w-auto text-center"
-                      onClick={closeMenu}
+                {/* Services with Click Dropdown */}
+                <div className="relative w-full md:w-auto">
+                  <button
+                    onClick={toggleServicesDropdown}
+                    className={`relative group px-4 py-2 font-medium transition-all duration-300 rounded-lg hover:bg-white/10 inline-flex items-center justify-center gap-1 w-full md:w-auto cursor-pointer ${
+                      isServicesActive()
+                        ? "text-white bg-white/10"
+                        : "text-gray-300 hover:text-white"
+                    }`}
+                  >
+                    <span className="relative z-10">Services</span>
+                    <svg
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        isServicesDropdownOpen ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
                     >
-                      <span className="relative z-10">{item}</span>
-                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 via-blue-600/0 to-blue-600/0 group-hover:from-blue-600/20 group-hover:via-blue-500/20 group-hover:to-blue-600/20 rounded-lg transition-all duration-500"></div>
-                      <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
-                      <span className="absolute inset-0 opacity-0 group-hover:opacity-100 blur-md bg-blue-500/20 rounded-lg transition-opacity duration-300"></span>
-                    </Link>
-                  ),
-                )}
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 via-blue-600/0 to-blue-600/0 group-hover:from-blue-600/20 group-hover:via-blue-500/20 group-hover:to-blue-600/20 rounded-lg transition-all duration-500"></div>
+                    <span className="absolute inset-0 opacity-0 group-hover:opacity-100 blur-md bg-blue-500/20 rounded-lg transition-opacity duration-300"></span>
+                  </button>
+
+                  {/* Services Dropdown Menu */}
+                  {isServicesDropdownOpen && (
+                    <div className="md:absolute top-full left-0 mt-2 w-full md:w-[500px] lg:w-[600px] bg-gray-900/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/10 overflow-hidden z-50">
+                      <div className="p-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                          {servicesList.map((service, index) => (
+                            <Link
+                              key={index}
+                              to={service.path}
+                              className={`flex items-center gap-3 px-3 py-2 transition-all duration-200 rounded-lg group cursor-pointer ${
+                                isActive(service.path)
+                                  ? "text-white bg-blue-600/30"
+                                  : "text-gray-300 hover:text-white hover:bg-white/10"
+                              }`}
+                              onClick={() => {
+                                closeMenu();
+                                closeServicesDropdown();
+                              }}
+                            >
+                              <div
+                                className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors duration-200 ${
+                                  isActive(service.path)
+                                    ? "bg-blue-500"
+                                    : "bg-blue-600/20 group-hover:bg-blue-600/40"
+                                }`}
+                              >
+                                <svg
+                                  className="w-3 h-3 text-blue-400"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                  />
+                                </svg>
+                              </div>
+                              <span className="text-sm">{service.name}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Other Navigation Links */}
+                {["Social Values", "Coverage", "Contact Us"].map((item) => (
+                  <Link
+                    key={item}
+                    to={getPath(item)}
+                    className={`relative group px-4 py-2 font-medium transition-all duration-300 rounded-lg w-full md:w-auto text-center cursor-pointer ${
+                      isActive(getPath(item))
+                        ? "text-white bg-white/10"
+                        : "text-gray-300 hover:text-white hover:bg-white/10"
+                    }`}
+                    onClick={closeMenu}
+                  >
+                    <span className="relative z-10">{item}</span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 via-blue-600/0 to-blue-600/0 group-hover:from-blue-600/20 group-hover:via-blue-500/20 group-hover:to-blue-600/20 rounded-lg transition-all duration-500"></div>
+                    <span className="absolute inset-0 opacity-0 group-hover:opacity-100 blur-md bg-blue-500/20 rounded-lg transition-opacity duration-300"></span>
+                  </Link>
+                ))}
               </nav>
 
               {/* Social Links */}
@@ -362,7 +538,7 @@ function Header() {
                   <a
                     key={social.name}
                     href="#"
-                    className={`group relative w-9 h-9 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center ${social.color} transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-blue-500/30 border border-white/20`}
+                    className={`group relative w-9 h-9 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center ${social.color} transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-blue-500/30 border border-white/20 cursor-pointer`}
                   >
                     <svg
                       className="w-4 h-4 text-white transition-transform duration-300 group-hover:scale-110"

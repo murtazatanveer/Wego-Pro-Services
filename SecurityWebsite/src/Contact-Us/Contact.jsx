@@ -1,53 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import contact from "./assets/Contact.png";
+import ContactForm from "../Components/ContactForm";
 
 function Contact() {
   const [contactLoaded, setContactLoaded] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    date: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  // Handle form input changes
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  // Handle form submission
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4500);
-  };
-
-  // Scroll animation observer
-  useEffect(() => {
-    const handleScroll = () => {
-      const reveals = document.querySelectorAll(".reveal");
-      reveals.forEach((element) => {
-        const windowHeight = window.innerHeight;
-        const revealTop = element.getBoundingClientRect().top;
-        const revealPoint = 150;
-
-        if (revealTop < windowHeight - revealPoint) {
-          element.classList.add("active");
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Contact information cards
   const contactInfo = [
@@ -85,20 +41,21 @@ function Contact() {
 
   return (
     <main className="bg-gray-50">
-      {/* Hero Section */}
-      <div className="relative h-80 md:h-96 lg:h-[450px] overflow-hidden">
+      {/* Hero Section - Full Image Display */}
+      <div className="relative h-auto md:h-[500px] lg:h-[600px] w-full overflow-hidden">
         {/* Skeleton Loader */}
         {!contactLoaded && (
           <div className="absolute inset-0 w-full h-full animate-pulse bg-gray-300"></div>
         )}
 
-        {/* Hero Image */}
+        {/* Hero Image - Full image without cropping */}
         <img
           src={contact}
           alt="Contact Us"
-          className={`w-full h-full object-cover transform scale-105 animate-slow-zoom transition-opacity duration-500 ${
+          className={`w-full h-full object-contain md:object-cover transition-opacity duration-500 ${
             contactLoaded ? "opacity-100" : "opacity-0"
           }`}
+          style={{ objectPosition: "center" }}
           onLoad={() => setContactLoaded(true)}
         />
 
@@ -149,7 +106,7 @@ function Contact() {
             {contactInfo.map((item, index) => (
               <div
                 key={index}
-                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal animation-delay-${index * 100}`}
+                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal`}
               >
                 {/* Animated background gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -222,88 +179,7 @@ function Contact() {
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Contact Form */}
-            <div className="reveal">
-              <div className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
-                <h3 className="text-2xl font-bold text-gray-800 mb-2">
-                  Contact Us
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  Fill out the form, and we'll respond to your inquiry as soon
-                  as possible.
-                </p>
-
-                {submitted && (
-                  <div className="mb-4 p-3 bg-green-100 text-green-700 rounded-lg text-center animate-fade-in-up">
-                    Thank you for contacting ABC Security Services. We will
-                    review your request and respond as soon as possible.
-                  </div>
-                )}
-
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Your Name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                    />
-                  </div>
-
-                  <div>
-                    <input
-                      type="tel"
-                      name="phone"
-                      placeholder="Your Phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                    />
-                    <input
-                      type="date"
-                      name="date"
-                      value={formData.date}
-                      onChange={handleChange}
-                      className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                    />
-                  </div>
-
-                  <div>
-                    <textarea
-                      name="message"
-                      placeholder="Your Message"
-                      rows="5"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"
-                    ></textarea>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-md uppercase tracking-wider"
-                  >
-                    Send Message
-                  </button>
-                </form>
-              </div>
-            </div>
+            <ContactForm />
 
             {/* Emergency Support Column */}
             <div
@@ -311,7 +187,10 @@ function Contact() {
               style={{ transitionDelay: "200ms" }}
             >
               {/* Emergency Contact Card */}
-              <div className="bg-gradient-to-r from-red-600 to-red-700 rounded-2xl p-6 text-center shadow-lg transform hover:scale-102 transition-all duration-500">
+              <a
+                href="tel:447424370084"
+                className="block bg-gradient-to-r from-red-600 to-red-700 rounded-2xl p-6 text-center shadow-lg transform hover:scale-102 transition-all duration-500 hover:shadow-xl cursor-pointer"
+              >
                 <div className="text-4xl mb-3">🚨</div>
                 <h3 className="text-xl font-bold text-white mb-2">
                   24/7 Emergency Support
@@ -319,11 +198,13 @@ function Contact() {
                 <p className="text-red-100 text-sm mb-3">
                   Available around the clock for urgent matters
                 </p>
-                <div className="text-2xl font-bold text-white">07453530324</div>
+                <div className="text-2xl font-bold text-white">
+                  +44 7424 370084
+                </div>
                 <p className="text-red-100 text-xs mt-2">
                   Immediate response for emergencies
                 </p>
-              </div>
+              </a>
 
               {/* Business Hours */}
               <div className="bg-white rounded-2xl p-6 shadow-lg">
@@ -368,7 +249,7 @@ function Contact() {
             <div className="bg-gray-100 rounded-2xl overflow-hidden shadow-lg">
               <div className="h-96 w-full">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3299.958113627155!2d73.24048347412833!3d34.198546609993656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38de304446d9297f%3A0xe744bea4e9033b92!2sCOMSATS%20University%20Islamabad%20-%20Abbottabad%20Campus!5e0!3m2!1sen!2s!4v1781144411945!5m2!1sen!2s"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d589.5320588487874!2d-4.124999968150148!3d55.87357055228882!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4888421b992c6551%3A0x7c669d8a7f54d4bc!2s22%20Balcurvie%20Rd%2C%20Glasgow%20G34%209QJ%2C%20UK!5e0!3m2!1sen!2s!4v1781450713975!5m2!1sen!2s"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}

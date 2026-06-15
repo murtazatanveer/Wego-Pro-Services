@@ -1,7 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../Context/AppContext";
 import SkeletonLoader from "../Home/SkeletonLoader";
 function GuardBanner() {
   const { guardLoaded, guard, setImageLoaded } = useAppContext();
+  const navigate = useNavigate();
 
   return (
     <>
@@ -35,8 +37,11 @@ function GuardBanner() {
         <div className="relative container mx-auto px-4 md:px-8">
           <div className="max-w-4xl mx-auto">
             {/* 24/7 Service Badge - Floating Animation */}
-            <div className="flex justify-center mb-8 animate-bounce-slow">
-              <div className="bg-linear-to-r from-blue-600 to-blue-800 text-white px-6 py-3 rounded-full inline-flex items-center gap-3 shadow-2xl">
+            <a
+              href="tel:447424370084"
+              className="flex justify-center mb-8 animate-bounce-slow"
+            >
+              <div className="bg-linear-to-r from-blue-600 to-blue-800 text-white px-3 py-3 rounded-full inline-flex items-center gap-3 shadow-2xl">
                 <svg
                   className="w-6 h-6 animate-pulse"
                   fill="none"
@@ -50,11 +55,13 @@ function GuardBanner() {
                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
-                <span className="font-semibold">On-Call Service 24/7</span>
-                <span className="text-2xl font-bold tracking-wider">|</span>
-                <span className="text-2xl font-bold">0330 056 2268</span>
+                <span className=" text-[13px] font-semibold">
+                  On-Call Service 24/7
+                </span>
+                <span className="font-bold tracking-wider">|</span>
+                <span className="font-bold">+44 7424 370084</span>
               </div>
-            </div>
+            </a>
 
             {/* Main Title with Animation */}
             <div className="text-center reveal">
@@ -73,7 +80,12 @@ function GuardBanner() {
 
               {/* CTA Buttons with Hover Effects */}
               <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
-                <button className="group relative bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl overflow-hidden">
+                <button
+                  onClick={() => {
+                    navigate("/contact-us");
+                  }}
+                  className="group relative bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl overflow-hidden"
+                >
                   <span className="relative z-10 flex items-center gap-2">
                     Get Started
                     <svg
@@ -93,7 +105,12 @@ function GuardBanner() {
                   <div className="absolute inset-0 bg-linear-to-r from-blue-700 to-blue-800 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                 </button>
 
-                <button className="group border-2 border-white hover:bg-white text-white hover:text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105">
+                <button
+                  onClick={() => {
+                    navigate("/about-us");
+                  }}
+                  className="group border-2 border-white hover:bg-white text-white hover:text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105"
+                >
                   Learn More
                 </button>
               </div>

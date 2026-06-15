@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import about from "./assets/About.png";
 import logo from "./assets/Logo.png";
 import vision from "./assets/Vision.png";
 import clients from "./assets/Clients.png";
+import ServicesContact from "../Components/ServicesContact";
 
 function AboutPage() {
   const [aboutLoaded, setAboutLoaded] = useState(false);
@@ -10,28 +11,6 @@ function AboutPage() {
   const [visionLoaded, setVisionLoaded] = useState(false);
   const [clientsLoaded, setClientsLoaded] = useState(false);
   const [activeTab, setActiveTab] = useState("mission");
-
-  // Scroll animation observer
-  useEffect(() => {
-    const handleScroll = () => {
-      const reveals = document.querySelectorAll(".reveal");
-      reveals.forEach((element) => {
-        const windowHeight = window.innerHeight;
-        const revealTop = element.getBoundingClientRect().top;
-        const revealPoint = 150;
-
-        if (revealTop < windowHeight - revealPoint) {
-          element.classList.add("active");
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   // Tab content
   const tabContent = {
     mission: {
@@ -204,7 +183,7 @@ function AboutPage() {
               )}
             </div>
 
-            {/* Image Content - No filters, original as is */}
+            {/* Image Content - No filters, original as is, NO SHADOW */}
             <div className="reveal" style={{ transitionDelay: "200ms" }}>
               <div className="relative">
                 {activeTab === "mission" && (
@@ -215,7 +194,7 @@ function AboutPage() {
                     <img
                       src={tabContent.mission.image}
                       alt={tabContent.mission.imageAlt}
-                      className={`w-full h-auto rounded-2xl shadow-lg transition-opacity duration-500 ${
+                      className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
                         logoLoaded ? "opacity-100" : "opacity-0"
                       }`}
                       style={{ filter: "none", brightness: "1", contrast: "1" }}
@@ -232,7 +211,7 @@ function AboutPage() {
                     <img
                       src={tabContent.vision.image}
                       alt={tabContent.vision.imageAlt}
-                      className={`w-full h-auto rounded-2xl shadow-lg transition-opacity duration-500 ${
+                      className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
                         visionLoaded ? "opacity-100" : "opacity-0"
                       }`}
                       style={{ filter: "none", brightness: "1", contrast: "1" }}
@@ -249,7 +228,7 @@ function AboutPage() {
                     <img
                       src={tabContent.clients.image}
                       alt={tabContent.clients.imageAlt}
-                      className={`w-full h-auto rounded-2xl shadow-lg transition-opacity duration-500 ${
+                      className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
                         clientsLoaded ? "opacity-100" : "opacity-0"
                       }`}
                       style={{ filter: "none", brightness: "1", contrast: "1" }}
@@ -333,36 +312,12 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Call to Action Section */}
-      <section className="py-16 px-4 md:px-8 bg-white">
-        <div className="container mx-auto max-w-4xl text-center">
-          <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-2xl p-8 md:p-12 reveal">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
-              Secure Your Business with Confidence
-            </h2>
-            <p className="text-gray-600 mb-6">
-              Join hundreds of satisfied clients who trust us for their security
-              needs
-            </p>
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2">
-              <span>Contact Us</span>
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
+      <ServicesContact
+        heading={"Secure Your Business with Confidence"}
+        subHeading={
+          "Join hundreds of satisfied clients who trust us for their security needs"
+        }
+      />
     </main>
   );
 }

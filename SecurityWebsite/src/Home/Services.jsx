@@ -1,6 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../Context/AppContext";
 import SkeletonLoader from "./SkeletonLoader";
+
 function Services() {
+  const navigate = useNavigate();
   const {
     constructionLoaded,
     eventLoaded,
@@ -102,7 +105,9 @@ function Services() {
           {/* View All Services Button */}
           <div className="text-center mt-12 reveal">
             <button
-              onClick={() => console.log("Navigate to Services page")}
+              onClick={() => {
+                navigate("/services");
+              }}
               className="group bg-transparent border-2 border-blue-600 hover:bg-blue-600 text-blue-600 hover:text-white px-8 py-3 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2"
             >
               <span>View All Services</span>
