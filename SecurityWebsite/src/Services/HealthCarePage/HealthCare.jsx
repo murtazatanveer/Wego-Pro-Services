@@ -15,37 +15,37 @@ function HealthCare() {
     {
       title: "Expertise in Healthcare Environments",
       description:
-        "We have extensive experience in providing security services to hospitals and healthcare facilities, understanding the unique challenges and requirements of the sector.",
+        "Wego Pro Healthcare Security Services bring extensive experience in hospitals and medical facilities, allowing us to understand and manage the unique risks and operational needs of healthcare environments.",
       icon: "🏥",
     },
     {
       title: "Compassionate and Professional Staff",
       description:
-        "Our security personnel are trained to interact professionally and compassionately with patients, visitors, and healthcare staff.",
+        "Our security personnel are trained to interact with patients, visitors, and healthcare staff in a respectful, calm, and professional manner while maintaining strong security awareness.",
       icon: "🤝",
     },
     {
       title: "24/7 Security Coverage",
       description:
-        "Our security services are available around the clock, providing continuous monitoring and response to any incidents that may arise at any time.",
+        "We provide continuous security coverage around the clock, ensuring immediate response to incidents and maintaining a safe environment at all times.",
       icon: "🕐",
     },
     {
       title: "Collaboration with Healthcare Teams",
       description:
-        "We work closely with hospital administration and medical staff to create integrated security solutions that align with patient care goals and operational needs.",
+        "We work closely with hospital management and medical teams to ensure security measures are aligned with patient care priorities and operational workflows.",
       icon: "👥",
     },
     {
       title: "Compliance with Healthcare Regulations",
       description:
-        "Our services comply with all relevant healthcare regulations and standards, ensuring that patient safety and confidentiality are maintained at all times.",
+        "Our services are delivered in line with healthcare regulations and standards to ensure patient safety, confidentiality, and secure facility operations.",
       icon: "📋",
     },
     {
       title: "Surveillance and Monitoring",
       description:
-        "Our state-of-the-art CCTV systems provide comprehensive surveillance coverage throughout the facility. Continuous monitoring allows for quick detection of any suspicious activity.",
+        "We support comprehensive CCTV monitoring across healthcare facilities to enhance situational awareness and enable fast identification of potential security concerns.",
       icon: "📹",
     },
   ];
@@ -55,25 +55,25 @@ function HealthCare() {
     {
       title: "Tailored Security Solutions",
       description:
-        "We understand that each healthcare facility has its own set of security needs. Our team conducts thorough assessments to develop customized security plans.",
+        "Wego Pro Healthcare Security Services design customized security strategies based on detailed assessments of each healthcare facility to ensure effective protection and operational suitability.",
       icon: "🎯",
     },
     {
       title: "Highly Trained Security Personnel",
       description:
-        "Our security officers are not only trained in security protocols but are also skilled in handling the sensitive nature of healthcare environments.",
+        "Our security officers are trained to operate within sensitive healthcare environments, combining strong security skills with professional conduct and awareness of patient care settings.",
       icon: "👮",
     },
     {
       title: "Access Control",
       description:
-        "Controlling access to sensitive areas is critical in healthcare settings. We implement robust access control measures to regulate entry to restricted zones.",
+        "We implement strict access control systems to regulate entry into restricted and sensitive areas, helping maintain safety and protect patients, staff, and critical facilities.",
       icon: "🔑",
     },
     {
       title: "Surveillance and Monitoring",
       description:
-        "Our state-of-the-art CCTV systems provide comprehensive surveillance coverage throughout the facility, ensuring rapid detection of any suspicious activity.",
+        "We support continuous surveillance through advanced CCTV systems to enhance visibility across healthcare premises and enable quick identification of security concerns.",
       icon: "📷",
     },
   ];
@@ -98,7 +98,7 @@ function HealthCare() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/70"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/60 to-black/70"></div>
 
         {/* Hero Content - Mobile Optimized */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
@@ -117,18 +117,19 @@ function HealthCare() {
 
             {/* Decorative Elements - Hidden on very small screens, visible on tablet+ */}
             <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
               <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
             </div>
 
             {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              At Marvellous Security Services, we are committed to delivering
-              exceptional security solutions tailored specifically for the
-              healthcare sector, including hospitals and similar facilities. Our
+              At Wego Pro Ltd, we are committed to delivering specialized
+              security solutions tailored for the healthcare sector, including
+              hospitals, clinics, and similar medical facilities. Our
               comprehensive approach ensures the safety of patients, staff, and
-              visitors while maintaining a welcoming environment.
+              visitors while maintaining a secure and professional environment
+              throughout the premises.
             </p>
 
             <CallNow />
@@ -152,25 +153,28 @@ function HealthCare() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  At Marvellous Security Services, we recognize that the safety
-                  of patients, staff, and visitors is paramount in healthcare
-                  settings. Our comprehensive services include key holding,
-                  alarm response, bed watch, and manned guarding, ensuring all
-                  your security needs are met with precision.
+                  At Wego Pro Ltd, we recognize that the safety of patients,
+                  staff, and visitors is essential within healthcare
+                  environments. Our healthcare security services include key
+                  holding, alarm response, patient watch, and manned guarding,
+                  ensuring comprehensive protection across medical facilities.
                 </p>
+
                 <p>
-                  What sets us apart is our team of highly trained guards, each
-                  certified and trained through Maybo, renowned for its
-                  excellence in security training. This ensures our personnel
-                  are equipped with the skills and knowledge to handle any
-                  situation professionally and efficiently.
+                  What sets us apart is our team of highly trained security
+                  personnel who are equipped with the skills and awareness
+                  required to operate effectively in sensitive healthcare
+                  settings. They are prepared to manage a wide range of
+                  situations professionally while maintaining a calm and
+                  supportive presence.
                 </p>
+
                 <p>
-                  We prioritize creating a safe and secure environment, allowing
-                  healthcare professionals to focus on patient care with peace
-                  of mind. Trust Marvellous Security Services to provide
-                  vigilant, effective, and reliable protection for your
-                  healthcare facility.
+                  We focus on creating a safe and secure environment that allows
+                  healthcare professionals to concentrate on delivering patient
+                  care with confidence. Wego Pro Ltd provides reliable and
+                  responsive security support designed specifically for
+                  hospitals, clinics, and healthcare facilities.
                 </p>
               </div>
             </div>
@@ -221,7 +225,7 @@ function HealthCare() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Why Choose Marvellous Healthcare Security
+              Why Choose Wego Pro Healthcare Security
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
@@ -263,11 +267,12 @@ function HealthCare() {
 
           <div className="text-center mb-6 sm:mb-10 reveal">
             <p className="text-gray-600 text-sm sm:text-base md:text-lg max-w-3xl mx-auto">
-              At Marvellous Security Services, we are committed to providing
-              effective, professional, and compassionate security solutions for
-              hospitals and healthcare facilities. Our goal is to create a safe
-              environment that allows healthcare providers to focus on
-              delivering high-quality care to their patients.
+              At Wego Pro Ltd, we are committed to providing effective,
+              professional, and compassionate security solutions for hospitals
+              and healthcare facilities. Our goal is to create a safe and
+              controlled environment that allows healthcare professionals to
+              focus on delivering high quality patient care with confidence and
+              peace of mind.
             </p>
           </div>
 

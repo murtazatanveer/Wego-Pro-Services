@@ -15,65 +15,64 @@ function SchoolAndCollege() {
     {
       title: "Expertise in Educational Environments",
       description:
-        "We understand the specific security needs of schools and colleges, offering services that prioritize the safety and well-being of students and staff.",
+        "Wego Pro School and College Security Services understand the unique requirements of educational institutions, delivering safety focused solutions that protect students, staff, and visitors.",
       icon: "🎓",
     },
     {
       title: "Dedicated Security Officers",
       description:
-        "Our team comprises professionals who are not only trained in security protocols but also understand the importance of maintaining a positive and welcoming school atmosphere.",
+        "Our security personnel are trained to maintain a safe and disciplined campus environment while ensuring a respectful and supportive atmosphere for students and staff.",
       icon: "👮",
     },
     {
-      title: "24/7 Protection",
+      title: "24 7 Protection",
       description:
-        "Whether it's regular school hours or after-school events, we provide continuous security coverage to ensure that your campus remains protected at all times.",
+        "We provide continuous security coverage for educational facilities, ensuring protection during school hours, events, and after hours operations.",
       icon: "🕐",
     },
     {
       title: "Collaboration with School Administration",
       description:
-        "We work closely with school administrators to develop security strategies that integrate smoothly with daily operations, ensuring minimal disruption to educational activities.",
+        "We work closely with school and college management to integrate effective security strategies into daily operations without disrupting the learning environment.",
       icon: "🤝",
     },
     {
       title: "Proactive Risk Management",
       description:
-        "We take a proactive approach to security, identifying potential risks before they escalate and implementing measures to prevent incidents from occurring.",
+        "Our approach focuses on identifying and addressing potential security risks early to prevent incidents and maintain a safe campus environment.",
       icon: "⚠️",
     },
     {
       title: "Emergency Preparedness and Response",
       description:
-        "We help schools and colleges develop and implement effective emergency response plans, ensuring that staff and students are prepared for any potential security threats.",
+        "We support institutions in developing and implementing emergency response plans to ensure staff and students are prepared for any critical situation.",
       icon: "🚨",
     },
   ];
 
-  // Approach features
   const approachFeatures = [
     {
       title: "Tailored Security Solutions",
       description:
-        "Every educational institution has different security challenges based on size, location, and student population. We customize our approach to meet your specific needs.",
+        "Wego Pro School and College Security Services design customized security strategies based on the specific needs of each educational institution including size location and student population.",
       icon: "🎯",
     },
     {
       title: "Trained Security Personnel",
       description:
-        "Our highly trained and professional security officers provide a visible deterrent to potential threats while maintaining a welcoming presence on campus.",
+        "Our security officers are trained to maintain a safe and disciplined campus environment while acting as a visible deterrent to potential threats without disrupting daily academic activities.",
       icon: "👨‍🏫",
     },
     {
       title: "Access Control and Visitor Management",
       description:
-        "Maintaining control over who enters and exits your premises is critical to preventing unauthorized access. We implement robust access control systems.",
+        "We implement strict access control and visitor management systems to ensure only authorized individuals can enter the premises while maintaining a safe learning environment.",
       icon: "🔑",
     },
     {
       title: "CCTV Monitoring and Surveillance",
       description:
-        "We provide advanced surveillance solutions, including CCTV monitoring, to keep a close watch on all areas of the school or college campus.",
+        "We provide reliable CCTV monitoring solutions to enhance campus security by ensuring continuous surveillance of key areas and quick detection of unusual activity.",
       icon: "📹",
     },
   ];
@@ -98,7 +97,7 @@ function SchoolAndCollege() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/70"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/60 to-black/70"></div>
 
         {/* Hero Content - Mobile Optimized */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
@@ -106,7 +105,7 @@ function SchoolAndCollege() {
             {/* Badge */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Educational Security Solutions
+                Professional Education Security Services
               </span>
             </div>
 
@@ -117,19 +116,19 @@ function SchoolAndCollege() {
 
             {/* Decorative Elements */}
             <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
               <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
             </div>
 
             {/* Description - REMOVED ON MOBILE */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              At Marvellous Security Services, we specialize in providing
-              comprehensive security solutions tailored specifically for the
-              education sector, including schools and colleges. Understanding
-              the unique needs of educational institutions, our team is
-              dedicated to ensuring a safe and secure environment for students,
-              faculty, and staff.
+              At Wego Pro Ltd, we specialize in providing comprehensive security
+              solutions tailored for the education sector, including schools,
+              colleges, and training institutions. Understanding the unique
+              needs of educational environments, our team is dedicated to
+              ensuring a safe and secure campus for students, teachers, and
+              staff.
             </p>
 
             <CallNow />
@@ -153,19 +152,23 @@ function SchoolAndCollege() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  At Marvellous Security Services, we offer a wide range of
-                  services, including advanced surveillance systems, access
-                  control, emergency response planning, and on-site security
-                  personnel.
+                  At Wego Pro Ltd, we offer a wide range of security solutions
+                  for educational institutions, including advanced surveillance
+                  systems, access control, emergency response planning, and on
+                  site security personnel.
                 </p>
+
                 <p>
-                  Our experienced security professionals are trained to handle
-                  potential threats with efficiency and professionalism,
-                  ensuring peace of mind for your institution.
+                  Our experienced security professionals are trained to manage
+                  potential risks with efficiency and professionalism, ensuring
+                  a safe and controlled environment for students, teachers, and
+                  staff across the campus.
                 </p>
+
                 <p>
-                  Trust us to create a secure learning atmosphere, allowing your
-                  educational community to thrive without concerns for safety.
+                  We aim to create a secure learning environment that allows
+                  educational communities to focus on growth and development
+                  without concerns for safety and security.
                 </p>
               </div>
             </div>

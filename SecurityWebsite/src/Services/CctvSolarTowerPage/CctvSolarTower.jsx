@@ -15,37 +15,37 @@ function CctvSolarTower() {
     {
       title: "Remote Monitoring",
       description:
-        "Our CCTV Solar Towers are equipped with high-definition cameras and advanced surveillance software, allowing for remote monitoring of critical areas in real-time from anywhere in the world.",
+        "Wego Pro CCTV Solar Tower systems provide high definition surveillance with remote access capabilities, enabling real time monitoring of critical areas from any location.",
       icon: "📡",
     },
     {
-      title: "Solar-Powered Operation",
+      title: "Solar Powered Operation",
       description:
-        "Unlike traditional surveillance towers that rely on grid power or generators, our CCTV Solar Towers are powered by solar panels, providing sustainable, eco-friendly security solutions.",
+        "Our CCTV Solar Towers operate using renewable solar energy, offering a sustainable and independent power solution without reliance on grid electricity or fuel based generators.",
       icon: "☀️",
     },
     {
       title: "Rapid Deployment",
       description:
-        "Marvellous Security Services' CCTV Solar Towers are designed for quick and easy deployment, making them ideal for temporary security needs or rapid response situations.",
+        "Wego Pro Ltd CCTV Solar Towers are designed for fast setup and relocation, making them ideal for temporary sites, emergency coverage, and changing security requirements.",
       icon: "⚡",
     },
     {
-      title: "360-Degree Coverage",
+      title: "360 Degree Coverage",
       description:
-        "Each CCTV Solar Tower is equipped with multiple cameras and PTZ (pan-tilt-zoom) functionality, providing comprehensive 360-degree coverage of the surrounding area.",
+        "Each tower is equipped with advanced PTZ cameras providing full area coverage to ensure no blind spots and complete situational awareness.",
       icon: "🔄",
     },
     {
-      title: "Cost-Efficiency",
+      title: "Cost Efficiency",
       description:
-        "With solar-powered operation and rapid deployment capabilities, our CCTV Solar Towers provide cost-effective security solutions without expensive infrastructure or ongoing fuel costs.",
+        "By combining solar power and mobile deployment, our CCTV Solar Towers reduce installation and operational costs while delivering effective security coverage.",
       icon: "💰",
     },
     {
       title: "Reliability and Performance",
       description:
-        "Built to withstand harsh weather conditions, our towers operate reliably in any environment, ensuring continuous surveillance coverage when it matters most.",
+        "Our systems are built to operate reliably in challenging weather and environmental conditions, ensuring consistent surveillance performance at all times.",
       icon: "🔧",
     },
   ];
@@ -55,19 +55,19 @@ function CctvSolarTower() {
     {
       title: "Construction Sites",
       description:
-        "Monitor construction progress, deter theft and vandalism, and ensure site safety with continuous surveillance coverage.",
+        "Wego Pro CCTV Solar Tower systems provide continuous surveillance for construction sites, helping deter theft, vandalism, and unauthorized access while supporting overall site safety.",
       icon: "🏗️",
     },
     {
       title: "Event Security",
       description:
-        "Provide temporary security coverage for outdoor events, festivals, concerts, and exhibitions, enhancing crowd control and safety measures.",
+        "We deliver temporary and flexible surveillance solutions for events such as festivals, concerts, and exhibitions, improving crowd safety and supporting effective security management.",
       icon: "🎪",
     },
     {
       title: "Remote Locations",
       description:
-        "Protect remote and off-grid sites such as agricultural fields, utility installations, and rural properties with reliable surveillance solutions.",
+        "Our CCTV Solar Towers protect remote and off grid locations including agricultural land, utility sites, and rural properties by providing reliable and independent security monitoring.",
       icon: "🏔️",
     },
   ];
@@ -100,7 +100,7 @@ function CctvSolarTower() {
             {/* Badge - Slightly larger on mobile */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Solar-Powered Surveillance
+                Continuous Solar CCTV Protection
               </span>
             </div>
 
@@ -118,12 +118,12 @@ function CctvSolarTower() {
 
             {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Marvellous Security Services offers cutting-edge CCTV Solar Tower
-              solutions designed to provide mobile surveillance capabilities for
-              a wide range of security applications. Our CCTV Solar Towers
-              combine the latest in surveillance technology with the convenience
-              of solar power, offering versatile and cost-effective security
-              solutions for various environments and situations.
+              Wego Pro Ltd provides advanced CCTV Solar Tower solutions designed
+              to deliver mobile surveillance across a wide range of security
+              applications. Our solar powered CCTV towers combine modern
+              surveillance technology with independent solar energy systems,
+              offering flexible, reliable, and cost effective security coverage
+              for diverse environments and operational needs.
             </p>
 
             <CallNow />
@@ -147,28 +147,29 @@ function CctvSolarTower() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  Marvellous Security Services' CCTV Solar Towers offer a
-                  comprehensive solution for enhancing security across a wide
-                  range of environments and applications. From construction
-                  sites and event venues to remote locations and critical
-                  infrastructure sites, our towers provide peace of mind and
-                  protection against security threats.
+                  Wego Pro CCTV Solar Tower solutions provide a comprehensive
+                  approach to enhancing security across a wide range of
+                  environments and applications. From construction sites and
+                  event venues to remote locations and critical infrastructure,
+                  our mobile surveillance towers deliver reliable protection and
+                  continuous monitoring against security threats.
                 </p>
+
                 <p>
-                  Our CCTV Solar Towers are designed with durability and
-                  reliability in mind, featuring rugged construction and
-                  weatherproof enclosures to withstand harsh environmental
-                  conditions. Whether deployed in urban areas, rural landscapes,
-                  or industrial sites, our towers are built to endure the
-                  elements and operate flawlessly in any setting.
+                  Our CCTV Solar Towers are built for durability and
+                  reliability, featuring robust construction and weather
+                  resistant design to perform effectively in harsh and changing
+                  environmental conditions. Whether deployed in urban, rural, or
+                  industrial settings, they are engineered to deliver consistent
+                  surveillance performance in any location.
                 </p>
+
                 <p>
-                  Additionally, our team of security experts provides ongoing
-                  support and maintenance for our CCTV Solar Towers, ensuring
-                  that they remain operational and effective at all times. Trust
-                  Marvellous Security Services to deliver cutting-edge security
-                  solutions that meet your specific needs and exceed your
-                  expectations.
+                  In addition, Wego Pro Ltd provides ongoing support and
+                  maintenance for our CCTV Solar Tower systems, ensuring
+                  continuous operation and optimal performance. We deliver
+                  dependable and advanced security solutions tailored to meet
+                  client requirements and enhance site safety.
                 </p>
               </div>
             </div>
@@ -219,7 +220,7 @@ function CctvSolarTower() {
               Advanced Technology
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Key Features of Our CCTV Solar Tower Solutions
+              Key Features of Wego Pro CCTV Solar Tower Solutions
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
