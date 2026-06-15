@@ -72,10 +72,12 @@ function GuardBanner() {
 
               {/* Description Text */}
               <p className="text-gray-200 text-base md:text-lg lg:text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
-                Contact us today to learn more about our services and how we can
-                enhance your security posture. Your safety and peace of mind are
-                our top priorities. Welcome to Marvellous Security Services
-                Limited, where security meets excellence.
+                Contact us today to learn how Wego Pro Ltd can enhance the
+                safety and efficiency of your operations. We provide reliable
+                well trained security personnel and tailored solutions to meet
+                your business needs. Your safety and peace of mind remain our
+                priority, delivered through professionalism, integrity, and
+                dependable service.
               </p>
 
               {/* CTA Buttons with Hover Effects */}
@@ -84,7 +86,7 @@ function GuardBanner() {
                   onClick={() => {
                     navigate("/contact-us");
                   }}
-                  className="group relative bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl overflow-hidden"
+                  className=" cursor-pointer group relative bg-linear-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl overflow-hidden"
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     Get Started
@@ -109,7 +111,7 @@ function GuardBanner() {
                   onClick={() => {
                     navigate("/about-us");
                   }}
-                  className="group border-2 border-white hover:bg-white text-white hover:text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105"
+                  className=" cursor-pointer group border-2 border-white hover:bg-white text-white hover:text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105"
                 >
                   Learn More
                 </button>
@@ -148,22 +150,6 @@ function GuardBanner() {
                     />
                   </svg>
                   <span>24/7 Support</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-500"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <span>500+ Clients</span>
                 </div>
               </div>
             </div>

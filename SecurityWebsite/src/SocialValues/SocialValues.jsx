@@ -114,13 +114,14 @@ function SocialValues() {
           </h2>
           <div className="w-20 h-1 bg-blue-600 mx-auto mb-6 rounded-full"></div>
           <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
-            At Marvellous Security Services Limited, our commitment extends
-            beyond providing exceptional security solutions; it encompasses
-            fostering positive social impact and contributing to the well-being
-            of the communities we serve. Our social values are at the core of
-            everything we do, reflecting our dedication to creating a safer,
-            stronger, and more united community. We are committed to operating
-            in an ethical and socially responsible manner.
+            At Wego Pro Ltd, our commitment goes beyond delivering professional
+            staffing and security solutions. We focus on creating a positive
+            impact by supporting safer and more secure environments for the
+            communities and clients we serve. Our values are rooted in ethical
+            conduct, responsibility, and integrity, guiding every aspect of our
+            operations. We are dedicated to acting in a socially responsible
+            manner while contributing to stronger and more secure workplaces and
+            communities.
           </p>
         </div>
       </section>
@@ -136,21 +137,18 @@ function SocialValues() {
               </h2>
               <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
               <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
-                Effective management of safety, health, environment, quality,
-                energy, carbon reduction and responsible supplier sourcing is of
-                key importance to the sustained success of Marvellous Security
-                Services Limited (MSSL). We have a single Sustainability Policy
-                which is regularly reviewed and communicated to management,
-                colleagues, contractors, key stakeholders, and the supply chain
-                of MSSL to inform and promote the wider adoption of responsible
-                practices. MSSL comply with all applicable legal and regulatory
-                requirements. Cooperation and acceptance in the effective
-                implementation of the policy is a condition of employment,
-                partnership, and supply. Concern for the environment lies at the
-                core of our company's ethos. We recognise our role in promoting
-                a broader sustainability agenda in the security sector and
-                empowering our customers to incorporate sustainable approaches
-                into their processes.
+                At Wego Pro Ltd, effective management of health and safety,
+                quality, environment, and responsible sourcing is central to our
+                long term success. We maintain a clear sustainability policy
+                that is regularly reviewed and communicated across our
+                management, staff, contractors, stakeholders, and supply chain
+                to encourage responsible practices. We fully comply with all
+                applicable legal and regulatory requirements, and adherence to
+                these standards is expected across all areas of our operations.
+                Environmental responsibility is a core part of our ethos, and we
+                are committed to supporting sustainable practices within the
+                security and staffing industry while helping our clients adopt
+                more responsible operational approaches.
               </p>
             </div>
 
@@ -205,20 +203,18 @@ function SocialValues() {
               </h2>
               <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
               <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
-                At a macro level MSSL accept the challenge to be Net Zero carbon
-                neutral by 2050 and are confident they will halve their carbon
-                footprint by 2030. The action plan is at its early stage so
-                actual measurements using the proposed Government formula to
-                calculate those numbers has not yet been adopted. The focus is
-                on those areas we have already identified and in the process of
-                implementing which are: Using video conferencing in lieu of
-                physical meetings. Using methods to make company travel journeys
-                as efficient as possible. Introducing hybrid / electric vehicles
-                into the company fleet. Recycling 95% of our Head Office waste.
-                Incorporating biodegradable plastics across our supply chain to
-                minimise waste sent to landfill. Upgrading to energy efficient
-                equipment and lighting across our office buildings to reduce
-                electricity consumption by 14%.
+                At Wego Pro Ltd, we are committed to reducing our environmental
+                impact and supporting a more sustainable future with the long
+                term aim of achieving net zero carbon operations and
+                significantly lowering our overall carbon footprint. We are
+                actively implementing practical measures across our business
+                including using video conferencing to reduce travel, improving
+                the efficiency of necessary journeys, introducing hybrid and
+                electric vehicles into our fleet, increasing recycling across
+                our offices, working with suppliers to reduce single use
+                plastics, and upgrading to energy efficient equipment and
+                lighting to reduce energy consumption while maintaining high
+                standards of service delivery.
               </p>
             </div>
           </div>
@@ -236,21 +232,15 @@ function SocialValues() {
               </h2>
               <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
               <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
-                We are proud supporters of the Living Wage Foundation. As
-                experts in understanding the challenges faced by those with low
-                to middle incomes, we recognize the significant impact that the
-                living wage can have on people's lives. We are delighted that
-                the Foundation is actively promoting best practices and
-                providing guidance and support to employers who choose to
-                implement a living wage. We hope that this initiative will lead
-                to increased adoption across various industries. We are proud
-                supporters of the Living Wage Foundation. As experts on the
-                challenges faced by those in work and on low to middle incomes,
-                we're aware of the difference the living wage can make to
-                people's lives. We're delighted that the Foundation will spread
-                best practice and provide advice and support to those employers
-                who do choose to implement a living wage, and we hope it take up
-                spreads as a result.
+                At Wego Pro Ltd, we are proud supporters of the Living Wage
+                Foundation. We understand the challenges faced by people on low
+                to middle incomes and recognise the positive difference a fair
+                living wage can make to their lives. We value the work the
+                Foundation does in promoting best practice and providing
+                guidance and support to employers who choose to adopt the living
+                wage. We strongly support the wider adoption of fair pay
+                practices across industries and remain committed to contributing
+                to ethical and responsible employment standards.
               </p>
             </div>
 
@@ -283,11 +273,12 @@ function SocialValues() {
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mb-6 rounded-full"></div>
             <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto text-justify">
-              At Marvellous Security Services, we believe in giving back to the
-              community and supporting initiatives that create positive change.
-              We are proud to partner with the following charitable
-              organizations, each dedicated to improving lives and fostering a
-              better society.
+              At Wego Pro Ltd, we believe in giving back to the community and
+              supporting initiatives that create meaningful positive change. We
+              are proud to collaborate with charitable and community focused
+              organizations that work to improve lives and strengthen society.
+              Through these partnerships, we aim to contribute to safer,
+              stronger, and more supportive communities.
             </p>
           </div>
 

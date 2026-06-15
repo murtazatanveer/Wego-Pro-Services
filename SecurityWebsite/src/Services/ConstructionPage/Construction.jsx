@@ -11,42 +11,41 @@ function Construction() {
   const [consLoaded, setConsLoaded] = useState(false);
   const [siteLoaded, setSiteLoaded] = useState(false);
 
-  // Why Choose Us features
   const features = [
     {
       title: "Comprehensive Site Assessment",
       description:
-        "We evaluate potential security risks, access points, and vulnerabilities to develop a tailored security plan that addresses the specific needs of your project.",
+        "We assess security risks access points and vulnerabilities on your construction site to design a tailored protection plan suited to local project conditions and requirements.",
       icon: "🔍",
     },
     {
       title: "Strategic Security Planning",
       description:
-        "Based on the site assessment, we develop a strategic security plan that includes the deployment of manned guards, surveillance technology, access control measures, and other security protocols.",
+        "Based on a detailed site evaluation we develop a structured security plan covering guard deployment surveillance support access control and operational procedures aligned with project needs.",
       icon: "📋",
     },
     {
       title: "Manned Guarding Services",
       description:
-        "Our professional security officers provide a visible and proactive presence on your construction site. They monitor access points, conduct regular patrols.",
+        "Our trained security officers provide a visible presence on site monitoring entry points conducting patrols and helping ensure safety of workers equipment and materials.",
       icon: "👮",
     },
     {
       title: "Access Control Solutions",
       description:
-        "Controlling access to your construction site is crucial for security. We implement access control measures, including identity verification and restricted entry points.",
+        "We implement strict access control systems to regulate entry verify identity and prevent unauthorized access to your construction site.",
       icon: "🚪",
     },
     {
       title: "Equipment and Asset Protection",
       description:
-        "Construction sites are often targeted for equipment theft. Our security measures include the protection of valuable machinery and assets.",
+        "We protect valuable machinery tools and materials through proactive monitoring and site supervision to reduce risks of theft and damage.",
       icon: "🏗️",
     },
     {
       title: "Tailored Security Solutions",
       description:
-        "We recognize that each construction project is unique. Our security solutions are tailored to the specific requirements of your site.",
+        "Every construction project is different so we design flexible security solutions that match the size location and operational requirements of your site.",
       icon: "🎯",
     },
   ];
@@ -56,25 +55,25 @@ function Construction() {
     {
       title: "Comprehensive Site Assessment",
       description:
-        "Our process kicks off with a thorough assessment of your construction site. We meticulously analyze the layout, potential risks, access points, and vulnerabilities specific to your project.",
+        "We begin with a detailed assessment of your construction site to identify risks access points and operational vulnerabilities, ensuring a clear understanding of site specific security requirements.",
       number: "01",
     },
     {
       title: "Tailored Security Plan Development",
       description:
-        "Based on the site assessment, we develop a customized security plan that aligns with the unique needs of your construction project.",
+        "Based on the site assessment we design a customized security plan that aligns with your project size timeline and operational needs while ensuring effective protection of people and assets.",
       number: "02",
     },
     {
       title: "Emergency Response Readiness",
       description:
-        "Recognizing the dynamic nature of construction sites, our security team is equipped and trained to respond swiftly to emergencies.",
+        "Our security personnel are trained to respond quickly and effectively to incidents ensuring rapid action to protect workers equipment and site operations in any situation.",
       number: "03",
     },
     {
       title: "Continuous Adaptation",
       description:
-        "Construction projects evolve, and so do security requirements. We maintain an adaptable approach, continuously evaluating and adapting our security measures.",
+        "As construction projects progress we continuously review and adjust security measures to match changing site conditions and maintain consistent protection throughout the project lifecycle.",
       number: "04",
     },
   ];
@@ -99,7 +98,7 @@ function Construction() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/70"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/60 to-black/70"></div>
 
         {/* Hero Content - Mobile Optimized */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
@@ -107,7 +106,7 @@ function Construction() {
             {/* Badge - Slightly larger on mobile */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Site Security Solutions
+                Construction Site Protection
               </span>
             </div>
 
@@ -118,19 +117,19 @@ function Construction() {
 
             {/* Decorative Elements - Hidden on very small screens, visible on tablet+ */}
             <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
               <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
             </div>
 
             {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
               Construction sites are dynamic environments with unique security
-              challenges. Marvellous Construction Security is your trusted
-              partner in safeguarding construction projects of all sizes. We
-              understand the complexities of construction site security services
-              and offer tailored solutions to protect your assets, equipment,
-              and personnel throughout the project lifecycle.
+              challenges. Wego Pro Ltd is your trusted partner in safeguarding
+              construction projects of all sizes. We understand the complexities
+              of construction site security and provide tailored staffing and
+              security solutions to protect your assets equipment and personnel
+              throughout the entire project lifecycle.
             </p>
 
             <CallNow />
@@ -162,10 +161,10 @@ function Construction() {
                   assist in controlling these risks.
                 </p>
                 <p>
-                  Marvellous Security Services Limited, provide value and
-                  competence in abundance when it comes to construction security
-                  services. We have years of experience in providing Security
-                  Industry Authority licenced security officers that provide the
+                  Wego Pro Services Limited, provide value and competence in
+                  abundance when it comes to construction security services. We
+                  have years of experience in providing Security Industry
+                  Authority licenced security officers that provide the
                   following:
                 </p>
                 <ul className="space-y-1.5 sm:space-y-2 list-disc pl-5">
@@ -183,11 +182,8 @@ function Construction() {
                   </li>
                 </ul>
                 <p>
-                  Whilst we are based in Manchester, we provide our construction
-                  security and commercial property security services on a
-                  national scale, including locations such as Scotland, Wales,
-                  London, Birmingham, Liverpool, and their respective
-                  surrounding areas.
+                  We provide our construction security and commercial property
+                  security services on a national scale.
                 </p>
               </div>
             </div>
@@ -238,7 +234,7 @@ function Construction() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Why Choose Marvellous Construction Security
+              Why Choose Wego Pro Construction Security
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
@@ -266,11 +262,11 @@ function Construction() {
           {/* Technology Integration Note */}
           <div className="mt-8 sm:mt-12 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-6 sm:p-8 text-center text-white reveal">
             <p className="text-sm sm:text-base md:text-lg leading-relaxed">
-              Marvellous Construction Security leverages advanced surveillance
-              technology such as CCTV cameras and remote monitoring systems.
-              This integration enhances our ability to monitor the entire
-              construction site in real-time and respond promptly to any
-              security incidents.
+              Wego Pro Ltd leverages advanced surveillance technology including
+              CCTV systems and remote monitoring solutions. This integration
+              enhances real time visibility across construction sites and
+              enables quick response to any security incidents, helping maintain
+              a safe and controlled working environment throughout the project.
             </p>
           </div>
         </div>
@@ -284,7 +280,7 @@ function Construction() {
               Our Process
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              How Marvellous Construction Security Works
+              How Wego Pro Construction Security Works
             </h2>
             <p className="text-gray-600 mt-3 sm:mt-4 text-sm sm:text-base max-w-2xl mx-auto">
               Building a Fortified Shield for Your Construction Site

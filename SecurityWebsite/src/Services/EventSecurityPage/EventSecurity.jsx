@@ -15,37 +15,37 @@ function EventSecurity() {
     {
       title: "Proactive Risk Management",
       description:
-        "Our event security begins with a proactive approach to risk management, identifying potential challenges and implementing strategies to ensure a safe and successful event.",
+        "Wego Pro Event Security Services adopts a proactive approach to identifying and managing risks before they escalate, ensuring a safe and well controlled environment for all attendees.",
       icon: "⚠️",
     },
     {
       title: "Customized Security Plans",
       description:
-        "No two events are the same, and neither are their security requirements. We tailor our security plans to the unique needs of your event, ensuring comprehensive protection.",
+        "We design tailored security strategies for each event based on its size nature and requirements, ensuring complete protection and smooth event operations.",
       icon: "📋",
     },
     {
       title: "Expertise in Crowd Management",
       description:
-        "Managing large crowds requires expertise. Our team specializes in crowd management techniques, ensuring smooth flow and safety for all attendees.",
+        "Our trained security personnel specialize in crowd control and flow management, ensuring the safety and comfort of guests throughout the event.",
       icon: "👥",
     },
     {
-      title: "24/7 Vigilance",
+      title: "24 7 Vigilance",
       description:
-        "Events don't adhere to regular business hours, and neither do we. Our event security services operate around the clock, providing an unwavering security presence.",
+        "Our event security teams provide continuous monitoring and support throughout the event, ensuring a constant and reliable security presence.",
       icon: "🕐",
     },
     {
-      title: "Post-Event Security Evaluation",
+      title: "Post Event Security Evaluation",
       description:
-        "Our involvement doesn't end when the event concludes. We conduct a post-event security evaluation to assess the effectiveness of our security measures and identify areas for improvement.",
+        "After each event we review security performance and assess outcomes to continuously improve service quality and operational effectiveness.",
       icon: "📊",
     },
     {
-      title: "Trusted by Industry Leaders",
+      title: "Trusted by Industry Professionals",
       description:
-        "Choosing Marvellous Event Security means aligning your event with the trusted expertise and professionalism that our team brings to the table.",
+        "Wego Pro Ltd is trusted by clients across multiple sectors for delivering reliable and professional event security services that ensure safety and peace of mind.",
       icon: "🏆",
     },
   ];
@@ -78,7 +78,7 @@ function EventSecurity() {
             {/* Badge - Slightly larger on mobile */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Professional Event Security
+                Professional Event Protection
               </span>
             </div>
 
@@ -96,11 +96,11 @@ function EventSecurity() {
 
             {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              At Marvellous Security Services Limited, we understand that
-              hosting a successful event requires more than meticulous planning;
-              it demands airtight security measures. Our Event Security services
-              are designed to not only protect but enhance the overall
-              experience for your guests.
+              At Wego Pro Ltd, we understand that hosting a successful event
+              requires more than careful planning it demands reliable and
+              effective security measures. Our Event Security services are
+              designed to ensure the safety of guests, staff, and venues while
+              supporting a smooth and well managed event experience.
             </p>
 
             <CallNow />
@@ -124,20 +124,22 @@ function EventSecurity() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  Marvellous Security Services Limited specialises in the
-                  successful organisation of a wide range of events across the
-                  UK. We have a group of specialist events teams, which means
-                  that we can provide security for a wide range of events, from
-                  music festivals, concerts, sporting events, and corporate
-                  events, to weddings and smaller parties where security is
-                  required.
+                  Wego Pro Ltd specialises in delivering professional security
+                  solutions for a wide range of events across the United
+                  Kingdom. Our experienced event security teams are trained to
+                  manage different types of gatherings including corporate
+                  events, private functions, weddings, concerts, exhibitions,
+                  and large scale public events, ensuring a safe and well
+                  controlled environment at all times.
                 </p>
+
                 <p>
-                  From initial planning to your event taking place, Marvellous
-                  Security Services can supply a bespoke package to suit your
-                  exact requirements, understanding and delivering top event
-                  properties security in Manchester and across the United
-                  Kingdom.
+                  From initial planning through to event execution, Wego Pro
+                  Event Security Services provides tailored security packages
+                  designed to meet your exact requirements. We focus on
+                  effective crowd management, access control, and guest safety,
+                  delivering reliable event protection that ensures smooth
+                  operations and a secure experience for all attendees.
                 </p>
               </div>
             </div>
@@ -188,7 +190,7 @@ function EventSecurity() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Why Choose Marvellous Event Security
+              Why Choose Wego Pro Event Security
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>

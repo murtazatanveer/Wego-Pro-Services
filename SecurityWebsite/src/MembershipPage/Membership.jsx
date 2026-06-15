@@ -1,21 +1,14 @@
 import { useState } from "react";
 import membership from "./assets/Membership3.png";
 import sia from "./assets/Sia.png";
-import british from "./assets/British.png";
-import nasdu from "./assets/Nasdu.png";
-import cb from "./assets/Cb.png";
-import disability from "./assets/Disability.png";
 import iso from "./assets/Iso.png";
-import nahs from "./assets/Nahs.png";
-import bicsc from "./assets/Bicsc.png";
 import safe from "./assets/SafeContractor.png";
-import nsi from "./assets/Nsi.png";
 
 function Membership() {
   const [membershipLoaded, setMembershipLoaded] = useState(false);
   const [imageLoaded, setImageLoaded] = useState({});
 
-  // Accreditation data
+  // Accreditation data - Only SIA, ISO, and SafeContractor
   const accreditations = [
     {
       id: 1,
@@ -27,38 +20,6 @@ function Membership() {
     },
     {
       id: 2,
-      name: "CHAS",
-      image: british,
-      description:
-        "CHAS is the UK's leading provider of compliance and risk management solutions which helps contractors (suppliers) and clients (buyers) ensure supply chain compliance, mitigate risks and support efficient supply chain management.",
-      category: "Compliance",
-    },
-    {
-      id: 3,
-      name: "NASDU",
-      image: nasdu,
-      description:
-        "The NASDU (Level 2) dog handler course covers the basic skills and knowledge required to work as a general-purpose Security Dog Handler. During the course you will learn how to be a professional dog handler and how to look after, guide and use the skills of a trained dog the Dog Handler Training Course.",
-      category: "Training",
-    },
-    {
-      id: 4,
-      name: "Cyber Essentials",
-      image: cb,
-      description:
-        "Cyber Essentials is an effective, Government backed scheme that will help you to protect your organisation, whatever its size, against a whole range of the most common cyber attacks. Cyber attacks come in many shapes and sizes, but the vast majority are very basic in nature, carried out by relatively unskilled individuals.",
-      category: "Security",
-    },
-    {
-      id: 5,
-      name: "Disability Confident",
-      image: disability,
-      description:
-        "Disability Confident is creating a movement of change, encouraging employers to think differently about disability and take action to improve how they recruit, retain and develop disabled people. Being Disability Confident is a unique opportunity to lead the way in your community, and you might just discover someone your business cannot do without.",
-      category: "Diversity",
-    },
-    {
-      id: 6,
       name: "ISO Certified",
       image: iso,
       description:
@@ -66,47 +27,17 @@ function Membership() {
       category: "Standards",
     },
     {
-      id: 7,
-      name: "NAHS",
-      image: nahs,
-      description:
-        "The National Association for Healthcare Security (NAHS) is 'the professional body representing healthcare security'. NAHS is a free-to-join, not-for-profit organisation, managed by a Board of Directors (NAHS Ltd Company Registration 13242341) and an Executive Team.",
-      category: "Healthcare",
-    },
-    {
-      id: 8,
-      name: "BICSc",
-      image: bicsc,
-      description:
-        "Licence to Practice is the first step into the Cleaning Professional's Skills Suite (CPSS). It provides the key information for an operative's health and safety and teaches best practice methodologies. This should be the minimum standard operatives are trained to.",
-      category: "Standards",
-    },
-    {
-      id: 9,
+      id: 3,
       name: "SafeContractor",
       image: safe,
       description:
         "SafeContractor certification assures customers that you meet all of the standards and regulations they require. It helps you win more of the work you need to grow your business, with more than 450 hiring companies already using our platform to source supply chain partners.",
       category: "Compliance",
     },
-    {
-      id: 10,
-      name: "NSI",
-      image: nsi,
-      description:
-        "The National Security Inspectorate (NSI) is the UK's leading UKAS-accredited certification body for the security and fire safety sectors. Accredited companies undergo rigorous annual audits to ensure high standards in operations, staff competency and service delivery. This gives clients confidence that their security provider is reputable, reliable and committed to best-practice across guarding, key-holding, CCTV, alarm systems and fire safety solutions.",
-      category: "Security",
-    },
   ];
 
-  // Statistics data
+  // Statistics data - Centered properly
   const stats = [
-    {
-      number: "10+",
-      label: "Accreditations",
-      description: "Industry recognized",
-    },
-    { number: "15+", label: "Years Certified", description: "Since 2009" },
     { number: "100%", label: "Compliant", description: "Always audited" },
     { number: "Audited", label: "Annually", description: "Regular reviews" },
   ];
@@ -179,15 +110,16 @@ function Membership() {
           </h2>
           <div className="w-20 h-1 bg-blue-600 mx-auto mb-6 rounded-full"></div>
           <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-            ABC Security Services is proud to be accredited by leading industry
-            bodies, demonstrating our unwavering commitment to quality, safety,
-            and professional excellence. Our accreditations reflect the highest
-            standards in security services.
+            Wego Pro Ltd is proud to be aligned with leading industry standards,
+            reflecting our strong commitment to quality, safety, and
+            professional excellence. These recognitions demonstrate our
+            dedication to maintaining high levels of service and delivering
+            trusted security and staffing solutions to our clients.
           </p>
         </div>
       </section>
 
-      {/* Statistics Section - Light Background with Cards */}
+      {/* Statistics Section - Light Background with Cards - Centered */}
       <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-gray-50 to-white">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 reveal">
@@ -200,11 +132,14 @@ function Membership() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex justify-center items-center gap-6">
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal animation-delay-${index * 100}`}
+                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal w-full max-w-xs ${
+                  index === 0 ? "lg:w-80" : "lg:w-80"
+                }`}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Animated background gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -212,14 +147,14 @@ function Membership() {
                 {/* Decorative line */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-blue-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
 
-                <div className="relative p-6 text-center">
+                <div className="relative p-8 text-center">
                   {/* Number */}
-                  <div className="text-4xl md:text-5xl font-bold text-blue-600 mb-2">
+                  <div className="text-5xl md:text-6xl font-bold text-blue-600 mb-3">
                     {stat.number}
                   </div>
 
                   {/* Label */}
-                  <div className="text-lg md:text-xl font-semibold text-gray-800 mb-2">
+                  <div className="text-xl md:text-2xl font-semibold text-gray-800 mb-2">
                     {stat.label}
                   </div>
 
@@ -251,7 +186,7 @@ function Membership() {
         </div>
       </section>
 
-      {/* Accreditations Grid */}
+      {/* Accreditations Grid - Only 3 certifications */}
       <section className="py-16 px-4 md:px-8 bg-gray-50">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 reveal">
@@ -261,16 +196,16 @@ function Membership() {
             <div className="w-16 h-0.5 bg-blue-600 mx-auto mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {accreditations.map((item, index) => (
               <div
                 key={item.id}
                 className={`group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1 overflow-hidden reveal`}
                 style={{ transitionDelay: `${(index % 10) * 50}ms` }}
               >
-                <div className="flex flex-col md:flex-row">
+                <div className="flex flex-col">
                   {/* Logo Section */}
-                  <div className="md:w-1/3 bg-gray-100 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-gray-200">
+                  <div className="bg-gray-100 p-8 flex items-center justify-center border-b border-gray-200">
                     {!imageLoaded[item.id] && (
                       <div className="w-32 h-32 animate-pulse bg-gray-200 rounded-lg"></div>
                     )}
@@ -285,7 +220,7 @@ function Membership() {
                   </div>
 
                   {/* Content Section */}
-                  <div className="md:w-2/3 p-6">
+                  <div className="p-6">
                     {/* Category Badge */}
                     <div className="mb-2">
                       <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-full">

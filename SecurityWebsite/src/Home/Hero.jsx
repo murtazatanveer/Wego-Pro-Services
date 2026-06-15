@@ -32,7 +32,7 @@ function Hero() {
               <span className="text-blue-400 block mt-2">Commitment</span>
             </h1>
             <p className="text-gray-200 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
-              Security Without Compromise. ABC Security Services, Protecting
+              Security Without Compromise. Wego Pro Services are Protecting
               People, Property, and Peace of Mind.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

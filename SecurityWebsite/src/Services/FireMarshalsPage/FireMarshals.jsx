@@ -10,64 +10,62 @@ function FireMarshals() {
   const [fireLoaded, setFireLoaded] = useState(false);
   const [fire2Loaded, setFire2Loaded] = useState(false);
 
-  // Why Choose Us features
   const whyChooseFeatures = [
     {
       title: "24/7 Vigilance",
       description:
-        "Our trained fire marshals are on duty around the clock, monitoring properties for any signs of fire hazards or emergencies.",
+        "Wego Pro Waking Watch and Fire Marshal Services provide continuous monitoring around the clock to identify and respond to potential fire risks at any time.",
       icon: "🕐",
     },
     {
       title: "Rapid Response",
       description:
-        "In the event of a fire alarm activation or emergency, our fire marshals are trained to respond swiftly and effectively.",
+        "Our fire marshals are trained to respond quickly and effectively to alarms and emergencies, helping to manage situations in a controlled and professional manner.",
       icon: "⚡",
     },
     {
       title: "Risk Assessment",
       description:
-        "We conduct thorough risk assessments of properties to identify potential fire hazards and develop customized fire safety plans.",
+        "We conduct detailed fire risk assessments to identify hazards and support the development of effective fire safety measures tailored to each property.",
       icon: "📋",
     },
     {
       title: "Compliance Assurance",
       description:
-        "Our Waking Watch/Fire Marshals services ensure compliance with fire safety regulations and requirements.",
+        "Our services support compliance with fire safety regulations by maintaining structured monitoring and following established fire safety procedures.",
       icon: "✅",
     },
     {
       title: "Professionalism and Expertise",
       description:
-        "Our fire marshals are highly trained professionals with extensive experience in fire safety and emergency response.",
+        "Our fire marshals are fully trained professionals with strong knowledge of fire safety practices and emergency response procedures.",
       icon: "👨‍🚒",
     },
     {
       title: "Peace of Mind",
       description:
-        "With Marvellous Security Services, property owners can have peace of mind knowing that their properties are in safe hands.",
+        "With Wego Pro Ltd, clients can be confident that their properties are under reliable fire safety supervision, ensuring safety and protection at all times.",
       icon: "😊",
     },
   ];
 
-  // Key Features
   const keyFeatures = [
     {
       title: "Proven Track Record",
       description:
-        "We have a proven track record of providing effective fire safety solutions for a wide range of properties, from residential buildings to commercial complexes.",
+        "Wego Pro Waking Watch and Fire Marshal Services have a strong history of delivering reliable fire safety solutions across residential, commercial, and mixed use properties.",
       icon: "🏆",
     },
     {
       title: "24/7 Availability",
       description:
-        "Our fire marshals are available 24/7, ensuring continuous monitoring and rapid response to emergencies, day or night.",
+        "Our fire marshal teams provide continuous monitoring and support at all times, ensuring immediate attention to fire safety risks whenever they arise.",
       icon: "🕐",
     },
     {
       title: "Customized Solutions",
       description:
-        "We tailor our Waking Watch/Fire Marshals services to meet the unique needs and requirements of each property.",
+        "We design tailored waking watch and fire marshal services based on the specific requirements of each property to ensure effective and compliant fire safety coverage.",
       icon: "🎯",
     },
   ];
@@ -100,7 +98,7 @@ function FireMarshals() {
             {/* Badge */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                24/7 Fire Safety Solutions
+                Continuous Fire Safety Monitoring
               </span>
             </div>
 
@@ -118,11 +116,11 @@ function FireMarshals() {
 
             {/* Description - REMOVED ON MOBILE */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              At Marvellous Security Services, we understand the critical
-              importance of fire safety in protecting lives and properties. Our
-              Waking Watch/Fire Marshals services are designed to provide
-              vigilant monitoring and rapid response to fire hazards, ensuring
-              the safety and security of occupants and assets.
+              At Wego Pro Ltd, we understand the critical importance of fire
+              safety in protecting lives and property. Our Waking Watch and Fire
+              Marshal services provide continuous monitoring and rapid response
+              to potential fire risks, ensuring the safety of occupants and the
+              protection of assets across all types of buildings.
             </p>
 
             <CallNow />
@@ -146,27 +144,29 @@ function FireMarshals() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  At Marvellous Security Services, our Waking Watch/Fire
-                  Marshals services are designed to provide vigilant monitoring
-                  and rapid response to fire hazards, ensuring the safety and
-                  security of occupants and assets.
+                  At Wego Pro Ltd, our Waking Watch and Fire Marshal services
+                  are designed to provide continuous monitoring and rapid
+                  response to fire risks, ensuring the safety of occupants and
+                  the protection of property and assets.
                 </p>
+
                 <p>
-                  Our trained fire marshals are on duty 24/7, conducting regular
-                  patrols and inspections to detect potential risks early and
-                  take proactive measures to mitigate them. With specialized
-                  training in fire safety, emergency response, and evacuation
-                  procedures, our fire marshals are equipped to handle a wide
-                  range of fire-related scenarios with confidence and
+                  Our trained fire marshals operate around the clock, carrying
+                  out regular patrols and inspections to identify potential fire
+                  hazards early and take proactive steps to reduce risk. With
+                  specialist training in fire safety, emergency response, and
+                  evacuation procedures, our team is fully prepared to manage a
+                  wide range of fire related situations with confidence and
                   efficiency.
                 </p>
+
                 <p>
-                  We prioritize compliance with fire safety regulations and
-                  requirements, conducting thorough risk assessments of
-                  properties and developing customized fire safety plans to meet
-                  or exceed industry standards. Our fire marshals maintain a
-                  visible presence on the premises, facilitating effective
-                  communication and coordination during fire emergencies.
+                  We place strong emphasis on compliance with fire safety
+                  regulations and site specific requirements, carrying out risk
+                  assessments and supporting tailored fire safety measures. Our
+                  fire marshals maintain a visible and active presence on site,
+                  helping ensure effective communication and coordination during
+                  fire emergencies.
                 </p>
               </div>
             </div>
@@ -222,7 +222,7 @@ function FireMarshals() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Why Choose Marvellous Security Services for Waking Watch/Fire
+              Why Choose Wego Pro Security Services for Waking Watch/Fire
               Marshals
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
@@ -251,11 +251,12 @@ function FireMarshals() {
           {/* Technology Note */}
           <div className="mt-8 sm:mt-12 bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 sm:p-8 text-center reveal">
             <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-              Marvellous Construction Security leverages advanced surveillance
-              technology such as CCTV cameras, remote monitoring systems, and
-              alarm response services. This integration enhances our ability to
-              monitor properties in real-time and respond promptly to any fire
-              incidents.
+              Wego Pro Waking Watch and Fire Marshal Services integrate advanced
+              monitoring technology including CCTV systems, remote surveillance
+              solutions, and alarm response support. This integration enhances
+              real time visibility across properties and enables rapid response
+              to potential fire incidents, improving overall safety and fire
+              risk management.
             </p>
           </div>
         </div>
@@ -269,20 +270,22 @@ function FireMarshals() {
               Our Services
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Key Features of Our Waking Watch/Fire Marshals Services
+              Key Features of Wego Pro Waking Watch/Fire Marshals Services
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
           <div className="text-center mb-6 sm:mb-8 reveal">
             <p className="text-gray-600 text-sm sm:text-base max-w-3xl mx-auto">
-              We engage in community outreach and education to raise awareness
-              about fire prevention and evacuation procedures, empowering
-              communities with knowledge and resources to create a culture of
-              safety and preparedness. Trust Marvellous Security Services to
-              provide reliable and effective Waking Watch/Fire Marshals services
-              for your property, ensuring peace of mind and protection against
-              fire hazards and emergencies.
+              We engage in community outreach and awareness initiatives to
+              promote fire prevention and evacuation best practices, helping
+              residents and occupants understand how to respond effectively in
+              emergency situations. This approach supports a stronger culture of
+              safety and preparedness across all environments we serve. Trust
+              Wego Pro Ltd to deliver reliable Waking Watch and Fire Marshal
+              services that provide consistent fire risk monitoring,
+              professional support, and enhanced protection for your property,
+              ensuring safety and peace of mind at all times.
             </p>
           </div>
 

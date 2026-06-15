@@ -14,7 +14,7 @@ function About() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 reveal">
               <p className="text-blue-600 font-semibold tracking-wide">
-                ABOUT ABC
+                About Wego Pro Services
               </p>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-800">
                 We Supply <span className="text-blue-600">Protection</span>
@@ -24,25 +24,28 @@ function About() {
               </p>
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
-                  Having successfully attained Approved Contractor status with
-                  the Security Industry Authority (SIA) in 2020, ABC Security
-                  Services experienced considerable growth, and our services,
-                  including security guard services UK, particularly supporting
-                  some of the world and UK's largest security providers, became
-                  very much sought after.
+                  Wego Pro Ltd is a professional staffing and security solutions
+                  provider dedicated to supplying reliable, highly trained, and
+                  professional security personnel across various industries. We
+                  support businesses, events, construction sites, retail
+                  environments, corporate facilities, and other sectors
+                  requiring dependable security services.
                 </p>
                 <p>
-                  In 2022, a second office in Glasgow was opened in order to
-                  deal with the increased demand and also to enhance our
-                  operational options nationally, including warehouse security
-                  services.
+                  Our focus is on delivering flexible workforce solutions
+                  tailored to each client's operational needs while maintaining
+                  the highest standards of professionalism, compliance, and
+                  customer service. Every member of our team is carefully
+                  selected to ensure reliability, integrity, and a strong
+                  commitment to safety and security.
                 </p>
                 <p>
-                  Marvellous Security Services Limited are constantly striving
-                  to raise standards within the security industry and as a
-                  business, delivering corporate security services while always
-                  looking at new ways to be innovative and creative to help us
-                  remain competitive within a very fast-paced sector.
+                  At Wego Pro Ltd, we pride ourselves on building long-term
+                  client relationships through exceptional service, rapid
+                  response, and consistent performance. Our mission is to
+                  provide trusted security staffing solutions that help
+                  organisations operate safely, efficiently, and with complete
+                  confidence.
                 </p>
               </div>
               <button
@@ -73,21 +76,9 @@ function About() {
                 />
               </div>
 
-              {/* Experience Badge - Reduced size on mobile */}
-              <div className="absolute -top-4 -right-4 md:-top-6 md:-right-6 bg-gradient-to-br from-yellow-400 to-yellow-600 text-white rounded-2xl shadow-2xl transform rotate-6 hover:rotate-0 transition-all duration-300">
-                <div className="flex flex-col items-center p-3 md:p-6">
-                  <span className="text-2xl md:text-4xl lg:text-5xl font-bold">
-                    5+
-                  </span>
-                  <span className="text-xs md:text-sm lg:text-base font-light mt-0.5 md:mt-1">
-                    Years of Experience
-                  </span>
-                </div>
-              </div>
-
               {/* Emergency Call Badge - Reduced size on mobile */}
               <a
-                href="tel:447424370084"
+                href="tel:+44 7424 370084"
                 className="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 bg-gradient-to-br from-blue-600 to-blue-800 text-white rounded-2xl shadow-2xl transform -rotate-6 hover:rotate-0 transition-all duration-300"
               >
                 <div className="flex items-center gap-2 md:gap-3 p-3 md:p-5">

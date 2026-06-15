@@ -23,37 +23,37 @@ function Cleaning() {
     {
       title: "Experienced Cleaning Professionals",
       description:
-        "Our team comprises experienced and highly trained cleaning professionals with a commitment to delivering exceptional service.",
+        "Our team consists of skilled and well trained professionals who are committed to delivering reliable and high quality cleaning services across all environments.",
       icon: "👥",
     },
     {
       title: "Customized Cleaning Plans",
       description:
-        "We understand that every space has unique cleaning needs. Our customized cleaning plans ensure that your specific requirements are met with precision.",
+        "We design tailored cleaning plans based on the specific requirements of each client ensuring efficient and effective cleaning for every space.",
       icon: "📋",
     },
     {
       title: "Eco-Friendly Cleaning Practices",
       description:
-        "Marvellous Cleaning Services prioritizes environmental sustainability. We use eco-friendly cleaning agents and practices to minimize our ecological footprint.",
+        "Wego Pro Cleaning Services follows environmentally responsible practices using safe and effective cleaning products to reduce environmental impact.",
       icon: "🌿",
     },
     {
       title: "Flexible Scheduling",
       description:
-        "We work around your schedule. Whether you need regular cleaning services or one-time deep cleaning, our flexible scheduling ensures your convenience.",
+        "We offer flexible cleaning schedules designed to fit around your operational needs whether for regular maintenance or one time deep cleaning.",
       icon: "📅",
     },
     {
       title: "Quality Assurance",
       description:
-        "Our commitment to excellence is reflected in the quality of our cleaning services. We ensure every space meets the highest standards of cleanliness.",
+        "We maintain strict quality standards to ensure every cleaning task is completed to a consistently high level of hygiene and professionalism.",
       icon: "⭐",
     },
     {
       title: "Extensive Experience",
       description:
-        "Marvellous Cleaning Services takes pride in offering exceptional cleaning services across a diverse range of locations with unwavering commitment to excellence.",
+        "Wego Pro Ltd brings strong experience in delivering professional cleaning solutions across multiple sectors with a focus on reliability and consistency.",
       icon: "🏆",
     },
   ];
@@ -63,7 +63,7 @@ function Cleaning() {
     {
       title: "Commercial Offices",
       description:
-        "We provide personalized cleaning services for large commercial offices. We adopt your individual needs and ensure: Your office creates the right first impression, your cleaning service plays its part in diversity and sustainability practices, your office leaves your employees in a safe and clean working environment.",
+        "Wego Pro Cleaning Services provides professional cleaning solutions for commercial office environments tailored to your operational needs. We ensure a clean and hygienic workspace that creates a strong first impression for visitors, supports employee wellbeing, and aligns with modern health, safety, and sustainability standards.",
       image: officeCleaning,
       imageLoaded: officeCleaningLoaded,
       setImageLoaded: setOfficeCleaningLoaded,
@@ -72,7 +72,7 @@ function Cleaning() {
     {
       title: "Domestic Cleaning Services",
       description:
-        "With your busy lifestyle and our professional domestic cleaning services, your house will no longer be about mess or clutter. Here at Marvellous, we offer a range of domestic cleaning services that include frequencies of weekly, fortnightly, monthly, and quarterly cleans. Some of our services include: Holiday home cleans, Building works/construction cleans, In-depth cleans, House moves in/out cleans, Tenancy cleans.",
+        "With busy lifestyles in mind, Wego Pro Cleaning Services delivers reliable domestic cleaning solutions designed to keep your home clean, organized, and comfortable. Our services include regular cleaning schedules as well as deep cleaning options such as move in and move out cleaning, end of tenancy cleaning, holiday home cleaning, and post renovation cleaning tailored to your needs.",
       image: domesticCleaning,
       imageLoaded: domesticCleaningLoaded,
       setImageLoaded: setDomesticCleaningLoaded,
@@ -81,7 +81,7 @@ function Cleaning() {
     {
       title: "Hotels Cleaning",
       description:
-        "We understand the imperative nature of a clean hotel and that staff and guests feel safe in a clean environment. We do this by ensuring: That we use no harmful chemicals that would irritate individuals, seamless ways of working to avoid disruption, time sensitive rotas to adhere to the check in and out of hotel guests.",
+        "Wego Pro Cleaning Services understands the importance of maintaining high cleanliness standards in hotel environments. We provide efficient and discreet cleaning services that ensure guest comfort, maintain hygiene standards, and support smooth operations with minimal disruption to staff and visitors.",
       image: hotelsCleaning,
       imageLoaded: hotelsCleaningLoaded,
       setImageLoaded: setHotelsCleaningLoaded,
@@ -109,7 +109,7 @@ function Cleaning() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/70"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/60 to-black/70"></div>
 
         {/* Hero Content - Mobile Optimized */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
@@ -117,7 +117,7 @@ function Cleaning() {
             {/* Badge - Slightly larger on mobile */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Professional Cleaning Solutions
+                Professional Facility Cleaning
               </span>
             </div>
 
@@ -128,19 +128,19 @@ function Cleaning() {
 
             {/* Decorative Elements - Hidden on very small screens, visible on tablet+ */}
             <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
               <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
             </div>
 
             {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Welcome to Marvellous Cleaning Services Manchester, where we take
-              pride in delivering impeccable cleaning solutions that not only
-              meet but exceed the highest cleanliness standards. Our team of
-              dedicated cleaning professionals is committed to transforming
-              spaces, ensuring hygiene, and creating a pristine environment for
-              our clients.
+              Welcome to Wego Pro Ltd Cleaning Services, where we take pride in
+              delivering high quality cleaning solutions that meet and exceed
+              the highest standards of cleanliness and hygiene. Our dedicated
+              team of professionals is committed to transforming spaces,
+              maintaining hygiene, and creating clean and safe environments for
+              our clients across all sectors.
             </p>
 
             <CallNow />
@@ -164,36 +164,35 @@ function Cleaning() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  Welcome to Marvellous Cleaning Services, the reputable
-                  supplier of superior cleaning services that Manchester
-                  businesses and households depend on. We take great
-                  satisfaction in providing outstanding cleaning solutions that
-                  not only satisfy but also surpass the highest standards of
-                  hygiene and cleanliness.
+                  Welcome to Wego Pro Ltd Cleaning Services, a trusted provider
+                  of professional cleaning solutions relied upon by businesses
+                  and households across the United Kingdom. We take pride in
+                  delivering high quality cleaning services that consistently
+                  meet and exceed the highest standards of hygiene and
+                  cleanliness.
                 </p>
                 <p>
-                  Our staff of skilled cleaners in Manchester is committed to
-                  making spaces pristine and healthy. They have received
-                  extensive training and experience as professional cleaners
-                  Manchester. We provide a wide selection of domestic cleaning
-                  services in the UK that are customized to meet the demands of
-                  each family.
+                  Our trained and experienced cleaning staff are committed to
+                  maintaining spotless, healthy, and safe environments. With
+                  strong attention to detail and professional expertise, we
+                  provide a wide range of commercial and residential cleaning
+                  services tailored to the specific needs of each client and
+                  property.
                 </p>
                 <p>
-                  Our cleaners guarantee that every area of your house is
-                  completely cleaned and revitalized, from standard maintenance
-                  to expert deep cleaning services. Our UK residential cleaning
-                  services are intended to give homeowners consistency, peace of
-                  mind, and exceptional outcomes each and every time.
+                  From regular maintenance cleaning to deep cleaning solutions,
+                  we ensure every area is thoroughly cleaned and refreshed. Our
+                  services are designed to deliver consistent results, giving
+                  clients peace of mind and a clean environment they can rely on
+                  every time.
                 </p>
                 <p>
-                  Our dependable end of tenancy cleaning service ensures
-                  hassle-free handovers and seamless move-ins for both landlords
-                  and tenants by helping homes satisfy inventory and letting
-                  standards. We also provide expert house cleaning services in
-                  the UK throughout the United Kingdom, utilizing cutting-edge
-                  machinery and supplies that have been authorized by the
-                  industry to provide outstanding outcomes.
+                  We also provide reliable end of tenancy cleaning services,
+                  ensuring properties are cleaned to required standards for
+                  smooth handovers between tenants and landlords. Using modern
+                  equipment and industry approved cleaning materials, we deliver
+                  efficient and high quality results across all types of
+                  properties and facilities.
                 </p>
               </div>
             </div>
@@ -244,7 +243,7 @@ function Cleaning() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Why Choose Marvellous Cleaning Services
+              Why Choose Wego Pro Cleaning Services
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>

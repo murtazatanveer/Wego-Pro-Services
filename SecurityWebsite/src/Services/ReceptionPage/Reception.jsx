@@ -15,25 +15,25 @@ function Reception() {
     {
       title: "Professionalism and Courtesy",
       description:
-        "Our receptionists and concierge personnel are trained to embody professionalism and courtesy at all times. Whether greeting visitors, assisting occupants, or handling inquiries, our team delivers exceptional customer service with a friendly demeanor and a helpful attitude.",
+        "Wego Pro Reception and Concierge Services staff are trained to deliver consistent professionalism and courtesy while welcoming visitors, assisting occupants, and handling front desk responsibilities with a customer focused approach.",
       icon: "🤝",
     },
     {
       title: "Security Expertise",
       description:
-        "Security is our top priority. Our receptionists and concierge personnel undergo rigorous training in security protocols, access control procedures, and emergency response techniques. They are equipped to handle various security situations with confidence and efficiency.",
+        "Our reception and concierge personnel are trained in security awareness, access control procedures, and emergency response, ensuring a safe and well managed front desk environment at all times.",
       icon: "🛡️",
     },
     {
       title: "Access Control and Visitor Management",
       description:
-        "We manage access control systems and visitor registration processes to ensure that only authorized individuals gain entry to your premises. Our team verifies credentials, issues visitor badges, and monitors arrivals and departures.",
+        "We manage secure access control and visitor registration processes, ensuring only authorized individuals are granted entry through proper verification and monitoring procedures.",
       icon: "🔑",
     },
     {
       title: "Communication and Coordination",
       description:
-        "Effective communication is key to successful reception and concierge services. Our team serves as a central point of contact, liaising with building occupants, tenants, vendors, and external stakeholders to facilitate smooth operations.",
+        "Our team acts as a central communication point between occupants, visitors, tenants, and management to ensure smooth coordination and efficient daily operations within the premises.",
       icon: "📞",
     },
   ];
@@ -43,25 +43,25 @@ function Reception() {
     {
       title: "Greeting and Assisting Visitors",
       description:
-        "Our receptionists extend a warm welcome to visitors, providing directions, information, and assistance as needed.",
+        "Wego Pro Reception and Concierge Services ensures every visitor is welcomed professionally, guided appropriately, and supported with accurate information and assistance upon arrival.",
       icon: "👋",
     },
     {
       title: "Access Control Management",
       description:
-        "We manage access control systems, monitor entry and exit points, and enforce security protocols to prevent unauthorized access.",
+        "We manage access control systems and monitor entry points to ensure that only authorized individuals are granted access in line with established security procedures.",
       icon: "🚪",
     },
     {
       title: "Package and Mail Handling",
       description:
-        "Our team handles incoming and outgoing packages and mail, ensuring timely delivery and secure storage.",
+        "Our front desk personnel handle incoming and outgoing mail and parcels with care, ensuring secure tracking, organized distribution, and timely delivery.",
       icon: "📦",
     },
     {
       title: "Emergency Response and Crisis Management",
       description:
-        "In the event of emergencies or security incidents, our receptionists and concierge personnel are trained to respond swiftly and effectively.",
+        "Our reception and concierge staff are trained to respond quickly and effectively during emergencies, following established procedures to support safety and incident control.",
       icon: "🚨",
     },
   ];
@@ -94,7 +94,7 @@ function Reception() {
             {/* Badge - Slightly larger on mobile */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Professional Front Desk Solutions
+                Professional Reception Services
               </span>
             </div>
 
@@ -112,13 +112,14 @@ function Reception() {
 
             {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Marvellous Security Services redefines the role of reception and
-              concierge services by seamlessly blending hospitality with
-              stringent security protocols. Our Reception & Concierge services
-              provide a warm, welcoming atmosphere while ensuring the safety and
-              security of your premises and occupants. From corporate offices
-              and residential buildings to hotels and event venues, we set the
-              standard for professionalism.
+              Wego Pro Reception and Concierge Services redefine front desk
+              operations by combining professional hospitality with robust
+              security protocols. Our services create a welcoming and
+              professional environment while ensuring the safety and security of
+              your premises, staff, and visitors. From corporate offices and
+              commercial buildings to residential complexes and managed
+              facilities, we deliver a consistent standard of professionalism
+              and dependable front desk security support.
             </p>
 
             <CallNow />
@@ -142,26 +143,27 @@ function Reception() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  First impressions matter, and our Reception & Concierge
-                  services ensure that your visitors and occupants experience
+                  First impressions matter, and Wego Pro Reception and Concierge
+                  Services ensure every visitor and occupant experiences
                   professionalism, hospitality, and security from the moment
                   they enter your premises.
                 </p>
+
                 <p>
-                  Marvellous Security Services provides trained receptionists
-                  and concierge personnel who excel in providing a welcoming
-                  atmosphere while maintaining strict security protocols. From
-                  greeting guests and managing access control to handling
-                  inquiries and providing assistance, our team ensures a
-                  seamless and secure experience for everyone who enters your
-                  establishment.
+                  Wego Pro Ltd provides trained reception and concierge
+                  personnel who combine strong customer service skills with
+                  strict security awareness. From welcoming guests and managing
+                  access control to handling inquiries and supporting daily
+                  front desk operations, our team ensures a smooth, secure, and
+                  professional experience for everyone entering your facility.
                 </p>
+
                 <p>
-                  With our focus on customer service excellence and security
-                  expertise, we elevate the standards of reception and concierge
-                  services for your peace of mind, including retail security
-                  services. Marvellous Security Services your trusted concierge
-                  service company in Manchester.
+                  With a focus on service quality and security excellence, Wego
+                  Pro Reception and Concierge Services enhance front desk
+                  operations across corporate offices, commercial buildings, and
+                  managed properties, delivering reliability, professionalism,
+                  and peace of mind at every interaction.
                 </p>
               </div>
             </div>
@@ -212,7 +214,7 @@ function Reception() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Why Choose Marvellous Security Services for Reception & Concierge
+              Why Choose Wego Pro Security Services for Reception & Concierge
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
@@ -249,7 +251,7 @@ function Reception() {
               Our Services
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Marvellous's Reception & Concierge Services
+              Wego Pro Reception & Concierge Services
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>

@@ -35,7 +35,7 @@ function AllServices() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/70"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/60 to-black/70"></div>
 
         {/* Hero Content - Mobile Optimized */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
@@ -43,7 +43,7 @@ function AllServices() {
             {/* Badge */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Comprehensive Security Solutions
+                Professional Security Services
               </span>
             </div>
 
@@ -54,16 +54,15 @@ function AllServices() {
 
             {/* Decorative Elements */}
             <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
               <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
+              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
             </div>
 
             {/* Description - REMOVED ON MOBILE */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              We offer a comprehensive range of professional security services
-              tailored to meet the unique needs of our clients across various
-              sectors.
+              We provide professional security services tailored to meet the
+              needs of clients across various sectors.
             </p>
 
             <CallNow />
@@ -79,7 +78,7 @@ function AllServices() {
               What We Offer
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Complete Range of Security Services
+              Complete range of professional security services.
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
           </div>
@@ -107,7 +106,7 @@ function AllServices() {
                     onLoad={() => handleImageLoad(service.imageKey)}
                   />
                   {/* Overlay on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </div>
 
                 {/* Content */}

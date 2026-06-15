@@ -15,53 +15,51 @@ function GateHouse() {
     {
       title: "Vigilant Presence",
       description:
-        "Our security personnel stationed at gatehouses maintain a vigilant presence, monitoring entry and exit points, verifying credentials, and deterring unauthorized individuals from accessing your premises.",
+        "Wego Pro Gatehouse Security Services provides a constant and vigilant presence at entry points, ensuring all access and exit activity is closely monitored and unauthorized entry is prevented.",
       icon: "👁️",
     },
     {
       title: "Access Control Management",
       description:
-        "We implement and manage access control systems at gatehouses, ensuring that only authorized personnel and vehicles are granted entry. Our team verifies credentials, issues visitor passes, and enforces security protocols.",
+        "We manage strict access control procedures at gate points, ensuring only authorized personnel, vehicles, and deliveries are allowed entry through proper verification and security checks.",
       icon: "🔑",
     },
     {
       title: "Visitor Screening",
       description:
-        "We conduct thorough screening of visitors and vehicles, including identification checks and vehicle inspections, to prevent unauthorized individuals and contraband from entering your premises.",
+        "Our security staff carry out detailed visitor and vehicle screening, including identity verification and checks, to maintain a secure and controlled site environment at all times.",
       icon: "🪪",
     },
     {
       title: "Emergency Response Readiness",
       description:
-        "In the event of security incidents or emergencies, our security personnel at gatehouses are trained to respond swiftly and effectively. We follow established protocols and coordinate with emergency services.",
+        "In case of incidents or emergencies, our gatehouse security personnel are trained to respond quickly and effectively while coordinating with relevant response teams when required.",
       icon: "🚨",
     },
   ];
-
-  // Gate House Services features
   const gateServices = [
     {
       title: "Access Control and Verification",
       description:
-        "Our team manages access control systems, verifies credentials, and ensures compliance with security protocols to regulate entry and exit from your premises effectively.",
+        "Wego Pro Gatehouse Security Services manages strict access control procedures by verifying credentials and enforcing site security protocols to ensure only authorized entry and exit from your premises.",
       icon: "🔒",
     },
     {
       title: "Visitor Management",
       description:
-        "We facilitate the smooth flow of visitors by screening, registering, and issuing passes to authorized individuals, enhancing security while providing a welcoming environment.",
+        "We provide efficient visitor management services including screening registration and pass issuance to ensure secure yet smooth entry for all approved visitors.",
       icon: "📋",
     },
     {
       title: "Vehicle Control",
       description:
-        "We enforce vehicle control measures, including registration checks, vehicle inspections, and traffic management, to prevent unauthorized vehicles from entering restricted areas.",
+        "Our security personnel monitor and control all vehicle movements through access points including registration checks inspections and traffic coordination to prevent unauthorized access to restricted areas.",
       icon: "🚗",
     },
     {
       title: "Patrols and Surveillance",
       description:
-        "Our security personnel conduct regular patrols and surveillance of the surrounding area from gatehouses, ensuring comprehensive coverage and rapid response to any suspicious activity.",
+        "Our gatehouse teams carry out regular patrols and continuous monitoring of entry points and surrounding areas to maintain security awareness and ensure rapid response to any suspicious activity.",
       icon: "📹",
     },
   ];
@@ -94,7 +92,7 @@ function GateHouse() {
             {/* Badge - Slightly larger on mobile */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Entry Point Security Solutions
+                Professional Gate Security and Access Control
               </span>
             </div>
 
@@ -112,13 +110,13 @@ function GateHouse() {
 
             {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Marvellous Security Services offers comprehensive Gate House
-              Security solutions designed to fortify access control measures and
-              safeguard your premises against unauthorized entry and security
-              threats. Our dedicated team of security professionals stationed at
-              gatehouses ensures strict adherence to security protocols while
-              providing a welcoming and efficient point of entry for authorized
-              personnel and visitors.
+              Wego Pro Gatehouse Security Services offers comprehensive access
+              control solutions designed to strengthen entry point security and
+              protect your premises from unauthorized access and potential
+              threats. Our trained security personnel stationed at gate points
+              ensure strict compliance with security procedures while
+              maintaining a professional and efficient entry process for all
+              authorized staff, visitors, and deliveries.
             </p>
 
             <CallNow />
@@ -142,22 +140,27 @@ function GateHouse() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  Gate House Security is a critical aspect of controlling access
-                  to your property and maintaining a secure environment.
-                  Marvellous Security Services offers comprehensive Gate House
-                  Security solutions tailored to your specific needs.
+                  Gate House Security is a vital part of controlling access and
+                  maintaining a safe and secure environment for your premises.
+                  Wego Pro Ltd provides professional Gate House Security
+                  solutions tailored to meet the specific requirements of your
+                  site and operations.
                 </p>
+
                 <p>
-                  Our trained security personnel are stationed at gatehouses to
-                  monitor entry and exit points, verify credentials, and ensure
-                  only authorized individuals gain access to your premises. With
-                  our vigilant presence, advanced technology, and adherence to
-                  security protocols, we provide a robust defense against
-                  unauthorized entry, theft, and other security threats.
+                  Our trained security personnel are positioned at key entry and
+                  exit points to monitor access, verify credentials, and ensure
+                  that only authorized individuals, vehicles, and deliveries are
+                  permitted on site. Through strict adherence to security
+                  procedures, strong vigilance, and effective use of monitoring
+                  systems, we help prevent unauthorized access and security
+                  breaches.
                 </p>
+
                 <p>
-                  Trust Marvellous Security Services to safeguard your gatehouse
-                  and protect your property with professionalism and efficiency.
+                  You can rely on Wego Pro Ltd to deliver professional,
+                  efficient, and dependable gatehouse security that safeguards
+                  your property, staff, and operations at all times.
                 </p>
               </div>
             </div>
@@ -208,7 +211,7 @@ function GateHouse() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Why Choose Marvellous Security Services for Gate House Security
+              Why Choose Wego Pro Security Services for Gate House Security
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
@@ -245,7 +248,7 @@ function GateHouse() {
               Our Services
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Marvellous Gate House Security Services
+              Wego Pro Gate House Security Services
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>

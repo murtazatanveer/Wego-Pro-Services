@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 function Coverage() {
   const [coverageLoaded, setCoverageLoaded] = useState(false);
   const navigate = useNavigate();
+
   // Cities data organized by region
   const citiesByRegion = {
     "North West": [
@@ -84,11 +85,6 @@ function Coverage() {
       label: "UK Coverage",
       description: "Nationwide protection",
     },
-    {
-      number: "500+",
-      label: "Happy Clients",
-      description: "Trusted businesses",
-    },
   ];
 
   return (
@@ -111,7 +107,7 @@ function Coverage() {
         />
 
         {/* Dark Overlay with Gradient */}
-        <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-black/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80"></div>
 
         {/* Hero Text - Enhanced */}
         <div className="absolute inset-0 flex items-center justify-center">
@@ -130,14 +126,14 @@ function Coverage() {
 
             {/* Decorative Elements */}
             <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
+              <div className="w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
               <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
+              <div className="w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
             </div>
 
             {/* Subtitle */}
             <p className="text-gray-200 text-base md:text-lg max-w-2xl mx-auto px-4">
-              Protecting communities across the United Kingdom and Ireland
+              Protecting communities across the United Kingdom
             </p>
           </div>
         </div>
@@ -148,24 +144,24 @@ function Coverage() {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center reveal">
             <p className="text-blue-600 font-semibold tracking-wide mb-2 text-sm md:text-base">
-              Delivering Excellence Across the United Kingdom and Ireland
+              Delivering Excellence Across the United Kingdom
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
-              The ABC Security Coverage
+              The Wego Pro Security Coverage
             </h2>
             <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
-              ABC Security Services takes pride in offering our exceptional
-              security solutions across a diverse range of locations. Our
-              commitment to delivering excellence knows no bounds, and our
-              services are accessible in numerous cities and regions throughout
-              the United Kingdom and Ireland.
+              Wego Pro Ltd takes pride in delivering professional staffing and
+              security solutions across a wide range of locations throughout the
+              United Kingdom. Our commitment to excellence ensures that our
+              services are accessible in multiple cities and regions, providing
+              reliable protection and support wherever our clients need us.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Statistics Section - Redesigned with Cards */}
-      <section className="py-16 px-4 md:px-8 bg-linear-to-br from-gray-50 to-white">
+      {/* Statistics Section - Centered with Proper Spacing */}
+      <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-gray-50 to-white">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 reveal">
             <p className="text-blue-600 font-semibold tracking-wide mb-2">
@@ -177,26 +173,28 @@ function Coverage() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Centered Stats with flex instead of grid */}
+          <div className="flex flex-wrap justify-center items-center gap-8">
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal animation-delay-${index * 100}`}
+                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal w-full sm:w-64 md:w-72`}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Animated background gradient */}
-                <div className="absolute inset-0 bg-linear-to-br from-blue-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                 {/* Decorative line */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-blue-600 to-blue-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-blue-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
 
-                <div className="relative p-6 text-center">
+                <div className="relative p-8 text-center">
                   {/* Number */}
-                  <div className="text-4xl md:text-5xl font-bold text-blue-600 mb-2">
+                  <div className="text-5xl md:text-6xl font-bold text-blue-600 mb-3">
                     {stat.number}
                   </div>
 
                   {/* Label */}
-                  <div className="text-lg md:text-xl font-semibold text-gray-800 mb-2">
+                  <div className="text-xl md:text-2xl font-semibold text-gray-800 mb-2">
                     {stat.label}
                   </div>
 
@@ -236,7 +234,7 @@ function Coverage() {
               Our Service Locations
             </h2>
             <p className="text-gray-600">
-              Serving cities across the United Kingdom and Ireland
+              Serving cities across the United Kingdom
             </p>
             <div className="w-16 h-0.5 bg-blue-600 mx-auto mt-4 rounded-full"></div>
           </div>
@@ -295,7 +293,7 @@ function Coverage() {
                   </h3>
 
                   {/* Hover Info */}
-                  <div className="absolute inset-0 bg-linear-to-t from-blue-600 to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-300 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-gradient-to-t from-blue-600 to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-300 flex items-center justify-center">
                     <div className="text-white text-center p-3">
                       <svg
                         className="w-6 h-6 mx-auto mb-2"

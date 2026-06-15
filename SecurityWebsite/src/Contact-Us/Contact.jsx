@@ -10,32 +10,20 @@ function Contact() {
     {
       icon: "📞",
       title: "Phone",
-      details: ["0330 056 2268", "07453530324 (24hrs)"],
+      details: ["+44 7424 370084  (24hrs)"],
     },
     {
       icon: "✉️",
       title: "Email",
       details: [
-        "info@marvelloussecurityservices.co.uk",
-        "sales@marvelloussecurityservices.co.uk",
+        "info@wegoprosecurityservices.co.uk",
+        "sales@wegoprosecurityservices.co.uk",
       ],
     },
     {
       icon: "📍",
-      title: "Manchester Office",
-      details: [
-        "Suite 1 Ashfield House, Cheadle,",
-        "Greater Manchester SK8 1BB",
-      ],
-    },
-    {
-      icon: "🏢",
-      title: "Glasgow Office",
-      details: [
-        "Office 14, floor 2, Unite 24,",
-        "279 Abercromby St, Bridgeton,",
-        "Glasgow G40 2DD",
-      ],
+      title: "Office Location",
+      details: ["22 Balcurvie Road, Glasgow,", "United Kingdom, G34 9QJ"],
     },
   ];
 
@@ -92,7 +80,7 @@ function Contact() {
         </div>
       </div>
 
-      {/* Contact Information Cards - Redesigned like Coverage/Membership */}
+      {/* Contact Information Cards - 3 in a row */}
       <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-gray-50 to-white">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 reveal">
@@ -102,11 +90,13 @@ function Contact() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* 3 cards in a row using grid with exactly 3 columns on desktop */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
             {contactInfo.map((item, index) => (
               <div
                 key={index}
-                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal`}
+                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal w-full max-w-md`}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Animated background gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -114,26 +104,28 @@ function Contact() {
                 {/* Decorative line */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-blue-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
 
-                <div className="relative p-6 text-center">
-                  {/* Icon - Light Blue */}
-                  <div className="text-4xl mb-4 text-blue-400">{item.icon}</div>
+                <div className="relative p-8 text-center">
+                  {/* Icon - Light Blue with larger size */}
+                  <div className="text-5xl mb-4 text-blue-400">{item.icon}</div>
 
                   {/* Title */}
-                  <div className="text-lg md:text-xl font-semibold text-gray-800 mb-2">
+                  <div className="text-xl md:text-2xl font-semibold text-gray-800 mb-3">
                     {item.title}
                   </div>
 
-                  {/* Details */}
-                  <div className="text-sm text-gray-600 space-y-1">
+                  {/* Details with better spacing */}
+                  <div className="text-sm text-gray-600 space-y-2">
                     {item.details.map((detail, idx) => (
-                      <p key={idx}>{detail}</p>
+                      <p key={idx} className="leading-relaxed">
+                        {detail}
+                      </p>
                     ))}
                   </div>
 
                   {/* Icon indicator */}
-                  <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <svg
-                      className="w-5 h-5 mx-auto text-blue-400"
+                      className="w-5 h-5 mx-auto text-blue-500"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -160,16 +152,16 @@ function Contact() {
             Contact Us
           </p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
-            Get in Touch with ABC Security
+            Get in Touch with Wego Pro Ltd
           </h2>
           <div className="w-20 h-1 bg-blue-600 mx-auto mb-6 rounded-full"></div>
           <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-            Thank you for considering Marvellous Security Services Limited as
-            your trusted security partner. We are committed to delivering
-            top-tier security solutions for your peace of mind. Whether you have
-            inquiries, require a customized security plan, or want to discuss
-            your specific security needs, our dedicated team is ready to assist
-            you.
+            Thank you for considering Wego Pro Ltd as your trusted staffing and
+            security partner. We are committed to delivering reliable and
+            professional security solutions designed to give you complete peace
+            of mind. Whether you have questions, need a tailored security plan,
+            or want to discuss your specific requirements, our dedicated team is
+            ready to support you.
           </p>
         </div>
       </section>
@@ -188,7 +180,7 @@ function Contact() {
             >
               {/* Emergency Contact Card */}
               <a
-                href="tel:447424370084"
+                href="tel:+447424370084"
                 className="block bg-gradient-to-r from-red-600 to-red-700 rounded-2xl p-6 text-center shadow-lg transform hover:scale-102 transition-all duration-500 hover:shadow-xl cursor-pointer"
               >
                 <div className="text-4xl mb-3">🚨</div>

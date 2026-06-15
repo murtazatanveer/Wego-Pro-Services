@@ -214,7 +214,7 @@ function Header() {
             <div className="flex items-center gap-4">
               {/* Email Card */}
               <a
-                href="mailto:sales@abcsecurityservices.co.uk"
+                href="mailto:info@wegoprosecurityservices.co.uk"
                 className=" cursor-pointer group relative overflow-hidden bg-white/10 backdrop-blur-md rounded-2xl px-5 py-2.5 border border-white/20 hover:border-blue-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
               >
                 <div className="flex items-center gap-3">
@@ -238,7 +238,7 @@ function Header() {
                       Email Us
                     </span>
                     <span className="text-white text-sm font-medium hover:text-blue-300 transition-colors">
-                      sales@abcsecurityservices.co.uk
+                      info@wegoprosecurityservices.co.uk
                     </span>
                   </div>
                 </div>
@@ -247,7 +247,7 @@ function Header() {
 
               {/* Phone Card */}
               <a
-                href="tel:447424370084"
+                href="tel:+44 7424 370084"
                 className=" cursor-pointer group relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl px-5 py-2.5 shadow-lg hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300"
               >
                 <div className="flex items-center gap-3">

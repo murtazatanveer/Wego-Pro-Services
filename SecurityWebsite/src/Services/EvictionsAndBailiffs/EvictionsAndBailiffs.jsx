@@ -15,25 +15,25 @@ function EvictionsAndBailiffs() {
     {
       title: "Legal Compliance",
       description:
-        "Marvellous Security Services team of bailiffs operates in full compliance with relevant laws and regulations governing eviction procedures. We ensure that all actions taken are legally sound and executed with the highest ethical standards.",
+        "Wego Pro Evictions and Bailiffs Support Services operate in full compliance with applicable laws and court procedures, ensuring all actions are carried out lawfully and responsibly.",
       icon: "⚖️",
     },
     {
       title: "Professionalism and Integrity",
       description:
-        "We approach each eviction case with professionalism and integrity, recognizing the sensitivity and potential complexities involved. Our bailiffs conduct themselves with dignity and respect at all times.",
+        "We handle every eviction case with professionalism and integrity, maintaining high standards of conduct while managing sensitive situations with care and respect.",
       icon: "🤝",
     },
     {
       title: "Safety and Security",
       description:
-        "The safety and security of all individuals involved are our top priorities. Our bailiffs are trained to assess and mitigate potential risks, ensuring evictions are carried out in a safe and orderly manner.",
+        "The safety of all individuals involved is our top priority. Our teams are trained to manage risks effectively and ensure evictions are conducted in a controlled and secure manner.",
       icon: "🛡️",
     },
     {
       title: "Discretion and Sensitivity",
       description:
-        "We understand that evictions can be emotionally charged situations for all parties involved. Our team handles each case with discretion, sensitivity, and empathy, recognizing the human aspect of the process.",
+        "We approach every case with discretion and sensitivity, understanding the complexity of eviction situations and ensuring respectful handling of all parties involved.",
       icon: "💙",
     },
   ];
@@ -43,19 +43,19 @@ function EvictionsAndBailiffs() {
     {
       title: "Court-Ordered Evictions",
       description:
-        "We assist landlords and property managers in executing court-ordered evictions, ensuring that all legal requirements are met and the eviction process is carried out efficiently and lawfully.",
+        "Wego Pro Evictions and Bailiffs Support Services assist landlords and property managers in carrying out court ordered evictions in a lawful, controlled, and professional manner while ensuring compliance with all required procedures.",
       icon: "🏛️",
     },
     {
       title: "Serving Legal Notices",
       description:
-        "Our bailiffs specialize in serving legal notices, including possession orders, notices to quit, and other relevant documents, in accordance with legal procedures and timelines.",
+        "Our trained personnel support the proper delivery of legal notices including possession orders and other official documents, ensuring accurate and timely service in accordance with legal requirements.",
       icon: "📋",
     },
     {
       title: "Enforcing Repossession Orders",
       description:
-        "In cases of property repossession, our bailiffs are equipped to enforce repossession orders, facilitating the lawful recovery of property while prioritizing the safety of all parties involved.",
+        "We provide structured support in the enforcement of repossession orders, helping facilitate the lawful recovery of property while maintaining safety, professionalism, and respect for all parties involved.",
       icon: "🔑",
     },
   ];
@@ -88,7 +88,7 @@ function EvictionsAndBailiffs() {
             {/* Badge */}
             <div className="mb-3 sm:mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Professional Legal Support
+                Professional Eviction Support Services
               </span>
             </div>
 
@@ -106,13 +106,13 @@ function EvictionsAndBailiffs() {
 
             {/* Description - REMOVED ON MOBILE */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Marvellous Security Services understands that evictions and legal
-              proceedings require delicate handling with precision,
-              professionalism, and empathy. Our Evictions & Bailiffs services
-              are designed to assist landlords, property managers, and legal
-              professionals in executing court-ordered evictions, serving legal
-              notices, and enforcing repossession orders with the utmost respect
-              for all parties involved.
+              Wego Pro Evictions and Bailiffs Support Services understand that
+              eviction and legal property processes require careful handling
+              with professionalism, precision, and respect. Our services are
+              designed to support landlords, property managers, and legal
+              professionals during court ordered evictions, property
+              repossession, and enforcement procedures while maintaining order,
+              safety, and compliance throughout the process.
             </p>
 
             <CallNow />
@@ -136,27 +136,30 @@ function EvictionsAndBailiffs() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  When legal matters require swift and professional action,
-                  Marvellous Security Services is your trusted partner for
-                  Evictions & Bailiffs services. Our experienced team of
-                  bailiffs is trained to handle delicate situations with
-                  professionalism, compassion, and adherence to legal protocols.
+                  When legal property matters require swift and professional
+                  support, Wego Pro Evictions and Bailiffs Services act as a
+                  trusted partner for landlords, property managers, and legal
+                  professionals. Our trained teams handle sensitive situations
+                  with professionalism, respect, and full compliance with legal
+                  procedures.
                 </p>
+
                 <p>
-                  Whether it's carrying out court-ordered evictions, serving
-                  legal notices, or executing repossession orders, we prioritize
-                  safety, compliance, and respect for all parties involved. With
-                  our efficient and discreet approach, we aim to facilitate
-                  smooth and lawful resolutions while upholding the integrity of
-                  the legal process.
+                  Whether assisting with court ordered evictions, serving legal
+                  notices, or supporting property repossession processes, we
+                  prioritise safety, compliance, and dignity for all parties
+                  involved. Our structured and controlled approach helps ensure
+                  that legal processes are carried out smoothly, lawfully, and
+                  with minimal disruption.
                 </p>
+
                 <p>
-                  Additionally, we offer expert vacant site security services to
-                  prevent trespassing, theft, vandalism, and illicit activities
-                  on undeveloped and underutilized land. Regular patrols, access
-                  control, and risk monitoring are provided by our skilled
-                  security staff, guaranteeing that your vacant site is always
-                  safe, compliant, and well-protected.
+                  We also provide vacant property security services to help
+                  protect unoccupied sites from trespassing, theft, vandalism,
+                  and unauthorized activity. Through regular monitoring, access
+                  control support, and risk awareness measures, Wego Pro Ltd
+                  helps keep vacant properties secure and well protected at all
+                  times.
                 </p>
               </div>
             </div>
@@ -208,7 +211,7 @@ function EvictionsAndBailiffs() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Why Choose Marvellous Evictions & Bailiffs
+              Why Choose Wego Pro Evictions & Bailiffs
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
@@ -243,7 +246,7 @@ function EvictionsAndBailiffs() {
               Our Services
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Marvellous Eviction and Bailiffs Services
+              Wego Pro Eviction and Bailiffs Services
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>

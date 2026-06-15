@@ -14,37 +14,37 @@ function MeterReadings() {
     {
       title: "Comprehensive Meter Reading",
       description:
-        "Our experienced technicians conduct thorough meter readings for various utility meters, including electricity, gas, water, and heat.",
+        "Wego Pro Meter Reading Services provide accurate readings across electricity gas and water meters, ensuring reliable data collection for all types of properties.",
       icon: "📊",
     },
     {
       title: "Regular Monitoring",
       description:
-        "Marvellous Security Services offers regular monitoring schedules tailored to the specific needs and preferences of each property.",
+        "We offer scheduled meter reading services tailored to client requirements, ensuring consistent monitoring and up to date utility consumption records.",
       icon: "🕐",
     },
     {
       title: "Data Analysis and Reporting",
       description:
-        "Upon completing meter readings, we provide comprehensive reports detailing utility consumption data, trends, and analysis.",
+        "Our team delivers clear and structured reports based on meter readings, helping clients understand usage patterns and manage utilities more effectively.",
       icon: "📋",
     },
     {
       title: "Utility Billing Support",
       description:
-        "We offer utility billing support services to assist property owners and managers in accurately billing tenants for their utility usage.",
+        "We support property managers and owners by providing accurate data that assists in fair and transparent utility billing for tenants and occupants.",
       icon: "💰",
     },
     {
       title: "Customer Satisfaction",
       description:
-        "We prioritize customer satisfaction and strive to deliver exceptional service at every step of the meter reading process.",
+        "We focus on delivering reliable and accurate services that meet client expectations and ensure smooth utility management processes.",
       icon: "⭐",
     },
     {
-      title: "Cost-Effective Security",
+      title: "Cost-Effective Service",
       description:
-        "By accurately tracking utility usage and identifying areas for improvement, our services help optimize energy efficiency and reduce costs.",
+        "By improving accuracy in utility tracking, we help clients identify inefficiencies and reduce unnecessary consumption and operational costs.",
       icon: "💡",
     },
   ];
@@ -54,19 +54,19 @@ function MeterReadings() {
     {
       title: "Accuracy and Reliability",
       description:
-        "Our meter reading services ensure accurate and reliable monitoring of utility consumption, providing property owners and managers with valuable data for decision-making and cost management.",
+        "Wego Pro Meter Reading Services deliver precise and dependable utility data collection, enabling property owners and managers to make informed decisions and maintain effective cost control.",
       icon: "🎯",
     },
     {
       title: "Convenience and Efficiency",
       description:
-        "Outsourcing meter reading to Marvellous Security Services saves time and resources for property owners and managers, allowing them to focus on core responsibilities.",
+        "By outsourcing meter reading to Wego Pro Ltd, clients save time and operational effort while ensuring consistent and efficient management of utility monitoring tasks.",
       icon: "⚡",
     },
     {
       title: "Peace of Mind",
       description:
-        "With Marvellous Security Services managing meter readings for your property, you can have peace of mind knowing that your utility consumption is being monitored accurately and efficiently.",
+        "With Wego Pro Ltd handling meter reading services, clients can rely on accurate tracking and reporting of utility usage, ensuring confidence in their property management processes.",
       icon: "😊",
     },
   ];
@@ -117,12 +117,12 @@ function MeterReadings() {
 
             {/* Description - REMOVED ON MOBILE */}
             <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Marvellous Security Services offers professional meter reading
-              services designed to provide accurate and efficient monitoring of
-              utility consumption for residential, commercial, and industrial
-              properties. Our dedicated team of trained professionals ensures
-              precise meter readings, allowing property owners and managers to
-              manage utility usage effectively.
+              Wego Pro Meter Reading Services provide professional and reliable
+              solutions for accurate monitoring of utility consumption across
+              residential, commercial, and industrial properties. Our trained
+              personnel ensure precise meter readings, enabling property owners
+              and managers to effectively track usage, improve efficiency, and
+              maintain clear and reliable consumption records.
             </p>
 
             <CallNow />
@@ -146,26 +146,26 @@ function MeterReadings() {
 
               <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  Marvellous Security Services offers comprehensive Meter
-                  Reading solutions designed to provide accurate and efficient
-                  monitoring of utility consumption for residential, commercial,
-                  and industrial properties.
+                  Wego Pro Meter Reading Services provide professional and
+                  reliable solutions for accurate monitoring of utility
+                  consumption across residential, commercial, and industrial
+                  properties.
                 </p>
+
                 <p>
-                  Our dedicated team of trained professionals utilizes advanced
-                  equipment and techniques to collect precise meter readings for
-                  electricity, gas, water, and heat. We deliver timely reports
-                  containing detailed consumption data and analysis, empowering
-                  property owners and managers to track usage trends, identify
-                  inefficiencies, and make informed decisions to optimize energy
-                  consumption and reduce costs.
+                  Our trained professionals use reliable methods and equipment
+                  to record precise meter readings for electricity, gas, and
+                  water utilities. We deliver clear and timely consumption data
+                  that helps property owners and managers track usage patterns,
+                  identify inefficiencies, and make informed decisions to
+                  improve resource management and control costs.
                 </p>
+
                 <p>
-                  With customized solutions, expert guidance, and ongoing
-                  support, Marvellous Security Services ensures accuracy,
-                  reliability, and efficiency in utility management, ultimately
-                  helping clients enhance operational efficiency, minimize
-                  waste, and achieve cost savings.
+                  With tailored solutions, consistent reporting, and dependable
+                  support, Wego Pro Ltd ensures accuracy, transparency, and
+                  efficiency in utility monitoring, helping clients improve
+                  operational performance and reduce unnecessary waste.
                 </p>
               </div>
             </div>
@@ -215,7 +215,7 @@ function MeterReadings() {
               Our Services
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Key Features of Our Meter Reading Services
+              Key Features of Wego Pro Meter Reading Services
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
@@ -243,13 +243,13 @@ function MeterReadings() {
           {/* Additional Information Note */}
           <div className="mt-8 sm:mt-12 bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 sm:p-8 text-center reveal">
             <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-              Furthermore, Marvellous Security Services can provide ongoing
-              monitoring and analysis of utility data to identify opportunities
-              for improvement and cost savings. Our team conducts regular
-              reviews of meter readings, consumption patterns, and billing
-              statements to identify discrepancies or anomalies that may
-              indicate issues such as leaks, malfunctions, or unauthorized
-              usage.
+              Furthermore, Wego Pro Ltd provides ongoing monitoring and analysis
+              of utility data to identify opportunities for improved efficiency
+              and cost savings. Our team regularly reviews meter readings and
+              consumption patterns to detect discrepancies or unusual activity
+              that may indicate issues such as leaks, system faults, or
+              unauthorized usage, helping clients maintain accurate and
+              efficient utility management.
             </p>
           </div>
         </div>
@@ -263,8 +263,7 @@ function MeterReadings() {
               Why Choose Us
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-              Benefits of Choosing Marvellous Security Services for Meter
-              Reading
+              Benefits of Choosing Wego Pro Security Services for Meter Reading
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>

@@ -16,7 +16,7 @@ function AboutPage() {
     mission: {
       title: "Our Mission",
       description:
-        "The mission of Marvellous Security Services Ltd is to provide high-quality, affordable security solutions through our team of professional and well-trained experts. We aim to meet our clients' specific needs, ensuring their safety and satisfaction with innovative approaches. As a trusted provider, we are committed to excellence, continuously improving our services and the industry standard. Our goal is to empower our staff, exceed customer expectations, and uphold our responsibilities to the community and environment, making us the first choice for security services.",
+        "The mission of Wego Pro Ltd is to deliver high quality and reliable staffing and security solutions through a team of professional and well trained personnel. We focus on meeting the specific needs of our clients by providing tailored services that ensure safety, efficiency, and complete satisfaction. As a trusted security partner, we are committed to continuous improvement, operational excellence, and maintaining high industry standards. Our goal is to empower our workforce, exceed client expectations, and contribute positively to the safety of the communities and environments we serve.",
       image: logo,
       imageAlt: "Our Mission",
     },
@@ -26,12 +26,12 @@ function AboutPage() {
         {
           heading: "Our Vision",
           content:
-            "Our vision is to be the industry leader in security services, recognized by both our clients and employees. By setting new benchmarks for security, we aspire to become the preferred provider for businesses and individuals seeking reliable, effective protection. This vision is grounded in core values that define every aspect of our operations and interactions with clients.",
+            "Our vision at Wego Pro Ltd is to be a leading provider of staffing and security solutions, recognized for reliability and excellence. We aim to set high industry standards and become the preferred choice for organizations seeking trusted and effective protection, guided by strong core values in everything we do.",
         },
         {
           heading: "Our Values",
           content:
-            "At Marvellous Security Services Ltd, our values define who we are and how we serve. We bring passion and expertise to every project, with skilled professionals dedicated to client success and continuous growth. We foster a friendly, collaborative, and inclusive environment where every client feels respected, and every employee feels valued. Our flexible, innovative approach adapts to the unique needs of those we protect, and our commitment to making a positive impact extends beyond security. These principles drive us to deliver exceptional service, set industry standards, and make a lasting difference in our communities.",
+            "At Wego Pro Ltd, our values define how we work and serve. We are committed to professionalism, reliability, and client satisfaction. Our team delivers flexible and high quality security solutions while maintaining respect, integrity, and a strong focus on safety and continuous improvement.",
         },
       ],
       image: vision,
@@ -40,7 +40,7 @@ function AboutPage() {
     clients: {
       title: "Our Clients",
       description:
-        "At Marvellous Security Services Ltd, our clients are at the heart of everything we do. We proudly serve a diverse range of sectors, providing tailored security solutions to meet the unique needs of each client, from large corporations and government organizations to small businesses and private individuals. Our clients rely on us to ensure the safety and security of their people, assets, and facilities, and we are committed to delivering the highest level of service to earn and maintain their trust.",
+        "At Wego Pro Ltd, our clients are at the center of everything we do. We serve a wide range of sectors including businesses, events, construction sites, retail environments, and corporate facilities, providing tailored staffing and security solutions to meet their specific needs. Our clients depend on us to protect their people, assets, and operations, and we are committed to delivering consistent, reliable service that builds long term trust and confidence.",
       image: clients,
       imageAlt: "Our Clients",
     },
@@ -74,7 +74,7 @@ function AboutPage() {
             {/* Badge */}
             <div className="mb-4 inline-block">
               <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-sm md:text-base font-semibold px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Our Story
+                Our Purpose
               </span>
             </div>
 
@@ -92,7 +92,7 @@ function AboutPage() {
 
             {/* Subtitle */}
             <p className="text-gray-200 text-base md:text-lg max-w-2xl mx-auto px-4">
-              Securing Your World Since 1999
+              Securing Your World
             </p>
           </div>
         </div>
@@ -148,7 +148,7 @@ function AboutPage() {
                     {tabContent.mission.title}
                   </h2>
                   <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
-                  <p className="text-gray-600 text-base md:text-lg leading-relaxed">
+                  <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
                     {tabContent.mission.description}
                   </p>
                 </>
@@ -162,7 +162,7 @@ function AboutPage() {
                         {section.heading}
                       </h2>
                       <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
-                      <p className="text-gray-600 text-base md:text-lg leading-relaxed">
+                      <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
                         {section.content}
                       </p>
                     </div>
@@ -176,7 +176,7 @@ function AboutPage() {
                     {tabContent.clients.title}
                   </h2>
                   <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
-                  <p className="text-gray-600 text-base md:text-lg leading-relaxed">
+                  <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
                     {tabContent.clients.description}
                   </p>
                 </>
@@ -242,80 +242,10 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Statistics / Trust Indicators Section */}
-      <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-gray-50 to-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12 reveal">
-            <p className="text-blue-600 font-semibold tracking-wide mb-2">
-              Our Impact
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800">
-              Our Performance Metrics
-            </h2>
-            <div className="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                number: "25+",
-                label: "Years of Experience",
-                description: "Industry leaders since 1999",
-              },
-              {
-                number: "500+",
-                label: "Happy Clients",
-                description: "Trusted businesses & individuals",
-              },
-              {
-                number: "24/7",
-                label: "Support Available",
-                description: "Round the clock protection",
-              },
-            ].map((stat, index) => (
-              <div
-                key={index}
-                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-blue-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-                <div className="relative p-6 text-center">
-                  <div className="text-4xl md:text-5xl font-bold text-blue-600 mb-2">
-                    {stat.number}
-                  </div>
-                  <div className="text-lg md:text-xl font-semibold text-gray-800 mb-2">
-                    {stat.label}
-                  </div>
-                  <div className="text-sm text-gray-500">
-                    {stat.description}
-                  </div>
-                  <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <svg
-                      className="w-5 h-5 mx-auto text-blue-500"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <ServicesContact
         heading={"Secure Your Business with Confidence"}
         subHeading={
-          "Join hundreds of satisfied clients who trust us for their security needs"
+          "Join satisfied clients who trust us for their security needs"
         }
       />
     </main>

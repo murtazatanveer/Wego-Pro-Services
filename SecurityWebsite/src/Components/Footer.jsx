@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import logo from "./assets/DarkLogo.png";
 import companyLogo from "../Context/assets/Logo.png";
 
@@ -23,8 +24,7 @@ function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Column 1: Logo & About */}
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                {/* Company Logo */}
+              <Link to="/home" className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg transform transition-transform hover:scale-105 ring-2 ring-blue-400/50 overflow-hidden">
                   <img
                     src={companyLogo}
@@ -41,10 +41,10 @@ function Footer() {
                     </span>
                   </h2>
                 </div>
-              </div>
+              </Link>
               <p className="text-sm leading-relaxed">
-                ABC Security Services Limited is dedicated to ensuring your
-                safety and security across the United Kingdom and Ireland.
+                Wego Pro Security Services Limited is dedicated to ensuring your
+                safety and security across the United Kingdom.
               </p>
               <div className="flex gap-3 pt-2">
                 {["facebook", "twitter", "instagram", "youtube"].map(
@@ -82,24 +82,62 @@ function Footer() {
             <div>
               <h3 className="text-white font-bold text-lg mb-4">Quick Links</h3>
               <ul className="space-y-2 text-sm">
-                {[
-                  "Quality Policy Statement",
-                  "Health, Safety & Wellbeing Policy",
-                  "Social Values",
-                  "Carbon Reduction Plan (CRP)",
-                  "Corporate Social Responsibility Policy",
-                  "Slavery Policy",
-                  "Privacy Policy",
-                ].map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
+                <li>
+                  <Link
+                    to="/quality-policy-statement"
+                    className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
+                  >
+                    Quality Policy Statement
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/health-safety-wellbeing-policy"
+                    className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
+                  >
+                    Health, Safety & Wellbeing Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/social-values"
+                    className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
+                  >
+                    Social Values
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/carbon-reduction-plan"
+                    className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
+                  >
+                    Carbon Reduction Plan (CRP)
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/corporate-social-responsibility"
+                    className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
+                  >
+                    Corporate Social Responsibility Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/slavery-policy"
+                    className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
+                  >
+                    Slavery Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/privacy-policy"
+                    className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
                 <li>
                   <a
                     href="https://www.gov.uk/terrorism-national-emergency"
@@ -210,8 +248,7 @@ function Footer() {
                     />
                   </svg>
                   <span>
-                    Manchester Office: Suite 1 Ashfield House, Cheadle, Greater
-                    Manchester SK8 1BB
+                    22 Balcurvie Road, Glasgow, United Kingdom, G34 9QJ
                   </span>
                 </li>
               </ul>
@@ -220,7 +257,8 @@ function Footer() {
 
           <div className="border-t border-gray-800 mt-12 pt-8 text-center text-sm">
             <p>
-              &copy; 2024 ABC Security Services Limited. All rights reserved.
+              &copy; 2026 Wego Pro Security Services Limited. All rights
+              reserved.
             </p>
           </div>
         </div>
