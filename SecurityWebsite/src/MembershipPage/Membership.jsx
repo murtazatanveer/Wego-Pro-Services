@@ -1,42 +1,78 @@
 import { useState } from "react";
 import membership from "./assets/Membership3.png";
-import sia from "./assets/Sia.png";
 import iso from "./assets/Iso.png";
 import safe from "./assets/SafeContractor.png";
+import cop110 from "./assets/Cop119.png";
+import iso14001 from "./assets/Iso14001.png";
+import iso22301 from "./assets/Iso22301.png";
+import iso27001 from "./assets/Iso27001.png";
+import iso45001 from "./assets/Iso45001.png";
 
 function Membership() {
   const [membershipLoaded, setMembershipLoaded] = useState(false);
   const [imageLoaded, setImageLoaded] = useState({});
 
-  // Accreditation data - Only SIA, ISO, and SafeContractor
+  // Accreditation data
   const accreditations = [
     {
       id: 1,
-      name: "SIA Approved Contractor",
-      image: sia,
-      description:
-        "The Approved Contractor Scheme (ACS) has been designed by the Security Industry Authority (SIA) in consultation with representatives from across the industry, its objective is to assist and raise performance standards in the Guarding Services sector and the company will be audited annually on regular basis.",
-      category: "Government",
-    },
-    {
-      id: 2,
-      name: "ISO Certified",
+      name: "ISO 9001",
       image: iso,
       description:
         "ISO certification is a system of Standards used by companies and businesses to show their commitment to improving practices across a range of products and services. Whether it's to illustrate quality management, reduce your carbon footprint, safeguard your information security or showcase your commitment to Health & Safety.",
-      category: "Standards",
+      category: "Quality Management",
+    },
+    {
+      id: 2,
+      name: "ISO 14001",
+      image: iso14001,
+      description:
+        "ISO 14001 demonstrates Wego Pro Ltd's commitment to responsible environmental management and sustainable business practices. This certification reflects our focus on reducing environmental impact, improving resource efficiency, and maintaining effective environmental controls across our operations.",
+      category: "Environmental",
     },
     {
       id: 3,
+      name: "ISO 22301",
+      image: iso22301,
+      description:
+        "ISO 22301 demonstrates Wego Pro Ltd's commitment to ensuring the continuity of critical operations during disruptions or unexpected events. This certification reflects our focus on risk preparedness, operational resilience, and maintaining consistent service delivery under all circumstances.",
+      category: "Business Continuity",
+    },
+    {
+      id: 4,
+      name: "ISO 27001",
+      image: iso27001,
+      description:
+        "ISO 27001 demonstrates Wego Pro Ltd's commitment to protecting sensitive information through effective information security management practices. This certification reflects our focus on data confidentiality, integrity, and availability while ensuring risks are managed and information assets remain secure.",
+      category: "Information Security",
+    },
+    {
+      id: 5,
+      name: "ISO 45001",
+      image: iso45001,
+      description:
+        "ISO 45001 demonstrates Wego Pro Ltd's commitment to maintaining a safe and healthy working environment for employees, clients, and stakeholders. This certification reflects our focus on risk management, workplace safety, and the continuous improvement of health and safety practices across our operations.",
+      category: "Health & Safety",
+    },
+    {
+      id: 6,
       name: "SafeContractor",
       image: safe,
       description:
         "SafeContractor certification assures customers that you meet all of the standards and regulations they require. It helps you win more of the work you need to grow your business, with more than 450 hiring companies already using our platform to source supply chain partners.",
       category: "Compliance",
     },
+    {
+      id: 7,
+      name: "COP 119",
+      image: cop110,
+      description:
+        "COP 119 demonstrates Wego Pro Ltd's commitment to maintaining high standards of professional practice and compliance within the security industry. This certification reflects our focus on operational competence, regulatory adherence, and the delivery of consistent, reliable, and trusted security services.",
+      category: "Professional Standards",
+    },
   ];
 
-  // Statistics data - Centered properly
+  // Statistics data
   const stats = [
     { number: "100%", label: "Compliant", description: "Always audited" },
     { number: "Audited", label: "Annually", description: "Regular reviews" },
@@ -186,7 +222,7 @@ function Membership() {
         </div>
       </section>
 
-      {/* Accreditations Grid - Only 3 certifications */}
+      {/* Accreditations Grid */}
       <section className="py-16 px-4 md:px-8 bg-gray-50">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 reveal">
@@ -233,28 +269,12 @@ function Membership() {
                       {item.name}
                     </h3>
 
-                    {/* Full Description - No truncation */}
+                    {/* Full Description */}
                     <p className="text-gray-600 text-sm leading-relaxed mb-4">
                       {item.description}
                     </p>
 
-                    {/* Certificate Button - Blue Background */}
-                    <button className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-lg text-sm transition-all duration-300 transform hover:scale-105 shadow-md group/btn">
-                      <span>View Certificate</span>
-                      <svg
-                        className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
-                    </button>
+                    {/* Certificate Button - REMOVED */}
                   </div>
                 </div>
               </div>

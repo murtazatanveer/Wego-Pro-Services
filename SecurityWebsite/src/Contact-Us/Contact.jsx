@@ -48,7 +48,7 @@ function Contact() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/50 to-black/60"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-black/60 via-black/50 to-black/60"></div>
 
         {/* Hero Text */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -67,9 +67,9 @@ function Contact() {
 
             {/* Decorative Elements */}
             <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
+              <div className="w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
               <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
+              <div className="w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
             </div>
 
             {/* Subtitle */}
@@ -81,7 +81,7 @@ function Contact() {
       </div>
 
       {/* Contact Information Cards - 3 in a row */}
-      <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-gray-50 to-white">
+      <section className="py-16 px-4 md:px-8 bg-linear-to-br from-gray-50 to-white">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 reveal">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800">
@@ -99,10 +99,10 @@ function Contact() {
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Animated background gradient */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 bg-linear-to-br from-blue-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                 {/* Decorative line */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-blue-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-blue-600 to-blue-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
 
                 <div className="relative p-8 text-center">
                   {/* Icon - Light Blue with larger size */}
@@ -180,8 +180,8 @@ function Contact() {
             >
               {/* Emergency Contact Card */}
               <a
-                href="tel:+447424370084"
-                className="block bg-gradient-to-r from-red-600 to-red-700 rounded-2xl p-6 text-center shadow-lg transform hover:scale-102 transition-all duration-500 hover:shadow-xl cursor-pointer"
+                href="tel:+44 7424 370084"
+                className="block bg-linear-to-r from-red-600 to-red-700 rounded-2xl p-6 text-center shadow-lg transform hover:scale-102 transition-all duration-500 hover:shadow-xl cursor-pointer"
               >
                 <div className="text-4xl mb-3">🚨</div>
                 <h3 className="text-xl font-bold text-white mb-2">
@@ -198,29 +198,22 @@ function Contact() {
                 </p>
               </a>
 
-              {/* Business Hours */}
-              <div className="bg-white rounded-2xl p-6 shadow-lg">
-                <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                  <span>🕐</span> Business Hours
+              {/* 24/7 Available Card - NEW */}
+              <div className="bg-linear-to-r from-green-600 to-green-700 rounded-2xl p-6 text-center shadow-lg transform hover:scale-102 transition-all duration-500 hover:shadow-xl">
+                <h3 className="text-xl font-bold text-white mb-2">
+                  24/7 Available
                 </h3>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Monday - Friday:</span>
-                    <span className="text-gray-800 font-semibold">
-                      9:00 AM - 6:00 PM
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Saturday:</span>
-                    <span className="text-gray-800 font-semibold">
-                      10:00 AM - 4:00 PM
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Sunday:</span>
-                    <span className="text-gray-800 font-semibold">Closed</span>
-                  </div>
+                <p className="text-green-100 text-sm mb-3">
+                  Always ready to serve you
+                </p>
+                <div className="flex justify-center gap-2 mb-3">
+                  <span className="inline-block w-2 h-2 bg-green-300 rounded-full animate-pulse"></span>
+                  <span className="text-green-100 text-sm">Live Support</span>
                 </div>
+                <p className="text-green-100 text-xs">
+                  Our team is available 24 hours a day, 7 days a week to assist
+                  you
+                </p>
               </div>
             </div>
           </div>

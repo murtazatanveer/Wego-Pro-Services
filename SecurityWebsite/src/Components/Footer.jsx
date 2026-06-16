@@ -157,7 +157,7 @@ function Footer() {
               <ul className="space-y-2 text-sm">
                 <li>
                   <a
-                    href="tel:447424370084"
+                    href="tel:+44 7424 370084"
                     className="flex items-center gap-2 group"
                   >
                     <svg
