@@ -5,6 +5,8 @@ import ServicesContact from "../../Components/ServicesContact";
 import gate1 from "./assets/GateHouse.png";
 import gate2 from "./assets/GateHouse2.png";
 import CallNow from "../../Components/CallNow";
+import WhyChooseService from "../../Components/WhyChooseService";
+import Applications from "../../Components/Applications";
 
 function GateHouse() {
   const [gate1Loaded, setGate1Loaded] = useState(false);
@@ -216,27 +218,7 @@ function GateHouse() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            {whyChooseFeatures.map((feature, index) => (
-              <div
-                key={index}
-                className={`group bg-gray-50 rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="text-3xl sm:text-4xl">{feature.icon}</div>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">
-                      {feature.title}
-                    </h3>
-                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <WhyChooseService features={whyChooseFeatures} />
         </div>
       </section>
 
@@ -252,26 +234,7 @@ function GateHouse() {
             </h2>
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            {gateServices.map((service, index) => (
-              <div
-                key={index}
-                className={`group bg-white rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
-                  <div className="text-2xl sm:text-3xl">{service.icon}</div>
-                  <h3 className="text-base sm:text-lg font-bold text-gray-800">
-                    {service.title}
-                  </h3>
-                </div>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed pl-8 sm:pl-12">
-                  {service.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Applications services={gateServices} />
         </div>
       </section>
 

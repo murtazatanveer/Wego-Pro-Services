@@ -5,6 +5,8 @@ import ServicesContact from "../../Components/ServicesContact";
 import CallNow from "../../Components/CallNow";
 import theatre from "./assets/Theatres.png";
 import theatre2 from "./assets/Theatres2.png";
+import WhyChooseService from "../../Components/WhyChooseService";
+import Applications from "../../Components/Applications";
 
 function TheatresAndHall() {
   const [theatreLoaded, setTheatreLoaded] = useState(false);
@@ -220,25 +222,7 @@ function TheatresAndHall() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {keyFeatures.map((feature, index) => (
-              <div
-                key={index}
-                className={`group bg-gray-50 rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="text-3xl sm:text-4xl mb-3 sm:mb-4">
-                  {feature.icon}
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-2 sm:mb-3">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <WhyChooseService features={keyFeatures} />
 
           {/* Trust Message */}
           <div className="mt-8 sm:mt-12 bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 sm:p-8 text-center reveal">
@@ -266,25 +250,7 @@ function TheatresAndHall() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            {whyChooseFeatures.map((feature, index) => (
-              <div
-                key={index}
-                className={`group bg-white rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 text-center reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">
-                  {feature.icon}
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-2 sm:mb-3">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Applications services={keyFeatures} />
         </div>
       </section>
 

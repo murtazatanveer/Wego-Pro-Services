@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { firestore } from "./firebase-config";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import darkLogo from "../Components/assets/DarkLogo.png";
 import usePageTitle from "../Hooks/usePageTitle";
 
 function Dashboard() {
-  usePageTitle();
+  usePageTitle("Admin Dashboard");
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [submissions, setSubmissions] = useState([]);
@@ -181,7 +181,9 @@ function Dashboard() {
 
       <div className="relative min-h-screen px-4 py-8 md:px-8 lg:px-12">
         <div className="container mx-auto max-w-7xl">
-          {/* Redesigned Header Section */}
+          {/* ================================================ */}
+          {/* 🚀 UPDATED HEADER SECTION WITH SETTINGS BUTTON */}
+          {/* ================================================ */}
           <div className="mb-8 animate-fade-in-up">
             <div className="relative overflow-hidden bg-linear-to-r from-blue-600/20 via-blue-500/20 to-blue-600/20 backdrop-blur-md rounded-2xl border border-white/20 p-6 mb-6">
               <div className="absolute inset-0 bg-linear-to-r from-transparent via-blue-400/10 to-transparent animate-shimmer"></div>
@@ -189,6 +191,7 @@ function Dashboard() {
               <div className="absolute bottom-0 left-0 w-40 h-40 bg-purple-500/10 rounded-full blur-2xl animate-pulse delay-1000"></div>
 
               <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-4">
+                {/* Left Side - Title & Welcome */}
                 <div className="flex items-center gap-4">
                   <div className="relative">
                     <div className="absolute inset-0 bg-blue-500 rounded-full blur-lg animate-ping opacity-20"></div>
@@ -223,7 +226,9 @@ function Dashboard() {
                   </div>
                 </div>
 
+                {/* Right Side - Action Buttons */}
                 <div className="flex items-center gap-3">
+                  {/* Total Requests Stat Button */}
                   <div className="group relative overflow-hidden bg-white/10 backdrop-blur-md rounded-xl px-5 py-2.5 border border-white/20 transition-all duration-300 hover:bg-white/20 hover:scale-105 hover:shadow-lg cursor-pointer">
                     <div className="absolute inset-0 bg-linear-to-r from-blue-600/0 via-blue-600/20 to-blue-600/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                     <div className="relative flex items-center gap-2">
@@ -251,6 +256,39 @@ function Dashboard() {
                     </div>
                   </div>
 
+                  {/* 🛠️ NEW SETTINGS / CHANGE CREDENTIALS BUTTON */}
+                  <Link
+                    to="/admin/change-credentials"
+                    className="group relative overflow-hidden bg-white/10 backdrop-blur-md rounded-xl px-5 py-2.5 border border-white/20 transition-all duration-300 hover:bg-white/20 hover:scale-105 hover:shadow-lg cursor-pointer"
+                  >
+                    <div className="absolute inset-0 bg-linear-to-r from-blue-600/0 via-blue-600/20 to-blue-600/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                    <div className="relative flex items-center gap-2">
+                      <svg
+                        className="w-5 h-5 text-blue-300"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
+                      <span className="relative z-10 font-semibold text-white">
+                        Settings
+                      </span>
+                    </div>
+                  </Link>
+
+                  {/* Logout Button */}
                   <button
                     onClick={handleLogout}
                     className="group relative overflow-hidden bg-red-600/80 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl transition-all duration-300 transform hover:scale-105 flex items-center gap-2 shadow-lg hover:shadow-red-500/30 cursor-pointer"
@@ -275,7 +313,7 @@ function Dashboard() {
               </div>
             </div>
 
-            {/* Quick Stats Row - Removed Response Rate */}
+            {/* Quick Stats Row - (Optional: kept from your original code, remove if you don't want it) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
               <div className="group bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 hover:bg-white/10 transition-all duration-300 hover:scale-102 cursor-pointer">
                 <div className="flex items-center justify-between">
@@ -396,6 +434,9 @@ function Dashboard() {
 
             <div className="w-full h-0.5 bg-linear-to-r from-transparent via-blue-400 to-transparent mt-4"></div>
           </div>
+          {/* ================================================ */}
+          {/* ✅ END OF UPDATED HEADER SECTION */}
+          {/* ================================================ */}
 
           {/* Filters Section */}
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 mb-8 border border-white/20 animate-fade-in-up transition-all duration-300 hover:bg-white/15 hover:border-white/30">

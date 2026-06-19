@@ -6,7 +6,7 @@ import darkLogo from "../Components/assets/DarkLogo.png";
 import usePageTitle from "../Hooks/usePageTitle";
 
 function Login() {
-  usePageTitle()
+  usePageTitle("Admin Login");
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -22,33 +22,22 @@ function Login() {
 
       if (isLoggedIn === "true" && storedUsername) {
         try {
-          // Verify stored credentials still match the admin document
           const adminDocRef = doc(firestore, "admin", "admin");
           const adminDoc = await getDoc(adminDocRef);
 
           if (adminDoc.exists()) {
             const adminData = adminDoc.data();
-            // Check if stored username matches the document
             if (adminData.userName === storedUsername) {
-              // Session is valid, redirect to dashboard
               navigate("/admin/dashboard");
               return;
-            } else {
-              // Stored username doesn't match, clear invalid session
-              sessionStorage.removeItem("isAdminLoggedIn");
-              sessionStorage.removeItem("adminUsername");
             }
-          } else {
-            // Admin document doesn't exist, clear session
-            sessionStorage.removeItem("isAdminLoggedIn");
-            sessionStorage.removeItem("adminUsername");
           }
         } catch (err) {
           console.error("Session verification error:", err);
-          // Clear session on error to be safe
-          sessionStorage.removeItem("isAdminLoggedIn");
-          sessionStorage.removeItem("adminUsername");
         }
+        // Clear invalid session
+        sessionStorage.removeItem("isAdminLoggedIn");
+        sessionStorage.removeItem("adminUsername");
       }
       setCheckingSession(false);
     };
@@ -67,7 +56,6 @@ function Login() {
 
       if (adminDoc.exists()) {
         const adminData = adminDoc.data();
-
         if (adminData.userName === username && adminData.pass === password) {
           sessionStorage.setItem("isAdminLoggedIn", "true");
           sessionStorage.setItem("adminUsername", username);
@@ -76,7 +64,7 @@ function Login() {
           setError("Invalid username or password");
         }
       } else {
-        setError("Admin account not found. Please contact support.");
+        setError("Admin account not found.");
       }
     } catch (err) {
       console.error("Login error:", err);
@@ -86,7 +74,6 @@ function Login() {
     }
   };
 
-  // Show loading indicator while checking session
   if (checkingSession) {
     return (
       <main className="relative min-h-screen w-full overflow-hidden">
@@ -110,7 +97,6 @@ function Login() {
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden">
-      {/* Background Image - Full Page */}
       <div className="absolute inset-0 w-full h-full">
         <img
           src={darkLogo}
@@ -120,7 +106,6 @@ function Login() {
         <div className="absolute inset-0 bg-black/30"></div>
       </div>
 
-      {/* Login Card */}
       <div className="relative min-h-screen flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md animate-fade-in-up">
           <div className="relative bg-white/20 backdrop-blur-md rounded-2xl shadow-2xl border border-white/30 p-8 md:p-10">
@@ -219,15 +204,6 @@ function Login() {
                 </div>
               </div>
 
-              <div className="flex justify-end">
-                <Link
-                  to="/admin/change-credentials"
-                  className="text-sm text-blue-300 hover:text-white transition-colors duration-300"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-
               <button
                 type="submit"
                 disabled={loading}
@@ -276,18 +252,6 @@ function Login() {
                   </>
                 )}
               </button>
-
-              <div className="text-center pt-4">
-                <p className="text-blue-200 text-sm">
-                  Need to update credentials?{" "}
-                  <Link
-                    to="/admin/change-credentials"
-                    className="text-white font-semibold hover:text-blue-300 transition-colors duration-300"
-                  >
-                    Change Credentials
-                  </Link>
-                </p>
-              </div>
             </form>
           </div>
         </div>

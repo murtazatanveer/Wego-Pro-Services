@@ -155,7 +155,7 @@ function Membership() {
         </div>
       </section>
 
-      {/* Statistics Section - Light Background with Cards - Centered */}
+      {/* Statistics Section - UPDATED RESPONSIVE GRID */}
       <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-gray-50 to-white">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12 reveal">
@@ -168,13 +168,12 @@ function Membership() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
           </div>
 
-          <div className="flex justify-center items-center gap-6">
+          {/* Responsive Grid Layout */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal w-full max-w-xs ${
-                  index === 0 ? "lg:w-80" : "lg:w-80"
-                }`}
+                className={`group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden reveal`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Animated background gradient */}

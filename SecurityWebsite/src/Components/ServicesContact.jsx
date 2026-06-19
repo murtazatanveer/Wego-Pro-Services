@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import "./ServicesContact.css";
 
 function ServicesContact({ heading, subHeading }) {
   const navigate = useNavigate();

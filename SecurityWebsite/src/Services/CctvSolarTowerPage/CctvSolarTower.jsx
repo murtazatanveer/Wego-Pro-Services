@@ -5,6 +5,8 @@ import ServicesContact from "../../Components/ServicesContact";
 import cctv from "../../Context/assets/cctv.png";
 import cctvFootage from "./assets/cctvFootage.png";
 import CallNow from "../../Components/CallNow";
+import WhyChooseService from "../../Components/WhyChooseService";
+import Applications from "../../Components/Applications";
 
 function CctvSolarTower() {
   const [cctvLoaded, setCctvLoaded] = useState(false);
@@ -225,25 +227,7 @@ function CctvSolarTower() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {keyFeatures.map((feature, index) => (
-              <div
-                key={index}
-                className={`group bg-gray-50 rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
-                  <div className="text-3xl sm:text-4xl">{feature.icon}</div>
-                  <h3 className="text-base sm:text-lg font-bold text-gray-800">
-                    {feature.title}
-                  </h3>
-                </div>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed pl-8 sm:pl-12">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <WhyChooseService features={keyFeatures} />
         </div>
       </section>
 
@@ -260,25 +244,7 @@ function CctvSolarTower() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            {applications.map((app, index) => (
-              <div
-                key={index}
-                className={`group bg-white rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 text-center reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">
-                  {app.icon}
-                </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">
-                  {app.title}
-                </h3>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                  {app.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Applications services={applications} />
         </div>
       </section>
 

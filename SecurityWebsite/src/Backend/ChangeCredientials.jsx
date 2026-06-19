@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react"; // Added useEffect
 import { useNavigate, Link } from "react-router-dom";
 import { firestore } from "./firebase-config";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
@@ -6,40 +6,39 @@ import darkLogo from "../Components/assets/DarkLogo.png";
 import usePageTitle from "../Hooks/usePageTitle";
 
 function ChangeCredentials() {
-  usePageTitle();
+  usePageTitle("Change Credentials");
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // Form state
   const [oldUsername, setOldUsername] = useState("");
   const [newUsername, setNewUsername] = useState("");
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
 
-  // Validation functions
+  // 🔒 PROTECTION LOGIC: Check if admin is logged in
+  useEffect(() => {
+    const isLoggedIn = sessionStorage.getItem("isAdminLoggedIn");
+    // If not logged in, IMMEDIATELY kick them back to the login page
+    if (isLoggedIn !== "true") {
+      navigate("/admin");
+    }
+  }, [navigate]);
+
   const validateUsername = (username) => {
     const hasLetter = /[a-zA-Z]/.test(username);
     const hasNumber = /[0-9]/.test(username);
     const isValidLength = username.length >= 8;
-
-    if (!isValidLength) {
-      return "Username must be at least 8 characters long";
-    }
-    if (!hasLetter) {
-      return "Username must contain at least one letter";
-    }
-    if (!hasNumber) {
-      return "Username must contain at least one number";
-    }
+    if (!isValidLength) return "Username must be at least 8 characters long";
+    if (!hasLetter) return "Username must contain at least one letter";
+    if (!hasNumber) return "Username must contain at least one number";
     return null;
   };
 
   const validatePassword = (password) => {
-    if (password.length < 8) {
+    if (password.length < 8)
       return "Password must be at least 8 characters long";
-    }
     return null;
   };
 
@@ -48,14 +47,12 @@ function ChangeCredentials() {
     setError("");
     setSuccess("");
 
-    // Validate new username
     const usernameError = validateUsername(newUsername);
     if (usernameError) {
       setError(usernameError);
       return;
     }
 
-    // Validate new password
     const passwordError = validatePassword(newPassword);
     if (passwordError) {
       setError(passwordError);
@@ -65,7 +62,6 @@ function ChangeCredentials() {
     setLoading(true);
 
     try {
-      // Fetch current admin document
       const adminDocRef = doc(firestore, "admin", "admin");
       const adminDoc = await getDoc(adminDocRef);
 
@@ -77,7 +73,6 @@ function ChangeCredentials() {
 
       const adminData = adminDoc.data();
 
-      // Verify old username and password with document
       if (adminData.userName !== oldUsername) {
         setError("Old username is incorrect");
         setLoading(false);
@@ -90,13 +85,11 @@ function ChangeCredentials() {
         return;
       }
 
-      // Update ONLY username and password in the document
       await updateDoc(adminDocRef, {
         userName: newUsername,
         pass: newPassword,
       });
 
-      // Update session storage with new username (if user was logged in)
       if (sessionStorage.getItem("isAdminLoggedIn") === "true") {
         sessionStorage.setItem("adminUsername", newUsername);
       }
@@ -104,14 +97,11 @@ function ChangeCredentials() {
       setSuccess(
         "Credentials updated successfully! Please login with your new credentials.",
       );
-
-      // Clear form
       setOldUsername("");
       setNewUsername("");
       setOldPassword("");
       setNewPassword("");
 
-      // Redirect to admin login page after 2 seconds
       setTimeout(() => {
         navigate("/admin");
       }, 2000);
@@ -125,7 +115,7 @@ function ChangeCredentials() {
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden">
-      {/* Background Image - Full Page */}
+      {/* Background Image */}
       <div className="absolute inset-0 w-full h-full">
         <img
           src={darkLogo}
@@ -141,7 +131,6 @@ function ChangeCredentials() {
           <div className="relative bg-white/20 backdrop-blur-md rounded-2xl shadow-2xl border border-white/30 p-8 md:p-10">
             <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full"></div>
 
-            {/* Icon Section */}
             <div className="text-center mb-8">
               <div className="w-20 h-20 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                 <svg
@@ -166,29 +155,22 @@ function ChangeCredentials() {
               </p>
             </div>
 
-            {/* Error Message */}
             {error && (
               <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-200 text-sm text-center">
                 {error}
               </div>
             )}
-
-            {/* Success Message */}
             {success && (
               <div className="mb-4 p-3 bg-green-500/20 border border-green-500/50 rounded-lg text-green-200 text-sm text-center">
                 {success}
               </div>
             )}
 
-            {/* Change Credentials Form */}
             <form onSubmit={handleUpdate} className="space-y-6">
-              {/* Username Section */}
               <div>
                 <h3 className="text-white text-md font-semibold mb-3 border-b border-white/20 pb-2">
                   Username Settings
                 </h3>
-
-                {/* Old Username Field */}
                 <div className="mb-4">
                   <label className="block text-white text-sm font-semibold mb-2">
                     Old Username
@@ -219,8 +201,6 @@ function ChangeCredentials() {
                     />
                   </div>
                 </div>
-
-                {/* New Username Field */}
                 <div>
                   <label className="block text-white text-sm font-semibold mb-2">
                     New Username
@@ -257,13 +237,10 @@ function ChangeCredentials() {
                 </div>
               </div>
 
-              {/* Password Section */}
               <div>
                 <h3 className="text-white text-md font-semibold mb-3 border-b border-white/20 pb-2">
                   Password Settings
                 </h3>
-
-                {/* Old Password Field */}
                 <div className="mb-4">
                   <label className="block text-white text-sm font-semibold mb-2">
                     Old Password
@@ -294,8 +271,6 @@ function ChangeCredentials() {
                     />
                   </div>
                 </div>
-
-                {/* New Password Field */}
                 <div>
                   <label className="block text-white text-sm font-semibold mb-2">
                     New Password
@@ -331,9 +306,7 @@ function ChangeCredentials() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="space-y-3 pt-4">
-                {/* Update Credentials Button */}
                 <button
                   type="submit"
                   disabled={loading}
@@ -382,16 +355,6 @@ function ChangeCredentials() {
                     </>
                   )}
                 </button>
-
-                {/* Back to Login */}
-                <div className="text-center">
-                  <Link
-                    to="/admin"
-                    className="text-blue-300 hover:text-white transition-colors duration-300 text-sm"
-                  >
-                    ← Back to Login
-                  </Link>
-                </div>
               </div>
             </form>
           </div>

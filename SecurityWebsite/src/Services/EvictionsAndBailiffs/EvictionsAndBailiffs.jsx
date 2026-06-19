@@ -5,6 +5,8 @@ import ServicesContact from "../../Components/ServicesContact";
 import CallNow from "../../Components/CallNow";
 import eviction from "./assets/Eviction.png";
 import eviction2 from "./assets/Eviction2.png";
+import WhyChooseService from "../../Components/WhyChooseService";
+import Applications from "../../Components/Applications";
 
 function EvictionsAndBailiffs() {
   const [evictionLoaded, setEvictionLoaded] = useState(false);
@@ -216,25 +218,7 @@ function EvictionsAndBailiffs() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            {whyChooseFeatures.map((feature, index) => (
-              <div
-                key={index}
-                className={`group bg-gray-50 rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="text-3xl sm:text-4xl">{feature.icon}</div>
-                  <h3 className="text-base sm:text-lg font-bold text-gray-800">
-                    {feature.title}
-                  </h3>
-                </div>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed pl-12">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <WhyChooseService features={whyChooseFeatures} />
         </div>
       </section>
 
@@ -251,25 +235,7 @@ function EvictionsAndBailiffs() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            {evictionServices.map((service, index) => (
-              <div
-                key={index}
-                className={`group bg-white rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 text-center reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">
-                  {service.icon}
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-2 sm:mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Applications services={evictionServices} />
         </div>
       </section>
 

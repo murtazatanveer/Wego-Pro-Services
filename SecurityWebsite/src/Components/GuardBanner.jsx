@@ -38,7 +38,7 @@ function GuardBanner() {
           <div className="max-w-4xl mx-auto">
             {/* 24/7 Service Badge - Floating Animation */}
             <a
-              href="tel:447424370084"
+              href="tel:+44 7424 370084"
               className="flex justify-center mb-8 animate-bounce-slow"
             >
               <div className="bg-linear-to-r from-blue-600 to-blue-800 text-white px-3 py-3 rounded-full inline-flex items-center gap-3 shadow-2xl">

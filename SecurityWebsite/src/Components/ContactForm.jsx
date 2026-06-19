@@ -40,8 +40,6 @@ const ContactForm = () => {
         createdAtDate: new Date().toISOString().split("T")[0],
       });
 
-      console.log("Firestore document written with ID: ", docRef.id);
-
       // 2. Send email via Netlify Function
       const emailResponse = await fetch("/.netlify/functions/contact", {
         method: "POST",
@@ -57,18 +55,6 @@ const ContactForm = () => {
         }),
       });
 
-      const emailData = await emailResponse.json();
-
-      if (!emailResponse.ok) {
-        console.warn(
-          "Email sending failed (but Firestore saved):",
-          emailData.message,
-        );
-        // We don't show error to user because Firestore already saved the data
-      } else {
-        console.log("Email sent successfully:", emailData.message);
-      }
-
       // 3. Show success message
       setSubmitted(true);
 
@@ -76,9 +62,8 @@ const ContactForm = () => {
       setFormData({ name: "", phone: "", email: "", date: "", message: "" });
 
       // 5. Hide success message after 4.5 seconds
-      setTimeout(() => setSubmitted(false), 4500);
+      setTimeout(() => setSubmitted(false), 4000);
     } catch (err) {
-      console.error("Error submitting form:", err);
       setError("Failed to submit. Please try again.");
       setTimeout(() => setError(""), 4500);
     } finally {

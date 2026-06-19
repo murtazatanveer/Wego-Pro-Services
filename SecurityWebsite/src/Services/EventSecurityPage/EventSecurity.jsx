@@ -5,6 +5,8 @@ import event from "./assets/Event.png";
 import event2 from "./assets/EventBelow.png";
 import ServicesContact from "../../Components/ServicesContact";
 import CallNow from "../../Components/CallNow";
+import WhyChooseService from "../../Components/WhyChooseService";
+import "./event.css";
 
 function EventSecurity() {
   const [eventLoaded, setEventLoaded] = useState(false);
@@ -48,6 +50,18 @@ function EventSecurity() {
         "Wego Pro Ltd is trusted by clients across multiple sectors for delivering reliable and professional event security services that ensure safety and peace of mind.",
       icon: "🏆",
     },
+  ];
+
+  // Data for the Marquee
+  const eventTypes = [
+    "Music Festivals",
+    "Concerts",
+    "Sporting Events",
+    "Corporate Events",
+    "Weddings",
+    "Private Parties",
+    "Exhibitions",
+    "Trade Shows",
   ];
 
   return (
@@ -195,30 +209,12 @@ function EventSecurity() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className={`group bg-gray-50 rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="text-3xl sm:text-4xl mb-3 sm:mb-4">
-                  {feature.icon}
-                </div>
-                <h3 className="text-base sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <WhyChooseService features={features} />
         </div>
       </section>
 
-      {/* Event Types Covered Section */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-gray-50">
+      {/* Event Types Covered Section - WITH MARQUEE EFFECT */}
+      <section className="py-12 sm:py-16 px-4 md:px-8 bg-gray-50 overflow-hidden">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-8 sm:mb-12 reveal">
             <p className="text-blue-600 font-semibold tracking-wide mb-2 text-sm sm:text-base">
@@ -230,37 +226,55 @@ function EventSecurity() {
             <div className="w-20 h-1 bg-blue-600 mx-auto mt-3 sm:mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            {[
-              "Music Festivals",
-              "Concerts",
-              "Sporting Events",
-              "Corporate Events",
-              "Weddings",
-              "Private Parties",
-              "Exhibitions",
-              "Trade Shows",
-            ].map((eventType, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl p-3 sm:p-4 text-center shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 reveal"
-                style={{ transitionDelay: `${index * 50}ms` }}
-              >
-                <div className="text-xl sm:text-2xl mb-1 sm:mb-2">
-                  {eventType === "Music Festivals" && "🎵"}
-                  {eventType === "Concerts" && "🎤"}
-                  {eventType === "Sporting Events" && "⚽"}
-                  {eventType === "Corporate Events" && "💼"}
-                  {eventType === "Weddings" && "💒"}
-                  {eventType === "Private Parties" && "🎉"}
-                  {eventType === "Exhibitions" && "🖼️"}
-                  {eventType === "Trade Shows" && "🏢"}
+          {/* Marquee Wrapper */}
+          <div className="relative w-full overflow-hidden">
+            <div className="flex gap-4 animate-marquee-horizontal hover:pause">
+              {/* First Iteration of Event Types */}
+              {eventTypes.map((eventType, index) => (
+                <div
+                  key={`list1-${index}`}
+                  className="flex-shrink-0 bg-white rounded-xl p-4 text-center shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+                  style={{ width: "160px" }} // Fixed width for consistency
+                >
+                  <div className="text-2xl mb-2">
+                    {eventType === "Music Festivals" && "🎵"}
+                    {eventType === "Concerts" && "🎤"}
+                    {eventType === "Sporting Events" && "⚽"}
+                    {eventType === "Corporate Events" && "💼"}
+                    {eventType === "Weddings" && "💒"}
+                    {eventType === "Private Parties" && "🎉"}
+                    {eventType === "Exhibitions" && "🖼️"}
+                    {eventType === "Trade Shows" && "🏢"}
+                  </div>
+                  <h3 className="text-gray-800 font-semibold text-sm md:text-base">
+                    {eventType}
+                  </h3>
                 </div>
-                <h3 className="text-gray-800 font-semibold text-xs sm:text-sm md:text-base">
-                  {eventType}
-                </h3>
-              </div>
-            ))}
+              ))}
+
+              {/* Second Iteration (Duplicate) - Required for the infinite loop illusion */}
+              {eventTypes.map((eventType, index) => (
+                <div
+                  key={`list2-${index}`}
+                  className="flex-shrink-0 bg-white rounded-xl p-4 text-center shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+                  style={{ width: "160px" }}
+                >
+                  <div className="text-2xl mb-2">
+                    {eventType === "Music Festivals" && "🎵"}
+                    {eventType === "Concerts" && "🎤"}
+                    {eventType === "Sporting Events" && "⚽"}
+                    {eventType === "Corporate Events" && "💼"}
+                    {eventType === "Weddings" && "💒"}
+                    {eventType === "Private Parties" && "🎉"}
+                    {eventType === "Exhibitions" && "🖼️"}
+                    {eventType === "Trade Shows" && "🏢"}
+                  </div>
+                  <h3 className="text-gray-800 font-semibold text-sm md:text-base">
+                    {eventType}
+                  </h3>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
