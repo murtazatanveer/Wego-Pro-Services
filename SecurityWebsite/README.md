@@ -1,16 +1,67 @@
-# React + Vite
+# Wego Pro Security Services Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A professional security services website built with React, Tailwind CSS, and Firebase, featuring a fully functional contact form with email notifications.
 
-Currently, two official plugins are available:
+## 🚀 **Live Demo**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend:** [https://wegoproservices.netlify.app](https://wegoproservices.netlify.app)
+- **Admin Dashboard:** [https://wegoproservices.netlify.app/admin](https://wegoproservices.netlify.app/admin)
 
-## React Compiler
+## 📖 **Overview**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Wego Pro Security Services is a modern, responsive website designed for a professional security company. The website showcases security services, accreditations, and allows potential clients to contact the company through a fully functional contact form with email notifications.
 
-## Expanding the ESLint configuration
+### **Key Features:**
+- ✅ Professional and modern UI/UX design
+- ✅ Fully responsive for all devices
+- ✅ Contact form with email notifications
+- ✅ Admin dashboard for managing inquiries
+- ✅ Firebase Firestore integration for data persistence
+- ✅ Nodemailer integration for email notifications
+- ✅ Interactive animations and scroll effects
+- ✅ Service pages for all security solutions
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🎯 **Features**
+
+### **Frontend Features:**
+- 🏠 **Home Page** - Hero section, services overview, about section
+- 📄 **Service Pages** - 12+ dedicated service pages (Construction, Cleaning, Event Security, etc.)
+- 📞 **Contact Page** - Contact form with email notifications
+- ✅ **Accreditations & Memberships** - Industry certifications showcase
+- 🗺️ **Coverage Areas** - Interactive location display
+- 🌐 **Social Values** - Company values and CSR initiatives
+- 🔄 **Scroll Animations** - Smooth scroll-triggered animations
+- 📱 **Mobile Responsive** - Optimized for all screen sizes
+
+### **Backend Features:**
+- 📧 **Email Notifications** - Automatic email to admin on form submission
+- 🔄 **Auto-Reply** - Automatic confirmation email to users
+- 📊 **Admin Dashboard** - View all contact form submissions
+- 🔍 **Search & Filter** - Search and filter submissions by date
+- 📈 **Statistics** - Submission analytics and metrics
+- 🔐 **Secure Admin Login** - Credentials stored in Firebase
+
+## 🛠️ **Tech Stack**
+
+### **Frontend:**
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| React | 18.x | UI Framework |
+| Tailwind CSS | 3.x | Styling |
+| Vite | 4.x | Build Tool |
+| React Router DOM | 6.x | Routing |
+| Firebase Firestore | 10.x | Database |
+| Heroicons | 2.x | Icons |
+
+### **Backend:**
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Nodemailer | 6.x | Email Sending |
+| Firebase Admin | 11.x | Firebase Integration |
+| dotenv | 16.x | Environment Variables |
+
+### **Deployment:**
+| Service | Purpose |
+|---------|---------|
+| Netlify | Frontend Hosting |
+| Firebase | Database|
