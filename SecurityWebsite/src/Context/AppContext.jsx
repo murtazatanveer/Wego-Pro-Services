@@ -1,8 +1,8 @@
 import { createContext, useState, useEffect, useContext } from "react";
 import homePageImg from "./assets/HomePage.png";
 import logo from "./assets/Logo.png";
-import construction from "./assets/Construction.png";
-import event from "./assets/Event.png";
+import construction from "../Services/ConstructionPage/assets/Construction.png";
+import event from "../Services/EventSecurityPage/assets/Event.png";
 import cctv from "./assets/cctv.png";
 import guard from "./assets/SecurityGuard.png";
 

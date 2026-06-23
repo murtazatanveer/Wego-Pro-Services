@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { firestore } from "./firebase-config";
 import { doc, getDoc } from "firebase/firestore";
 import darkLogo from "../Components/assets/DarkLogo.png";

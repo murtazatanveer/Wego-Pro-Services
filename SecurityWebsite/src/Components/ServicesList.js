@@ -8,7 +8,7 @@ import fire from "../Services/FireMarshalsPage/assets/FireMarshals.png";
 import meter from "../Services/MeterReadingsPage/assets/Meter.png";
 import theatre from "../Services/TheatresAndHallsPage/assets/Theatres.png";
 import school from "../Services/SchoolCollegePage/assets/Schools.png";
-import cctv from "../Services/CctvSolarTowerPage/assets/cctvFootage.png";
+import cctv from "../Context/assets/cctv.png";
 import health from "../Services/HealthCarePage/assets/Health.png";
 
 export const ServicesList = [

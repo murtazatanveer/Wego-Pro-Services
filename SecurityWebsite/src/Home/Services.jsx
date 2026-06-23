@@ -108,7 +108,7 @@ function Services() {
               onClick={() => {
                 navigate("/services");
               }}
-              className="group bg-transparent border-2 border-blue-600 hover:bg-blue-600 text-blue-600 hover:text-white px-8 py-3 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2"
+              className=" cursor-pointer group bg-transparent border-2 border-blue-600 hover:bg-blue-600 text-blue-600 hover:text-white px-8 py-3 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2"
             >
               <span>View All Services</span>
               <svg

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import ServicesSidebar from "../../Components/ServicesSidebar";
-import ContactForm from "../../Components/ContactForm";
 import ServicesContact from "../../Components/ServicesContact";
 import health from "./assets/Health.png";
 import health2 from "./assets/Health2.png";
-import CallNow from "../../Components/CallNow";
 import WhyChooseService from "../../Components/WhyChooseService";
 import Applications from "../../Components/Applications";
+import ServicesPageBanner from "../../Components/ServicesPageBanner";
+import ServicesOverview from "../../Components/ServicesOverview";
+import ServicesGetInTouch from "../../Components/ServicesGetInTouch";
 
 function HealthCare() {
   const [healthLoaded, setHealthLoaded] = useState(false);
@@ -80,144 +80,50 @@ function HealthCare() {
     },
   ];
 
-  return (
-    <main className="bg-gray-50">
-      {/* Hero Section - Optimized for Mobile */}
-      <div className="relative h-[500px] sm:h-[500px] md:h-[550px] lg:h-[600px] overflow-hidden">
-        {/* Skeleton Loader */}
-        {!healthLoaded && (
-          <div className="absolute inset-0 w-full h-full animate-pulse bg-gray-300"></div>
-        )}
-
-        {/* Hero Image */}
-        <img
-          src={health}
-          alt="Healthcare Security"
-          className={`w-full h-full object-cover transform scale-105 animate-slow-zoom transition-opacity duration-500 ${
-            healthLoaded ? "opacity-100" : "opacity-0"
-          }`}
-          onLoad={() => setHealthLoaded(true)}
-        />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/60 to-black/70"></div>
-
-        {/* Hero Content - Mobile Optimized */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
-          <div className="text-center max-w-4xl mx-auto animate-fade-in-up">
-            {/* Badge - Slightly larger on mobile */}
-            <div className="mb-3 sm:mb-4 inline-block">
-              <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Specialized Healthcare Protection
-              </span>
-            </div>
-
-            {/* Title - Larger on mobile with proper spacing */}
-            <h1 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 drop-shadow-2xl px-2">
-              Healthcare Security
-            </h1>
-
-            {/* Decorative Elements - Hidden on very small screens, visible on tablet+ */}
-            <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
-              <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
-            </div>
-
-            {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
-            <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              At Wego Pro Ltd, we are committed to delivering specialized
+  const pageDes = `At Wego Pro Ltd, we are committed to delivering specialized
               security solutions tailored for the healthcare sector, including
               hospitals, clinics, and similar medical facilities. Our
               comprehensive approach ensures the safety of patients, staff, and
               visitors while maintaining a secure and professional environment
-              throughout the premises.
-            </p>
+              throughout the premises.`;
 
-            <CallNow />
-          </div>
-        </div>
-      </div>
-
-      {/* Overview and Services Sidebar Row */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-            {/* Overview Section - 70% width */}
-            <div className="lg:w-[70%] reveal">
-              <p className="text-blue-600 font-semibold tracking-wide mb-2 text-sm sm:text-base">
-                Overview
-              </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">
-                Healthcare Security
-              </h2>
-              <div className="w-16 h-1 bg-blue-600 mb-5 sm:mb-6 rounded-full"></div>
-
-              <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
-                <p>
-                  At Wego Pro Ltd, we recognize that the safety of patients,
+  const overview = [
+    `At Wego Pro Ltd, we recognize that the safety of patients,
                   staff, and visitors is essential within healthcare
                   environments. Our healthcare security services include key
                   holding, alarm response, patient watch, and manned guarding,
-                  ensuring comprehensive protection across medical facilities.
-                </p>
-
-                <p>
-                  What sets us apart is our team of highly trained security
+                  ensuring comprehensive protection across medical facilities.`,
+    `What sets us apart is our team of highly trained security
                   personnel who are equipped with the skills and awareness
                   required to operate effectively in sensitive healthcare
                   settings. They are prepared to manage a wide range of
                   situations professionally while maintaining a calm and
-                  supportive presence.
-                </p>
-
-                <p>
-                  We focus on creating a safe and secure environment that allows
+                  supportive presence.`,
+    `We focus on creating a safe and secure environment that allows
                   healthcare professionals to concentrate on delivering patient
                   care with confidence. Wego Pro Ltd provides reliable and
                   responsive security support designed specifically for
-                  hospitals, clinics, and healthcare facilities.
-                </p>
-              </div>
-            </div>
+                  hospitals, clinics, and healthcare facilities.`,
+  ];
 
-            {/* Services Sidebar - 30% width */}
-            <div
-              className="lg:w-[30%] reveal"
-              style={{ transitionDelay: "200ms" }}
-            >
-              <ServicesSidebar />
-            </div>
-          </div>
-        </div>
-      </section>
+  return (
+    <main className="bg-gray-50">
+      <ServicesPageBanner
+        pageDes={pageDes}
+        pageLogo={health}
+        logoLoaded={healthLoaded}
+        setLogoLoaded={setHealthLoaded}
+        name={"Healthcare Security"}
+        tag={"Specialized Healthcare Protection"}
+      />
+      <ServicesOverview name={"Healthcare Security"} overview={overview} />
 
-      {/* Get In Touch & Image Section */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-gray-50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            {/* Contact Form Component */}
-            <ContactForm />
-
-            {/* Image */}
-            <div className="reveal" style={{ transitionDelay: "200ms" }}>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-500 hover:scale-105">
-                {!health2Loaded && (
-                  <div className="w-full h-64 sm:h-80 md:h-96 animate-pulse bg-gray-300"></div>
-                )}
-                <img
-                  src={health2}
-                  alt="Healthcare Security"
-                  className={`w-full h-auto object-cover transition-opacity duration-500 ${
-                    health2Loaded ? "opacity-100" : "opacity-0"
-                  }`}
-                  onLoad={() => setHealth2Loaded(true)}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServicesGetInTouch
+        pageImg={health2}
+        pageImgLoaded={health2Loaded}
+        setPageImgLoaded={setHealth2Loaded}
+        pageDes={pageDes}
+      />
 
       {/* Why Choose Marvellous Healthcare Security Section */}
       <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">

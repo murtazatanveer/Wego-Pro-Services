@@ -178,7 +178,7 @@ function Footer() {
                 </li>
                 <li className="group">
                   <a
-                    href="mailto:sales@abcsecurityservices.co.uk"
+                    href="mailto:sales@wegoproservices.co.uk"
                     className="hover:text-blue-400 transition-colors duration-300 flex items-center gap-2"
                   >
                     <svg
@@ -194,12 +194,12 @@ function Footer() {
                         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                       />
                     </svg>
-                    sales@abcsecurityservices.co.uk
+                    sales@wegoproservices.co.uk
                   </a>
                 </li>
                 <li className="group">
                   <a
-                    href="mailto:info@abcsecurityservices.co.uk"
+                    href="mailto:info@wegoproservices.co.uk"
                     className="hover:text-blue-400 transition-colors duration-300 flex items-center gap-2"
                   >
                     <svg
@@ -215,7 +215,7 @@ function Footer() {
                         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                       />
                     </svg>
-                    info@abcsecurityservices.co.uk
+                    info@wegoproservices.co.uk
                   </a>
                 </li>
               </ul>

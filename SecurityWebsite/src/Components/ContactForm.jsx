@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { firestore } from "../Backend/firebase-config";
+import { firestore } from "../AdminInterface/firebase-config";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 const ContactForm = () => {

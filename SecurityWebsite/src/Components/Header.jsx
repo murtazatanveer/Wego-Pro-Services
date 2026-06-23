@@ -119,9 +119,9 @@ function Header() {
     <>
       <header className="w-full bg-gray-900/90 backdrop-blur-sm py-4 relative z-10">
         <div className="container mx-auto px-4 md:px-8">
-          {/* Mobile View: Logo and Hamburger centered vertically */}
-          <div className="flex flex-col items-center gap-4 md:hidden">
-            {/* Logo - Centered with Image from Context */}
+          {/* ✅ UPDATED MOBILE VIEW ONLY */}
+          <div className="flex flex-row justify-between items-center gap-2 md:hidden">
+            {/* Logo - Now on the LEFT side */}
             <Link
               to="/home"
               className="flex items-center gap-3"
@@ -149,38 +149,64 @@ function Header() {
               </div>
             </Link>
 
-            {/* Hamburger Menu Button - Centered below logo */}
-            <button
-              title="menu"
-              className="text-white bg-white/10 backdrop-blur-md p-2 rounded-lg hover:bg-white/20 transition-all duration-300"
-              onClick={toggleMenu}
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+            {/* Right Side: Contact Icon + Hamburger */}
+            <div className="flex items-center gap-4">
+              {" "}
+              {/* 👈 Changed from gap-2 to gap-4 */}
+              {/* ✅ NEW: Mobile Contact Icon (Blue) */}
+              <a
+                href="tel:+44 7424 370084"
+                className="group relative flex items-center justify-center w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full shadow-lg hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-105"
               >
-                {isMenuOpen ? (
+                <svg
+                  className="w-5 h-5 text-white transition-transform duration-300 group-hover:scale-110"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                   />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
+                </svg>
+              </a>
+              {/* Hamburger Menu Button */}
+              <button
+                title="menu"
+                className="text-white bg-white/10 backdrop-blur-md p-2 rounded-lg hover:bg-white/20 transition-all duration-300"
+                onClick={toggleMenu}
+              >
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  {isMenuOpen ? (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  ) : (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  )}
+                </svg>
+              </button>
+            </div>
           </div>
 
-          {/* Desktop View: Logo and Contact Info side by side */}
+          {/* ============================================ */}
+          {/* Desktop View (UNTOUCHED) */}
+          {/* ============================================ */}
           <div className="hidden md:flex flex-row items-center justify-between gap-4">
             {/* Logo with Image from Context */}
             <Link
@@ -238,7 +264,7 @@ function Header() {
                       Email Us
                     </span>
                     <span className="text-white text-sm font-medium hover:text-blue-300 transition-colors">
-                      info@wegoprosecurityservices.co.uk
+                      info@wegoproservices.co.uk
                     </span>
                   </div>
                 </div>

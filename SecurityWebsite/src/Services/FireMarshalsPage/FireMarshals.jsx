@@ -1,12 +1,12 @@
 import { useState } from "react";
-import ContactForm from "../../Components/ContactForm";
-import ServicesSidebar from "../../Components/ServicesSidebar";
 import ServicesContact from "../../Components/ServicesContact";
-import CallNow from "../../Components/CallNow";
 import fire from "./assets/FireMarshals.png";
 import fire2 from "./assets/FireMarshals2.png";
 import WhyChooseService from "../../Components/WhyChooseService";
 import Applications from "../../Components/Applications";
+import ServicesPageBanner from "../../Components/ServicesPageBanner";
+import ServicesOverview from "../../Components/ServicesOverview";
+import ServicesGetInTouch from "../../Components/ServicesGetInTouch";
 
 function FireMarshals() {
   const [fireLoaded, setFireLoaded] = useState(false);
@@ -72,149 +72,54 @@ function FireMarshals() {
     },
   ];
 
-  return (
-    <main className="bg-gray-50">
-      {/* Hero Section - Optimized for Mobile */}
-      <div className="relative h-[500px] sm:h-[500px] md:h-[550px] lg:h-[600px] overflow-hidden">
-        {/* Skeleton Loader */}
-        {!fireLoaded && (
-          <div className="absolute inset-0 w-full h-full animate-pulse bg-gray-300"></div>
-        )}
-
-        {/* Hero Image */}
-        <img
-          src={fire}
-          alt="Waking Watch and Fire Marshals"
-          className={`w-full h-full object-cover transform scale-105 animate-slow-zoom transition-opacity duration-500 ${
-            fireLoaded ? "opacity-100" : "opacity-0"
-          }`}
-          onLoad={() => setFireLoaded(true)}
-        />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/70"></div>
-
-        {/* Hero Content - Mobile Optimized */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
-          <div className="text-center max-w-4xl mx-auto animate-fade-in-up">
-            {/* Badge */}
-            <div className="mb-3 sm:mb-4 inline-block">
-              <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Continuous Fire Safety Monitoring
-              </span>
-            </div>
-
-            {/* Title */}
-            <h1 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 drop-shadow-2xl px-2">
-              Waking Watch/Fire Marshals
-            </h1>
-
-            {/* Decorative Elements */}
-            <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
-              <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
-            </div>
-
-            {/* Description - REMOVED ON MOBILE */}
-            <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              At Wego Pro Ltd, we understand the critical importance of fire
+  const pageDes = `At Wego Pro Ltd, we understand the critical importance of fire
               safety in protecting lives and property. Our Waking Watch and Fire
               Marshal services provide continuous monitoring and rapid response
               to potential fire risks, ensuring the safety of occupants and the
-              protection of assets across all types of buildings.
-            </p>
+              protection of assets across all types of buildings.`;
 
-            <CallNow />
-          </div>
-        </div>
-      </div>
-
-      {/* Overview and Services Sidebar Row */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-            {/* Overview Section - 70% width */}
-            <div className="lg:w-[70%] reveal">
-              <p className="text-blue-600 font-semibold tracking-wide mb-2 text-sm sm:text-base">
-                Overview
-              </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">
-                Waking Watch/Fire Marshals
-              </h2>
-              <div className="w-16 h-1 bg-blue-600 mb-5 sm:mb-6 rounded-full"></div>
-
-              <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
-                <p>
-                  At Wego Pro Ltd, our Waking Watch and Fire Marshal services
+  const overview = [
+    `At Wego Pro Ltd, our Waking Watch and Fire Marshal services
                   are designed to provide continuous monitoring and rapid
                   response to fire risks, ensuring the safety of occupants and
-                  the protection of property and assets.
-                </p>
-
-                <p>
-                  Our trained fire marshals operate around the clock, carrying
+                  the protection of property and assets.`,
+    `Our trained fire marshals operate around the clock, carrying
                   out regular patrols and inspections to identify potential fire
                   hazards early and take proactive steps to reduce risk. With
                   specialist training in fire safety, emergency response, and
                   evacuation procedures, our team is fully prepared to manage a
                   wide range of fire related situations with confidence and
-                  efficiency.
-                </p>
-
-                <p>
-                  We place strong emphasis on compliance with fire safety
+                  efficiency.`,
+    `We place strong emphasis on compliance with fire safety
                   regulations and site specific requirements, carrying out risk
                   assessments and supporting tailored fire safety measures. Our
                   fire marshals maintain a visible and active presence on site,
                   helping ensure effective communication and coordination during
-                  fire emergencies.
-                </p>
-              </div>
-            </div>
+                  fire emergencies.`,
+  ];
 
-            {/* Services Sidebar - 30% width */}
-            <div
-              className="lg:w-[30%] reveal"
-              style={{ transitionDelay: "200ms" }}
-            >
-              <ServicesSidebar />
-            </div>
-          </div>
-        </div>
-      </section>
+  return (
+    <main className="bg-gray-50">
+      <ServicesPageBanner
+        pageDes={pageDes}
+        pageLogo={fire}
+        logoLoaded={fireLoaded}
+        setLogoLoaded={setFireLoaded}
+        name={"Waking Watch/Fire Marshals"}
+        tag={"Continuous Fire Safety Monitoring"}
+      />
 
-      {/* Get In Touch & Image Section - Contact Form on LEFT, Image on RIGHT */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-gray-50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            {/* Contact Form Component - LEFT side */}
-            <div className="reveal order-1">
-              <ContactForm />
-            </div>
+      <ServicesOverview
+        name={"Waking Watch/Fire Marshals"}
+        overview={overview}
+      />
 
-            {/* Image - RIGHT side */}
-            <div
-              className="reveal order-2"
-              style={{ transitionDelay: "200ms" }}
-            >
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-500 hover:scale-105">
-                {!fire2Loaded && (
-                  <div className="w-full h-64 sm:h-80 md:h-96 animate-pulse bg-gray-300"></div>
-                )}
-                <img
-                  src={fire2}
-                  alt="Fire Marshal Services"
-                  className={`w-full h-auto object-cover transition-opacity duration-500 ${
-                    fire2Loaded ? "opacity-100" : "opacity-0"
-                  }`}
-                  onLoad={() => setFire2Loaded(true)}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServicesGetInTouch
+        pageImg={fire2}
+        pageImgLoaded={fire2Loaded}
+        setPageImgLoaded={setFire2Loaded}
+        pageDes={pageDes}
+      />
 
       {/* Why Choose Marvellous Section */}
       <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import ContactForm from "../../Components/ContactForm";
-import ServicesSidebar from "../../Components/ServicesSidebar";
 import ServicesContact from "../../Components/ServicesContact";
-import CallNow from "../../Components/CallNow";
 import school from "./assets/Schools.png";
 import school2 from "./assets/Schools2.png";
 import WhyChooseService from "../../Components/WhyChooseService";
 import Applications from "../../Components/Applications";
+import ServicesPageBanner from "../../Components/ServicesPageBanner";
+import ServicesOverview from "../../Components/ServicesOverview";
+import ServicesGetInTouch from "../../Components/ServicesGetInTouch";
 
 function SchoolAndCollege() {
   const [schoolLoaded, setSchoolLoaded] = useState(false);
@@ -79,139 +79,46 @@ function SchoolAndCollege() {
     },
   ];
 
-  return (
-    <main className="bg-gray-50">
-      {/* Hero Section - Optimized for Mobile */}
-      <div className="relative h-[500px] sm:h-[500px] md:h-[550px] lg:h-[600px] overflow-hidden">
-        {/* Skeleton Loader */}
-        {!schoolLoaded && (
-          <div className="absolute inset-0 w-full h-full animate-pulse bg-gray-300"></div>
-        )}
-
-        {/* Hero Image */}
-        <img
-          src={school}
-          alt="School and College Security"
-          className={`w-full h-full object-cover transform scale-105 animate-slow-zoom transition-opacity duration-500 ${
-            schoolLoaded ? "opacity-100" : "opacity-0"
-          }`}
-          onLoad={() => setSchoolLoaded(true)}
-        />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/60 to-black/70"></div>
-
-        {/* Hero Content - Mobile Optimized */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
-          <div className="text-center max-w-4xl mx-auto animate-fade-in-up">
-            {/* Badge */}
-            <div className="mb-3 sm:mb-4 inline-block">
-              <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Professional Education Security Services
-              </span>
-            </div>
-
-            {/* Title */}
-            <h1 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 drop-shadow-2xl px-2">
-              School and College Security
-            </h1>
-
-            {/* Decorative Elements */}
-            <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
-              <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
-            </div>
-
-            {/* Description - REMOVED ON MOBILE */}
-            <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              At Wego Pro Ltd, we specialize in providing comprehensive security
+  const pageDes = `At Wego Pro Ltd, we specialize in providing comprehensive security
               solutions tailored for the education sector, including schools,
               colleges, and training institutions. Understanding the unique
               needs of educational environments, our team is dedicated to
               ensuring a safe and secure campus for students, teachers, and
-              staff.
-            </p>
-
-            <CallNow />
-          </div>
-        </div>
-      </div>
-
-      {/* Overview and Services Sidebar Row */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-            {/* Overview Section - 70% width */}
-            <div className="lg:w-[70%] reveal">
-              <p className="text-blue-600 font-semibold tracking-wide mb-2 text-sm sm:text-base">
-                Overview
-              </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">
-                School and College Security
-              </h2>
-              <div className="w-16 h-1 bg-blue-600 mb-5 sm:mb-6 rounded-full"></div>
-
-              <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
-                <p>
-                  At Wego Pro Ltd, we offer a wide range of security solutions
+              staff.`;
+  const overview = [
+    `At Wego Pro Ltd, we offer a wide range of security solutions
                   for educational institutions, including advanced surveillance
                   systems, access control, emergency response planning, and on
-                  site security personnel.
-                </p>
-
-                <p>
-                  Our experienced security professionals are trained to manage
+                  site security personnel.`,
+    `Our experienced security professionals are trained to manage
                   potential risks with efficiency and professionalism, ensuring
                   a safe and controlled environment for students, teachers, and
-                  staff across the campus.
-                </p>
-
-                <p>
-                  We aim to create a secure learning environment that allows
+                  staff across the campus.`,
+    `We aim to create a secure learning environment that allows
                   educational communities to focus on growth and development
-                  without concerns for safety and security.
-                </p>
-              </div>
-            </div>
+                  without concerns for safety and security.`,
+  ];
+  return (
+    <main className="bg-gray-50">
+      <ServicesPageBanner
+        pageDes={pageDes}
+        pageLogo={school}
+        logoLoaded={schoolLoaded}
+        setLogoLoaded={setSchoolLoaded}
+        name={"School and College Security"}
+        tag={"Professional Education Security Services"}
+      />
+      <ServicesOverview
+        name={"School and College Security"}
+        overview={overview}
+      />
 
-            {/* Services Sidebar - 30% width */}
-            <div
-              className="lg:w-[30%] reveal"
-              style={{ transitionDelay: "200ms" }}
-            >
-              <ServicesSidebar />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Get In Touch & Image Section */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-gray-50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            {/* Contact Form Component */}
-            <ContactForm />
-
-            {/* Image */}
-            <div className="reveal" style={{ transitionDelay: "200ms" }}>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-500 hover:scale-105">
-                {!school2Loaded && (
-                  <div className="w-full h-64 sm:h-80 md:h-96 animate-pulse bg-gray-300"></div>
-                )}
-                <img
-                  src={school2}
-                  alt="School Security"
-                  className={`w-full h-auto object-cover transition-opacity duration-500 ${
-                    school2Loaded ? "opacity-100" : "opacity-0"
-                  }`}
-                  onLoad={() => setSchool2Loaded(true)}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServicesGetInTouch
+        pageImg={school2}
+        pageImgLoaded={school2Loaded}
+        setPageImgLoaded={setSchool2Loaded}
+        pageDes={pageDes}
+      />
 
       {/* Why Choose Us Section */}
       <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">

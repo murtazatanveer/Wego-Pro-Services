@@ -3,10 +3,10 @@ import { useState } from "react";
 import cons from "./assets/Construction.png";
 import site from "./assets/Site.png";
 import ServicesSidebar from "../../Components/ServicesSidebar";
-import ContactForm from "../../Components/ContactForm";
 import ServicesContact from "../../Components/ServicesContact";
-import CallNow from "../../Components/CallNow";
 import WhyChooseService from "../../Components/WhyChooseService";
+import ServicesPageBanner from "../../Components/ServicesPageBanner";
+import ServicesGetInTouch from "../../Components/ServicesGetInTouch";
 
 function Construction() {
   const [consLoaded, setConsLoaded] = useState(false);
@@ -78,65 +78,22 @@ function Construction() {
       number: "04",
     },
   ];
-
-  return (
-    <main className="bg-gray-50">
-      {/* Hero Section - Optimized for Mobile */}
-      <div className="relative h-[500px] sm:h-[500px] md:h-[550px] lg:h-[600px] overflow-hidden">
-        {/* Skeleton Loader */}
-        {!consLoaded && (
-          <div className="absolute inset-0 w-full h-full animate-pulse bg-gray-300"></div>
-        )}
-
-        {/* Hero Image */}
-        <img
-          src={cons}
-          alt="Construction Security"
-          className={`w-full h-full object-cover transform scale-105 animate-slow-zoom transition-opacity duration-500 ${
-            consLoaded ? "opacity-100" : "opacity-0"
-          }`}
-          onLoad={() => setConsLoaded(true)}
-        />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/60 to-black/70"></div>
-
-        {/* Hero Content - Mobile Optimized */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
-          <div className="text-center max-w-4xl mx-auto animate-fade-in-up">
-            {/* Badge - Slightly larger on mobile */}
-            <div className="mb-3 sm:mb-4 inline-block">
-              <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Construction Site Protection
-              </span>
-            </div>
-
-            {/* Title - Larger on mobile with proper spacing */}
-            <h1 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 drop-shadow-2xl px-2">
-              Construction Security
-            </h1>
-
-            {/* Decorative Elements - Hidden on very small screens, visible on tablet+ */}
-            <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-r from-transparent to-blue-500"></div>
-              <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-linear-to-l from-transparent to-blue-500"></div>
-            </div>
-
-            {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
-            <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Construction sites are dynamic environments with unique security
+  const pageDes = `Construction sites are dynamic environments with unique security
               challenges. Wego Pro Ltd is your trusted partner in safeguarding
               construction projects of all sizes. We understand the complexities
               of construction site security and provide tailored staffing and
               security solutions to protect your assets equipment and personnel
-              throughout the entire project lifecycle.
-            </p>
-
-            <CallNow />
-          </div>
-        </div>
-      </div>
+              throughout the entire project lifecycle.`;
+  return (
+    <main className="bg-gray-50">
+      <ServicesPageBanner
+        pageDes={pageDes}
+        pageLogo={cons}
+        logoLoaded={consLoaded}
+        setLogoLoaded={setConsLoaded}
+        name={"Construction Security"}
+        tag={"Construction Site Protection"}
+      />
 
       {/* Overview and Services Sidebar Row */}
       <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">
@@ -200,32 +157,12 @@ function Construction() {
         </div>
       </section>
 
-      {/* Get In Touch Section with ContactForm */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-gray-50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            {/* Contact Form Component */}
-            <ContactForm />
-
-            {/* Image */}
-            <div className="reveal" style={{ transitionDelay: "200ms" }}>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-500 hover:scale-105">
-                {!siteLoaded && (
-                  <div className="w-full h-64 sm:h-80 md:h-96 animate-pulse bg-gray-300"></div>
-                )}
-                <img
-                  src={site}
-                  alt="Construction Site"
-                  className={`w-full h-auto object-cover transition-opacity duration-500 ${
-                    siteLoaded ? "opacity-100" : "opacity-0"
-                  }`}
-                  onLoad={() => setSiteLoaded(true)}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServicesGetInTouch
+        pageImg={site}
+        pageImgLoaded={siteLoaded}
+        setPageImgLoaded={setSiteLoaded}
+        pageDes={pageDes}
+      />
 
       {/* Why Choose Us Section */}
       <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">

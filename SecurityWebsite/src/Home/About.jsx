@@ -52,7 +52,7 @@ function About() {
                 onClick={() => {
                   navigate("/about-us");
                 }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+                className=" cursor-pointer bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
               >
                 Learn More About Us
               </button>

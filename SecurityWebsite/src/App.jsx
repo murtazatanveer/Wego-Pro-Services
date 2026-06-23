@@ -29,9 +29,9 @@ import TheatresAndHall from "./Services/TheatresAndHallsPage/TheatresAndHalls";
 import FireMarshals from "./Services/FireMarshalsPage/FireMarshals";
 import SchoolAndCollege from "./Services/SchoolCollegePage/SchoolAndCollege";
 import EvictionsAndBailiffs from "./Services/EvictionsAndBailiffs/EvictionsAndBailiffs";
-import Login from "./Backend/Login";
-import ChangeCredentials from "./Backend/ChangeCredientials";
-import Dashboard from "./Backend/Dashboard";
+import Login from "./AdminInterface/Login";
+import ChangeCredentials from "./AdminInterface/ChangeCredientials";
+import Dashboard from "./AdminInterface/Dashboard";
 
 // Define route configuration
 const mainRoutes = [

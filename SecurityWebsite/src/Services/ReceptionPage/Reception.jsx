@@ -1,12 +1,12 @@
 import { useState } from "react";
-import ServicesSidebar from "../../Components/ServicesSidebar";
-import ContactForm from "../../Components/ContactForm";
 import ServicesContact from "../../Components/ServicesContact";
 import recep1 from "./assets/Reception.png";
 import recep2 from "./assets/Reception2.png";
-import CallNow from "../../Components/CallNow";
 import WhyChooseService from "../../Components/WhyChooseService";
 import Applications from "../../Components/Applications";
+import ServicesPageBanner from "../../Components/ServicesPageBanner";
+import ServicesOverview from "../../Components/ServicesOverview";
+import ServicesGetInTouch from "../../Components/ServicesGetInTouch";
 
 function Reception() {
   const [recep1Loaded, setRecep1Loaded] = useState(false);
@@ -68,145 +68,50 @@ function Reception() {
     },
   ];
 
-  return (
-    <main className="bg-gray-50">
-      {/* Hero Section - Optimized for Mobile */}
-      <div className="relative h-[500px] sm:h-[500px] md:h-[550px] lg:h-[600px] overflow-hidden">
-        {/* Skeleton Loader */}
-        {!recep1Loaded && (
-          <div className="absolute inset-0 w-full h-full animate-pulse bg-gray-300"></div>
-        )}
-
-        {/* Hero Image */}
-        <img
-          src={recep1}
-          alt="Reception and Concierge"
-          className={`w-full h-full object-cover transform scale-105 animate-slow-zoom transition-opacity duration-500 ${
-            recep1Loaded ? "opacity-100" : "opacity-0"
-          }`}
-          onLoad={() => setRecep1Loaded(true)}
-        />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/60 to-black/70"></div>
-
-        {/* Hero Content - Mobile Optimized */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
-          <div className="text-center max-w-4xl mx-auto animate-fade-in-up">
-            {/* Badge - Slightly larger on mobile */}
-            <div className="mb-3 sm:mb-4 inline-block">
-              <span className="bg-blue-500/20 backdrop-blur-sm text-blue-300 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 rounded-full border border-blue-400/30 animate-pulse">
-                Professional Reception Services
-              </span>
-            </div>
-
-            {/* Title - Larger on mobile with proper spacing */}
-            <h1 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 drop-shadow-2xl px-2">
-              Reception & Concierge
-            </h1>
-
-            {/* Decorative Elements - Hidden on very small screens, visible on tablet+ */}
-            <div className="hidden sm:flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-r from-transparent to-blue-500"></div>
-              <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              <div className="w-12 sm:w-16 h-0.5 bg-gradient-to-l from-transparent to-blue-500"></div>
-            </div>
-
-            {/* Description - REMOVED ON MOBILE, visible on tablet+ */}
-            <p className="hidden md:block text-gray-200 text-base md:text-lg mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Wego Pro Reception and Concierge Services redefine front desk
+  const pageDes = `Wego Pro Reception and Concierge Services redefine front desk
               operations by combining professional hospitality with robust
               security protocols. Our services create a welcoming and
               professional environment while ensuring the safety and security of
               your premises, staff, and visitors. From corporate offices and
               commercial buildings to residential complexes and managed
               facilities, we deliver a consistent standard of professionalism
-              and dependable front desk security support.
-            </p>
-
-            <CallNow />
-          </div>
-        </div>
-      </div>
-
-      {/* Overview and Services Sidebar Row */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-            {/* Overview Section - 70% width */}
-            <div className="lg:w-[70%] reveal">
-              <p className="text-blue-600 font-semibold tracking-wide mb-2 text-sm sm:text-base">
-                Overview
-              </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">
-                Reception & Concierge
-              </h2>
-              <div className="w-16 h-1 bg-blue-600 mb-5 sm:mb-6 rounded-full"></div>
-
-              <div className="space-y-3 sm:space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
-                <p>
-                  First impressions matter, and Wego Pro Reception and Concierge
+              and dependable front desk security support.`;
+  const overview = [
+    `First impressions matter, and Wego Pro Reception and Concierge
                   Services ensure every visitor and occupant experiences
                   professionalism, hospitality, and security from the moment
-                  they enter your premises.
-                </p>
-
-                <p>
-                  Wego Pro Ltd provides trained reception and concierge
+                  they enter your premises.`,
+    `Wego Pro Ltd provides trained reception and concierge
                   personnel who combine strong customer service skills with
                   strict security awareness. From welcoming guests and managing
                   access control to handling inquiries and supporting daily
                   front desk operations, our team ensures a smooth, secure, and
-                  professional experience for everyone entering your facility.
-                </p>
-
-                <p>
-                  With a focus on service quality and security excellence, Wego
+                  professional experience for everyone entering your facility.`,
+    `With a focus on service quality and security excellence, Wego
                   Pro Reception and Concierge Services enhance front desk
                   operations across corporate offices, commercial buildings, and
                   managed properties, delivering reliability, professionalism,
-                  and peace of mind at every interaction.
-                </p>
-              </div>
-            </div>
+                  and peace of mind at every interaction.`,
+  ];
 
-            {/* Services Sidebar - 30% width */}
-            <div
-              className="lg:w-[30%] reveal"
-              style={{ transitionDelay: "200ms" }}
-            >
-              <ServicesSidebar />
-            </div>
-          </div>
-        </div>
-      </section>
+  return (
+    <main className="bg-gray-50">
+      <ServicesPageBanner
+        pageDes={pageDes}
+        pageLogo={recep1}
+        logoLoaded={recep1Loaded}
+        setLogoLoaded={setRecep1Loaded}
+        name={"Reception & Concierge"}
+        tag={"Professional Reception Services"}
+      />
+      <ServicesOverview name={"Reception & Concierge"} overview={overview} />
 
-      {/* Get In Touch & Image Section */}
-      <section className="py-12 sm:py-16 px-4 md:px-8 bg-gray-50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            {/* Contact Form Component */}
-            <ContactForm />
-
-            {/* Image */}
-            <div className="reveal" style={{ transitionDelay: "200ms" }}>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-500 hover:scale-105">
-                {!recep2Loaded && (
-                  <div className="w-full h-64 sm:h-80 md:h-96 animate-pulse bg-gray-300"></div>
-                )}
-                <img
-                  src={recep2}
-                  alt="Reception Services"
-                  className={`w-full h-auto object-cover transition-opacity duration-500 ${
-                    recep2Loaded ? "opacity-100" : "opacity-0"
-                  }`}
-                  onLoad={() => setRecep2Loaded(true)}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServicesGetInTouch
+        pageImg={recep2}
+        pageImgLoaded={recep2Loaded}
+        setPageImgLoaded={setRecep2Loaded}
+        pageDes={pageDes}
+      />
 
       {/* Why Choose Marvellous Security Services Section */}
       <section className="py-12 sm:py-16 px-4 md:px-8 bg-white">
