@@ -1,4 +1,4 @@
-const axios = require("axios");
+import axios from "axios";
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
@@ -18,7 +18,7 @@ const sanitizeTelHref = (value) =>
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-exports.handler = async (event, context) => {
+export const handler = async (event, context) => {
   // Only allow POST requests
   if (event.httpMethod !== "POST") {
     return {
