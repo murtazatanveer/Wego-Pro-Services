@@ -1,5 +1,3 @@
-import axios from "axios";
-
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
 const escapeHtml = (value) =>
@@ -18,27 +16,24 @@ const sanitizeTelHref = (value) =>
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const handler = async (event, context) => {
-  // Only allow POST requests
-  if (event.httpMethod !== "POST") {
-    return {
-      statusCode: 405,
-      headers: JSON_HEADERS,
-      body: JSON.stringify({ message: "Method Not Allowed" }),
-    };
-  }
+const jsonResponse = (body, status = 200, extraHeaders = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...JSON_HEADERS, ...extraHeaders },
+  });
 
+export const onRequestPost = async (context) => {
   try {
     // Parse the form data from the request body safely
     let payload;
     try {
-      payload = JSON.parse(event.body || "{}");
+      payload = await context.request.json();
     } catch {
-      return {
-        statusCode: 400,
-        headers: JSON_HEADERS,
-        body: JSON.stringify({ message: "Invalid JSON request body" }),
-      };
+      return jsonResponse({ message: "Invalid JSON request body" }, 400);
+    }
+
+    if (!payload || typeof payload !== "object") {
+      return jsonResponse({ message: "Invalid JSON request body" }, 400);
     }
 
     const rawName = typeof payload.name === "string" ? payload.name.trim() : "";
@@ -53,13 +48,10 @@ export const handler = async (event, context) => {
 
     // Validate required fields
     if (!rawName || !rawEmail || !rawMessage) {
-      return {
-        statusCode: 400,
-        headers: JSON_HEADERS,
-        body: JSON.stringify({
-          message: "Missing required fields: name, email, or message",
-        }),
-      };
+      return jsonResponse(
+        { message: "Missing required fields: name, email, or message" },
+        400,
+      );
     }
 
     if (
@@ -70,13 +62,7 @@ export const handler = async (event, context) => {
       rawDate.length > 40 ||
       rawMessage.length > 5000
     ) {
-      return {
-        statusCode: 400,
-        headers: JSON_HEADERS,
-        body: JSON.stringify({
-          message: "Invalid input format or length.",
-        }),
-      };
+      return jsonResponse({ message: "Invalid input format or length." }, 400);
     }
 
     const safeName = escapeHtml(rawName);
@@ -87,9 +73,9 @@ export const handler = async (event, context) => {
     const safeMessageHtml = escapeHtml(rawMessage).replace(/\n/g, "<br>");
 
     const LOGO_URL = "https://i.imgpeek.com/Oosb_OT3jgpb";
-    const API_KEY = process.env.BREVO_API_KEY?.trim();
-    const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim();
-    const SENDER_EMAIL = process.env.EMAIL_USER?.trim();
+    const API_KEY = context.env?.BREVO_API_KEY?.trim();
+    const ADMIN_EMAIL = context.env?.ADMIN_EMAIL?.trim();
+    const SENDER_EMAIL = context.env?.EMAIL_USER?.trim();
 
     const missingEnvVars = [];
     if (!API_KEY) missingEnvVars.push("BREVO_API_KEY");
@@ -100,18 +86,17 @@ export const handler = async (event, context) => {
       console.error(
         `Email service misconfiguration: missing required environment variable(s): ${missingEnvVars.join(", ")}`,
       );
-      return {
-        statusCode: 500,
-        headers: JSON_HEADERS,
-        body: JSON.stringify({
+      return jsonResponse(
+        {
           message:
             "Email service is temporarily unavailable. Please try again later.",
           success: false,
-        }),
-      };
+        },
+        500,
+      );
     }
 
-    // ✅ FIX 1: Format date without seconds (e.g., "10:30 AM" instead of "10:30:45 AM")
+    // Format date without seconds (e.g., "10:30 AM" instead of "10:30:45 AM")
     const formattedDate = new Date().toLocaleString(undefined, {
       hour12: true,
       hour: "2-digit",
@@ -121,7 +106,7 @@ export const handler = async (event, context) => {
       year: "numeric",
     });
 
-    // ✅ FIX 2: If user didn't provide a date, use today's date
+    // If user didn't provide a date, use today's date
     const userDate = escapeHtml(
       rawDate || new Date().toISOString().split("T")[0],
     );
@@ -231,44 +216,47 @@ export const handler = async (event, context) => {
       `,
     };
 
-    // --- SEND BOTH EMAILS VIA BREVO API (AXIOS) ---
+    // --- SEND BOTH EMAILS VIA BREVO API (NATIVE FETCH) ---
     const sendEmail = async (emailData) => {
-      return await axios.post(
-        "https://api.brevo.com/v3/smtp/email",
-        emailData,
-        {
-          headers: {
-            accept: "application/json",
-            "api-key": API_KEY,
-            "content-type": "application/json",
-          },
+      const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          accept: "application/json",
+          "api-key": API_KEY,
+          "content-type": "application/json",
         },
-      );
+        body: JSON.stringify(emailData),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Brevo API error (${response.status}): ${errorText}`);
+      }
+
+      return response;
     };
 
     await sendEmail(adminEmailData);
     await sendEmail(userEmailData);
 
-    return {
-      statusCode: 200,
-      headers: JSON_HEADERS,
-      body: JSON.stringify({
+    return jsonResponse(
+      {
         message: "Emails sent successfully",
         success: true,
-      }),
-    };
-  } catch (error) {
-    console.error(
-      "Error sending emails:",
-      error.response?.data || error.message,
+      },
+      200,
     );
-    return {
-      statusCode: 500,
-      headers: JSON_HEADERS,
-      body: JSON.stringify({
+  } catch (error) {
+    console.error("Error sending emails:", error?.message || error);
+    return jsonResponse(
+      {
         message: "Error sending emails. Please try again later.",
         success: false,
-      }),
-    };
+      },
+      500,
+    );
   }
 };
+
+export const onRequest = async () =>
+  jsonResponse({ message: "Method Not Allowed" }, 405, { Allow: "POST" });

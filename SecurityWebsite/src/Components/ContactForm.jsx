@@ -36,8 +36,8 @@ const ContactForm = () => {
     setSubmitted(false);
 
     try {
-      // 1. Send email via Netlify Function and verify HTTP status
-      const emailResponse = await fetch("/.netlify/functions/contact", {
+      // 1. Send email via Cloudflare Pages Function and verify HTTP status
+      const emailResponse = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

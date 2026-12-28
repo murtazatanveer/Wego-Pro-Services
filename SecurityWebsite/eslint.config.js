@@ -19,13 +19,20 @@ export default defineConfig([
     },
   },
   {
-    files: ['netlify/functions/**/*.js', 'vite.config.js'],
+    files: ['functions/**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: {
-      globals: globals.node,
+      globals: globals.serviceworker,
     },
     rules: {
       'no-unused-vars': ['error', { argsIgnorePattern: '^_|^context$' }],
+    },
+  },
+  {
+    files: ['vite.config.js'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      globals: globals.node,
     },
   },
 ])
