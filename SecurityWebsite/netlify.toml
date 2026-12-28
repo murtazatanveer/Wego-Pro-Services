@@ -4,6 +4,18 @@
   functions = "netlify/functions"
 
 [[redirects]]
+  from = "https://wegoproltd.netlify.app/*"
+  to = "https://wegoproltd.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://wegoproltd.netlify.app/*"
+  to = "https://wegoproltd.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
