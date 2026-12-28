@@ -1,5 +1,5 @@
 import { useState } from "react";
-import social from "./assets/social.png";
+import social from "./assets/Social.png";
 import sustainability from "./assets/Sustainability.png";
 import forest from "./assets/Forest.png";
 import wage from "./assets/Wage.png";

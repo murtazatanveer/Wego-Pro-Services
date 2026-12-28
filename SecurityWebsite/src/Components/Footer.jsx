@@ -84,7 +84,7 @@ function Footer() {
               <ul className="space-y-2 text-sm">
                 <li>
                   <Link
-                    to="/quality-policy-statement"
+                    to="/accreditation-and-membership"
                     className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
                   >
                     Quality Policy Statement
@@ -92,7 +92,7 @@ function Footer() {
                 </li>
                 <li>
                   <Link
-                    to="/health-safety-wellbeing-policy"
+                    to="/accreditation-and-membership"
                     className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
                   >
                     Health, Safety & Wellbeing Policy
@@ -108,7 +108,7 @@ function Footer() {
                 </li>
                 <li>
                   <Link
-                    to="/carbon-reduction-plan"
+                    to="/social-values"
                     className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
                   >
                     Carbon Reduction Plan (CRP)
@@ -116,7 +116,7 @@ function Footer() {
                 </li>
                 <li>
                   <Link
-                    to="/corporate-social-responsibility"
+                    to="/social-values"
                     className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
                   >
                     Corporate Social Responsibility Policy
@@ -124,7 +124,7 @@ function Footer() {
                 </li>
                 <li>
                   <Link
-                    to="/slavery-policy"
+                    to="/social-values"
                     className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
                   >
                     Slavery Policy
@@ -132,7 +132,7 @@ function Footer() {
                 </li>
                 <li>
                   <Link
-                    to="/privacy-policy"
+                    to="/accreditation-and-membership"
                     className="hover:text-blue-400 transition-colors duration-300 hover:translate-x-1 inline-block"
                   >
                     Privacy Policy
@@ -178,7 +178,7 @@ function Footer() {
                 </li>
                 <li className="group">
                   <a
-                    href="mailto:sales@wegoproservices.co.uk"
+                    href="mailto:info@wegoproltd.co.uk"
                     className="hover:text-blue-400 transition-colors duration-300 flex items-center gap-2"
                   >
                     <svg
@@ -194,28 +194,7 @@ function Footer() {
                         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                       />
                     </svg>
-                    sales@wegoproservices.co.uk
-                  </a>
-                </li>
-                <li className="group">
-                  <a
-                    href="mailto:info@wegoproservices.co.uk"
-                    className="hover:text-blue-400 transition-colors duration-300 flex items-center gap-2"
-                  >
-                    <svg
-                      className="w-4 h-4 text-blue-400 group-hover:text-blue-300 transition-colors duration-300"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                      />
-                    </svg>
-                    info@wegoproservices.co.uk
+                    info@wegoproltd.co.uk
                   </a>
                 </li>
               </ul>

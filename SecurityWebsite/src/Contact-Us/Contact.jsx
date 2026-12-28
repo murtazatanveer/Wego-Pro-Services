@@ -15,10 +15,7 @@ function Contact() {
     {
       icon: "✉️",
       title: "Email",
-      details: [
-        "info@wegoprosecurityservices.co.uk",
-        "sales@wegoprosecurityservices.co.uk",
-      ],
+      details: ["info@wegoproltd.co.uk"],
     },
     {
       icon: "📍",

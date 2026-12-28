@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAppContext } from "../Context/AppContext";
 import SkeletonLoader from "./SkeletonLoader";
 
@@ -30,13 +30,16 @@ function Services() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Construction Security */}
-            <div className="group relative overflow-hidden rounded-2xl shadow-lg reveal animation-delay-100">
+            <Link
+              to="/services/construction-security"
+              className="block group relative overflow-hidden rounded-2xl shadow-lg reveal animation-delay-100"
+            >
               {!constructionLoaded && (
                 <SkeletonLoader className="w-full h-80 rounded-2xl" />
               )}
               <img
                 src={construction}
-                alt="Construction"
+                alt="Construction Security"
                 className={`w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-500 ${
                   constructionLoaded ? "block" : "hidden"
                 }`}
@@ -51,16 +54,19 @@ function Services() {
                   24/7 Site Protection
                 </p>
               </div>
-            </div>
+            </Link>
 
             {/* Event Security */}
-            <div className="group relative overflow-hidden rounded-2xl shadow-lg reveal animation-delay-200">
+            <Link
+              to="/services/event-security"
+              className="block group relative overflow-hidden rounded-2xl shadow-lg reveal animation-delay-200"
+            >
               {!eventLoaded && (
                 <SkeletonLoader className="w-full h-80 rounded-2xl" />
               )}
               <img
                 src={event}
-                alt="Event"
+                alt="Event Security"
                 className={`w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-500 ${
                   eventLoaded ? "block" : "hidden"
                 }`}
@@ -75,16 +81,19 @@ function Services() {
                   Crowd Management
                 </p>
               </div>
-            </div>
+            </Link>
 
             {/* CCTV Solar Tower */}
-            <div className="group relative overflow-hidden rounded-2xl shadow-lg reveal animation-delay-300">
+            <Link
+              to="/services/cctv-solar-tower"
+              className="block group relative overflow-hidden rounded-2xl shadow-lg reveal animation-delay-300"
+            >
               {!cctvLoaded && (
                 <SkeletonLoader className="w-full h-80 rounded-2xl" />
               )}
               <img
                 src={cctv}
-                alt="CCTV"
+                alt="CCTV Solar Tower"
                 className={`w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-500 ${
                   cctvLoaded ? "block" : "hidden"
                 }`}
@@ -99,7 +108,7 @@ function Services() {
                   Advanced Surveillance
                 </p>
               </div>
-            </div>
+            </Link>
           </div>
 
           {/* View All Services Button */}

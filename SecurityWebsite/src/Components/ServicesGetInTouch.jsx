@@ -6,6 +6,7 @@ function ServicesGetInTouch({
   pageImgLoaded,
   setPageImgLoaded,
   pageDes,
+  imageAlt = "Wego Pro Security Services",
 }) {
   // Mobile accordion state
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +32,7 @@ function ServicesGetInTouch({
                 )}
                 <img
                   src={pageImg}
-                  alt="CCTV Footage"
+                  alt={imageAlt}
                   className={`w-full h-auto object-cover transition-opacity duration-500 ${
                     pageImgLoaded ? "opacity-100" : "opacity-0"
                   }`}

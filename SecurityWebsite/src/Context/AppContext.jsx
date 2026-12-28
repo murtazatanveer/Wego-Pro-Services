@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useState, useEffect, useContext } from "react";
 import homePageImg from "./assets/HomePage.png";
 import logo from "./assets/Logo.png";
@@ -60,55 +61,40 @@ export const AppProvider = ({ children }) => {
     setState((prev) => ({ ...prev, scrolled: value }));
   };
 
-  // Scroll animation observer
+  // Track scrolled state without triggering re-renders on every pixel
   useEffect(() => {
     const handleScroll = () => {
-      setState((prev) => ({ ...prev, scrolled: window.scrollY > 50 }));
-
-      // Reveal animations on scroll
-      const reveals = document.querySelectorAll(".reveal");
-      reveals.forEach((element) => {
-        const windowHeight = window.innerHeight;
-        const revealTop = element.getBoundingClientRect().top;
-        const revealPoint = 150;
-
-        if (revealTop < windowHeight - revealPoint) {
-          element.classList.add("active");
-        }
-      });
+      const nextScrolled = window.scrollY > 50;
+      setState((prev) =>
+        prev.scrolled === nextScrolled
+          ? prev
+          : { ...prev, scrolled: nextScrolled },
+      );
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Initial check
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Preload images and track loading state
+  // Preload images and track loading state (including fallback on error)
   useEffect(() => {
-    const heroImg = new Image();
-    heroImg.src = homePageImg;
-    heroImg.onload = () => setImageLoaded("heroImageLoaded");
+    const assetsToPreload = [
+      [homePageImg, "heroImageLoaded"],
+      [logo, "logoImageLoaded"],
+      [construction, "constructionLoaded"],
+      [event, "eventLoaded"],
+      [cctv, "cctvLoaded"],
+      [guard, "guardLoaded"],
+    ];
 
-    const logoImg = new Image();
-    logoImg.src = logo;
-    logoImg.onload = () => setImageLoaded("logoImageLoaded");
-
-    const constructionImg = new Image();
-    constructionImg.src = construction;
-    constructionImg.onload = () => setImageLoaded("constructionLoaded");
-
-    const eventImg = new Image();
-    eventImg.src = event;
-    eventImg.onload = () => setImageLoaded("eventLoaded");
-
-    const cctvImg = new Image();
-    cctvImg.src = cctv;
-    cctvImg.onload = () => setImageLoaded("cctvLoaded");
-
-    const guardImg = new Image();
-    guardImg.src = guard;
-    guardImg.onload = () => setImageLoaded("guardLoaded");
+    assetsToPreload.forEach(([src, key]) => {
+      const img = new Image();
+      img.onload = () => setImageLoaded(key);
+      img.onerror = () => setImageLoaded(key);
+      img.src = src;
+    });
   }, []);
 
   // Context value - ALL STATES in one object

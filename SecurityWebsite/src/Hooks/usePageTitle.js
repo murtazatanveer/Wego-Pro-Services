@@ -24,11 +24,6 @@ const usePageTitle = () => {
         return "Accreditations & Memberships";
       if (path === "/services") return "All Services";
 
-      // Admin pages
-      if (path === "/admin") return "Admin Login";
-      if (path === "/admin/dashboard") return "Admin Dashboard";
-      if (path === "/admin/change-credentials") return "Change Credentials";
-
       // Service pages
       if (path === "/services/construction-security")
         return "Construction Security";

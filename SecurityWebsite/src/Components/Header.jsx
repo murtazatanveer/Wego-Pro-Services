@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAppContext } from "../Context/AppContext";
 import { Link, useLocation } from "react-router-dom";
+import { ServicesList } from "./ServicesList";
 
 function Header() {
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
@@ -8,6 +9,32 @@ function Header() {
   const { isMenuOpen, setMenuOpen, logo, logoImageLoaded, setImageLoaded } =
     useAppContext();
   const location = useLocation();
+  const navRef = useRef(null);
+
+  // Close dropdowns on outside click or Escape
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setIsAboutDropdownOpen(false);
+        setIsServicesDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsAboutDropdownOpen(false);
+        setIsServicesDropdownOpen(false);
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [setMenuOpen]);
 
   const getPath = (itemName) => {
     switch (itemName) {
@@ -26,6 +53,9 @@ function Header() {
 
   // Function to check if a link is active
   const isActive = (path) => {
+    if (path === "/" || path === "/home") {
+      return location.pathname === "/" || location.pathname === "/home";
+    }
     return location.pathname === path;
   };
 
@@ -40,18 +70,8 @@ function Header() {
   // Function to check if Services dropdown is active
   const isServicesActive = () => {
     return (
-      location.pathname === "/services/construction-security" ||
-      location.pathname === "/services/cleaning-services" ||
-      location.pathname === "/services/event-security" ||
-      location.pathname === "/services/gate-house-security" ||
-      location.pathname === "/services/reception-and-concierge" ||
-      location.pathname === "/services/eviction-and-bailiffs" ||
-      location.pathname === "/services/waking-watch-fire-marshals" ||
-      location.pathname === "/services/meter-reading" ||
-      location.pathname === "/services/theatres-halls-security" ||
-      location.pathname === "/services/cctv-solar-tower" ||
-      location.pathname === "/services/healthcare-security" ||
-      location.pathname === "/services/school-college-security"
+      location.pathname === "/services" ||
+      ServicesList.some((service) => service.path === location.pathname)
     );
   };
 
@@ -60,9 +80,11 @@ function Header() {
     setMenuOpen(!isMenuOpen);
   };
 
-  // Function to close menu
+  // Function to close menu and dropdowns
   const closeMenu = () => {
     setMenuOpen(false);
+    setIsAboutDropdownOpen(false);
+    setIsServicesDropdownOpen(false);
   };
 
   // Function to toggle About Us dropdown on click
@@ -86,34 +108,6 @@ function Header() {
   const closeServicesDropdown = () => {
     setIsServicesDropdownOpen(false);
   };
-
-  // Services list items with their paths
-  const servicesList = [
-    { name: "Construction Security", path: "/services/construction-security" },
-    { name: "Cleaning Services", path: "/services/cleaning-services" },
-    { name: "Event Security", path: "/services/event-security" },
-    { name: "Gate House Security", path: "/services/gate-house-security" },
-    {
-      name: "Reception and Concierge",
-      path: "/services/reception-and-concierge",
-    },
-    { name: "Eviction and Bailiffs", path: "/services/eviction-and-bailiffs" },
-    {
-      name: "Waking Watch/Fire Marshals",
-      path: "/services/waking-watch-fire-marshals",
-    },
-    { name: "Meter Reading for Properties", path: "/services/meter-reading" },
-    {
-      name: "Theatres and Halls Security",
-      path: "/services/theatres-halls-security",
-    },
-    { name: "CCTV Solar Tower", path: "/services/cctv-solar-tower" },
-    { name: "Healthcare Security", path: "/services/healthcare-security" },
-    {
-      name: "School and College Security",
-      path: "/services/school-college-security",
-    },
-  ];
 
   return (
     <>
@@ -240,7 +234,7 @@ function Header() {
             <div className="flex items-center gap-4">
               {/* Email Card */}
               <a
-                href="mailto:info@wegoprosecurityservices.co.uk"
+                href="mailto:info@wegoproltd.co.uk"
                 className=" cursor-pointer group relative overflow-hidden bg-white/10 backdrop-blur-md rounded-2xl px-5 py-2.5 border border-white/20 hover:border-blue-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
               >
                 <div className="flex items-center gap-3">
@@ -264,7 +258,7 @@ function Header() {
                       Email Us
                     </span>
                     <span className="text-white text-sm font-medium hover:text-blue-300 transition-colors">
-                      info@wegoproservices.co.uk
+                      info@wegoproltd.co.uk
                     </span>
                   </div>
                 </div>
@@ -314,7 +308,10 @@ function Header() {
           >
             <div className="flex flex-col md:flex-row items-center justify-between mt-4 md:mt-6 pt-4 border-t border-white/10">
               {/* Navigation Links */}
-              <nav className="flex flex-col md:flex-row items-center gap-2 md:gap-1 w-full md:w-auto">
+              <nav
+                ref={navRef}
+                className="flex flex-col md:flex-row items-center gap-2 md:gap-1 w-full md:w-auto"
+              >
                 <Link
                   to="/home"
                   className={`relative group px-4 py-2 font-medium transition-all duration-300 rounded-lg w-full md:w-auto text-center cursor-pointer ${
@@ -473,10 +470,27 @@ function Header() {
                   {isServicesDropdownOpen && (
                     <div className="md:absolute top-full left-0 mt-2 w-full md:w-[500px] lg:w-[600px] bg-gray-900/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/10 overflow-hidden z-50">
                       <div className="p-4">
+                        <div className="mb-2 pb-2 border-b border-white/10">
+                          <Link
+                            to="/services"
+                            className={`flex items-center justify-between px-3 py-2 transition-all duration-200 rounded-lg cursor-pointer text-sm font-semibold ${
+                              isActive("/services")
+                                ? "text-white bg-blue-600/30"
+                                : "text-blue-300 hover:text-white hover:bg-white/10"
+                            }`}
+                            onClick={() => {
+                              closeMenu();
+                              closeServicesDropdown();
+                            }}
+                          >
+                            <span>View All Services</span>
+                            <span aria-hidden="true">→</span>
+                          </Link>
+                        </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                          {servicesList.map((service, index) => (
+                          {ServicesList.map((service) => (
                             <Link
-                              key={index}
+                              key={service.id}
                               to={service.path}
                               className={`flex items-center gap-3 px-3 py-2 transition-all duration-200 rounded-lg group cursor-pointer ${
                                 isActive(service.path)

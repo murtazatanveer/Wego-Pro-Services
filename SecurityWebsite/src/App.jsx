@@ -2,10 +2,8 @@ import "./App.css";
 import { AppProvider } from "./Context/AppContext";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./Layout";
-import Header from "./Components/Header";
-import GuardBanner from "./Components/GuardBanner";
-import Footer from "./Components/Footer";
 import ScrollToTop from "./ScrollToTop";
+import NotFound from "./Components/NotFound";
 
 // Import all page components
 import Home from "./Home/Home";
@@ -29,9 +27,6 @@ import TheatresAndHall from "./Services/TheatresAndHallsPage/TheatresAndHalls";
 import FireMarshals from "./Services/FireMarshalsPage/FireMarshals";
 import SchoolAndCollege from "./Services/SchoolCollegePage/SchoolAndCollege";
 import EvictionsAndBailiffs from "./Services/EvictionsAndBailiffs/EvictionsAndBailiffs";
-import Login from "./AdminInterface/Login";
-import ChangeCredentials from "./AdminInterface/ChangeCredientials";
-import Dashboard from "./AdminInterface/Dashboard";
 
 // Define route configuration
 const mainRoutes = [
@@ -87,25 +82,8 @@ function App() {
             ))}
           </Route>
 
-          <Route path="/admin" element={<Login />} />
-          <Route
-            path="/admin/change-credentials"
-            element={<ChangeCredentials />}
-          />
-          <Route path="/admin/dashboard" element={<Dashboard />} />
-
           {/* 404 Fallback Route */}
-          <Route
-            path="*"
-            element={
-              <>
-                <Header />
-                <Home />
-                <GuardBanner />
-                <Footer />
-              </>
-            }
-          />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </AppProvider>

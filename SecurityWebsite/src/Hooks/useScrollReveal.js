@@ -1,42 +1,48 @@
-// src/hooks/useScrollReveal.js
+// src/Hooks/useScrollReveal.js
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 const useScrollReveal = () => {
-  useEffect(() => {
-    // Get all elements with "reveal" class
-    const reveals = document.querySelectorAll(".reveal");
+  const { pathname } = useLocation();
 
-    // Create Intersection Observer
+  useEffect(() => {
+    const reveals = document.querySelectorAll(".reveal");
+    if (reveals.length === 0) return undefined;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      reveals.forEach((el) => el.classList.add("active"));
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          // If element is visible on screen
           if (entry.isIntersecting) {
-            // Add "active" class to trigger animation
             entry.target.classList.add("active");
-            // Stop watching this element (optimization)
             observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.1, // Trigger when 10% of element is visible
-        rootMargin: "0px 0px -50px 0px", // Small offset (optional)
+        threshold: 0.08,
+        rootMargin: "0px 0px -40px 0px",
       },
     );
 
-    // Start watching all reveal elements
     reveals.forEach((reveal) => {
-      observer.observe(reveal);
+      if (!reveal.classList.contains("active")) {
+        observer.observe(reveal);
+      }
     });
 
-    // Cleanup when component unmounts
     return () => {
-      reveals.forEach((reveal) => {
-        observer.unobserve(reveal);
-      });
+      observer.disconnect();
     };
-  }, []);
+  }, [pathname]);
 };
 
 export default useScrollReveal;

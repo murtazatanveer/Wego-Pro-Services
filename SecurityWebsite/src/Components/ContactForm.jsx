@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { firestore } from "../AdminInterface/firebase-config";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { useState, useRef, useEffect } from "react";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -13,6 +11,13 @@ const ContactForm = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   // Handle form input changes
   const handleChange = (e) => {
@@ -25,22 +30,13 @@ const ContactForm = () => {
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (timerRef.current) clearTimeout(timerRef.current);
     setLoading(true);
     setError("");
+    setSubmitted(false);
 
     try {
-      // 1. Save to Firestore "Requests" collection
-      const docRef = await addDoc(collection(firestore, "Requests"), {
-        name: formData.name,
-        phone: formData.phone,
-        email: formData.email,
-        date: formData.date || new Date().toISOString().split("T")[0],
-        message: formData.message,
-        createdAt: serverTimestamp(),
-        createdAtDate: new Date().toISOString().split("T")[0],
-      });
-
-      // 2. Send email via Netlify Function
+      // 1. Send email via Netlify Function and verify HTTP status
       const emailResponse = await fetch("/.netlify/functions/contact", {
         method: "POST",
         headers: {
@@ -55,17 +51,29 @@ const ContactForm = () => {
         }),
       });
 
-      // 3. Show success message
+      if (!emailResponse.ok) {
+        let errorMessage =
+          "Could not send your enquiry right now. Please try again or call +44 7424 370084 if urgent.";
+        try {
+          const payload = await emailResponse.json();
+          if (payload?.message) errorMessage = payload.message;
+        } catch {
+          // Ignore non-JSON error body
+        }
+        throw new Error(errorMessage);
+      }
+
+      // 2. Show success message
       setSubmitted(true);
 
-      // 4. Clear form
+      // 3. Clear form
       setFormData({ name: "", phone: "", email: "", date: "", message: "" });
 
-      // 5. Hide success message after 4.5 seconds
-      setTimeout(() => setSubmitted(false), 4000);
+      // 4. Hide success message after 4 seconds
+      timerRef.current = setTimeout(() => setSubmitted(false), 4000);
     } catch (err) {
-      setError("Failed to submit. Please try again.");
-      setTimeout(() => setError(""), 4500);
+      setError(err?.message || "Failed to submit. Please try again.");
+      timerRef.current = setTimeout(() => setError(""), 4500);
     } finally {
       setLoading(false);
     }

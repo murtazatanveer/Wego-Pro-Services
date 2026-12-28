@@ -197,7 +197,7 @@ function AboutPage() {
                       className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
                         logoLoaded ? "opacity-100" : "opacity-0"
                       }`}
-                      style={{ filter: "none", brightness: "1", contrast: "1" }}
+                      style={{ filter: "none" }}
                       onLoad={() => setLogoLoaded(true)}
                     />
                   </>
@@ -214,7 +214,7 @@ function AboutPage() {
                       className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
                         visionLoaded ? "opacity-100" : "opacity-0"
                       }`}
-                      style={{ filter: "none", brightness: "1", contrast: "1" }}
+                      style={{ filter: "none" }}
                       onLoad={() => setVisionLoaded(true)}
                     />
                   </>
@@ -231,7 +231,7 @@ function AboutPage() {
                       className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
                         clientsLoaded ? "opacity-100" : "opacity-0"
                       }`}
-                      style={{ filter: "none", brightness: "1", contrast: "1" }}
+                      style={{ filter: "none" }}
                       onLoad={() => setClientsLoaded(true)}
                     />
                   </>
