@@ -24,7 +24,7 @@ function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Column 1: Logo & About */}
             <div className="space-y-4">
-              <Link to="/home" className="flex items-center gap-3">
+              <Link to="/" className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg transform transition-transform hover:scale-105 ring-2 ring-blue-400/50 overflow-hidden">
                   <img
                     src={companyLogo}

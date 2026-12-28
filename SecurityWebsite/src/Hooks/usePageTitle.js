@@ -1,58 +1,73 @@
-// src/hooks/usePageTitle.js
+// src/Hooks/usePageTitle.js
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+
+const SITE_ORIGIN = "https://wegoproltd.co.uk";
+
+const ROUTE_TITLES = {
+  "/": "Wego Pro Services",
+  "/about-us": "About Us",
+  "/contact-us": "Contact Us",
+  "/coverage": "Coverage Areas",
+  "/social-values": "Social Values",
+  "/accreditation-and-membership": "Accreditations & Memberships",
+  "/services": "All Services",
+  "/services/construction-security": "Construction Security",
+  "/services/cleaning-services": "Cleaning Services",
+  "/services/event-security": "Event Security",
+  "/services/reception-and-concierge": "Reception & Concierge",
+  "/services/gate-house-security": "Gate House Security",
+  "/services/healthcare-security": "Healthcare Security",
+  "/services/cctv-solar-tower": "CCTV Solar Tower",
+  "/services/meter-reading": "Meter Reading for Properties",
+  "/services/theatres-halls-security": "Theatres & Halls Security",
+  "/services/waking-watch-fire-marshals": "Waking Watch & Fire Marshals",
+  "/services/school-college-security": "School & College Security",
+  "/services/eviction-and-bailiffs": "Evictions & Bailiffs",
+};
+
+const normalizePath = (pathname) => {
+  const collapsed = pathname.replace(/\/{2,}/g, "/").toLowerCase();
+  const trimmed =
+    collapsed.length > 1 ? collapsed.replace(/\/+$/, "") : collapsed;
+  if (trimmed === "/home") return "/";
+  return trimmed;
+};
 
 const usePageTitle = () => {
   const location = useLocation();
 
   useEffect(() => {
-    // Define title mappings for each route
-    const getTitle = () => {
-      const path = location.pathname;
+    const normalizedPath = normalizePath(location.pathname);
+    const isKnownRoute = Object.prototype.hasOwnProperty.call(
+      ROUTE_TITLES,
+      normalizedPath,
+    );
 
-      // Home page
-      if (path === "/" || path === "/home") {
-        return "Wego Pro Services";
+    document.title = isKnownRoute
+      ? ROUTE_TITLES[normalizedPath]
+      : "Wego Pro Services";
+
+    // Remove any noindex meta left by 404 route when navigating to a valid route
+    const existingRobots = document.head.querySelector('meta[name="robots"]');
+    if (existingRobots && isKnownRoute) {
+      existingRobots.remove();
+    }
+
+    // Maintain a single absolute canonical <link> in <head> for known indexable routes
+    let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+    if (isKnownRoute) {
+      const canonicalHref = `${SITE_ORIGIN}${normalizedPath}`;
+      if (!canonicalLink) {
+        canonicalLink = document.createElement("link");
+        canonicalLink.setAttribute("rel", "canonical");
+        document.head.appendChild(canonicalLink);
       }
-
-      // Main pages
-      if (path === "/about-us") return "About Us";
-      if (path === "/contact-us") return "Contact Us";
-      if (path === "/coverage") return "Coverage Areas";
-      if (path === "/social-values") return "Social Values";
-      if (path === "/accreditation-and-membership")
-        return "Accreditations & Memberships";
-      if (path === "/services") return "All Services";
-
-      // Service pages
-      if (path === "/services/construction-security")
-        return "Construction Security";
-      if (path === "/services/cleaning-services") return "Cleaning Services";
-      if (path === "/services/event-security") return "Event Security";
-      if (path === "/services/reception-and-concierge")
-        return "Reception & Concierge";
-      if (path === "/services/gate-house-security")
-        return "Gate House Security";
-      if (path === "/services/healthcare-security")
-        return "Healthcare Security";
-      if (path === "/services/cctv-solar-tower") return "CCTV Solar Tower";
-      if (path === "/services/meter-reading")
-        return "Meter Reading for Properties";
-      if (path === "/services/theatres-halls-security")
-        return "Theatres & Halls Security";
-      if (path === "/services/waking-watch-fire-marshals")
-        return "Waking Watch & Fire Marshals";
-      if (path === "/services/school-college-security")
-        return "School & College Security";
-      if (path === "/services/eviction-and-bailiffs")
-        return "Evictions & Bailiffs";
-
-      // Default fallback
-      return "Wego Pro Services";
-    };
-
-    document.title = getTitle();
-  }, [location]);
+      canonicalLink.setAttribute("href", canonicalHref);
+    } else if (canonicalLink) {
+      canonicalLink.remove();
+    }
+  }, [location.pathname]);
 };
 
 export default usePageTitle;

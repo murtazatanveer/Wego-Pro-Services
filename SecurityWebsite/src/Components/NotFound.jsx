@@ -4,6 +4,29 @@ import { Link } from "react-router-dom";
 function NotFound() {
   useEffect(() => {
     document.title = "Page Not Found | Wego Pro Security Services";
+
+    // Do not emit a canonical URL on 404 responses and mark noindex
+    const existingCanonical = document.head.querySelector(
+      'link[rel="canonical"]',
+    );
+    if (existingCanonical) {
+      existingCanonical.remove();
+    }
+
+    let robotsMeta = document.head.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement("meta");
+      robotsMeta.setAttribute("name", "robots");
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute("content", "noindex");
+
+    return () => {
+      const meta = document.head.querySelector('meta[name="robots"]');
+      if (meta && meta.getAttribute("content") === "noindex") {
+        meta.remove();
+      }
+    };
   }, []);
 
   return (

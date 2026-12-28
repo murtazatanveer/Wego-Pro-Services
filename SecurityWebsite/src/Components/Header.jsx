@@ -117,7 +117,7 @@ function Header() {
           <div className="flex flex-row justify-between items-center gap-2 md:hidden">
             {/* Logo - Now on the LEFT side */}
             <Link
-              to="/home"
+              to="/"
               className="flex items-center gap-3"
               onClick={closeMenu}
             >
@@ -204,7 +204,7 @@ function Header() {
           <div className="hidden md:flex flex-row items-center justify-between gap-4">
             {/* Logo with Image from Context */}
             <Link
-              to="/home"
+              to="/"
               className="flex items-center gap-3"
               onClick={closeMenu}
             >
@@ -313,7 +313,7 @@ function Header() {
                 className="flex flex-col md:flex-row items-center gap-2 md:gap-1 w-full md:w-auto"
               >
                 <Link
-                  to="/home"
+                  to="/"
                   className={`relative group px-4 py-2 font-medium transition-all duration-300 rounded-lg w-full md:w-auto text-center cursor-pointer ${
                     isActive("/home")
                       ? "text-white bg-white/10"
