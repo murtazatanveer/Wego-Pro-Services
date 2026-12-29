@@ -107,7 +107,7 @@ function HealthCare() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={health}
@@ -175,7 +175,7 @@ function HealthCare() {
         heading={"Ready to Secure Your Healthcare Facility?"}
         subHeading={"Contact us today for tailored healthcare security plan."}
       />
-    </main>
+    </div>
   );
 }
 

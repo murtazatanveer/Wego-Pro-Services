@@ -99,7 +99,7 @@ function FireMarshals() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={fire}
@@ -189,7 +189,7 @@ function FireMarshals() {
           "Contact us for professional Waking Watch and Fire Marshal support."
         }
       />
-    </main>
+    </div>
   );
 }
 

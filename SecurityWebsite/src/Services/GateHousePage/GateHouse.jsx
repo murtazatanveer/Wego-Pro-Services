@@ -93,7 +93,7 @@ function GateHouse() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={gate1}
@@ -150,7 +150,7 @@ function GateHouse() {
         heading={"Secure Access. Complete Control."}
         subHeading={"Discover our professional Gate House security services."}
       />
-    </main>
+    </div>
   );
 }
 

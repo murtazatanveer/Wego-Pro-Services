@@ -84,7 +84,7 @@ function Membership() {
   };
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       {/* Hero Section with Reduced Transparency */}
       <div className="relative h-80 md:h-96 lg:h-[500px] overflow-hidden">
         {/* Skeleton Loader */}
@@ -281,7 +281,7 @@ function Membership() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

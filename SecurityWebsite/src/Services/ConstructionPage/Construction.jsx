@@ -85,7 +85,7 @@ function Construction() {
               security solutions to protect your assets equipment and personnel
               throughout the entire project lifecycle.`;
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={cons}
@@ -237,7 +237,7 @@ function Construction() {
         heading={"Keeping Your Site Protected 24/7 ?"}
         subHeading={"Let's build a security plan for your site."}
       />
-    </main>
+    </div>
   );
 }
 

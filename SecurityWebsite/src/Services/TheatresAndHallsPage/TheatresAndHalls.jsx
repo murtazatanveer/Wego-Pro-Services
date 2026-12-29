@@ -96,7 +96,7 @@ function TheatresAndHall() {
                   control in critical situations.`,
   ];
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={theatre}
@@ -169,7 +169,7 @@ function TheatresAndHall() {
           "Protect your audience, staff, and facilities with confidence"
         }
       />
-    </main>
+    </div>
   );
 }
 

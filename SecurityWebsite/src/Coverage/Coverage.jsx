@@ -1,10 +1,9 @@
 import { useState } from "react";
 import coverage from "./assets/Coverage.png";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Coverage() {
   const [coverageLoaded, setCoverageLoaded] = useState(false);
-  const navigate = useNavigate();
 
   // Cities data organized by region
   const citiesByRegion = {
@@ -88,7 +87,7 @@ function Coverage() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       {/* Hero Section with Parallax Effect - Enhanced */}
       <div className="relative h-64 md:h-96 lg:h-[550px] overflow-hidden">
         {/* Skeleton Loader */}
@@ -242,12 +241,10 @@ function Coverage() {
           {/* Cities Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {allCities.map((city, index) => (
-              <div
+              <Link
                 key={city}
-                onClick={() => {
-                  navigate("/services");
-                }}
-                className={` cursor-pointer group relative bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 overflow-hidden reveal`}
+                to="/services"
+                className="block cursor-pointer group relative bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 overflow-hidden reveal"
                 style={{ transitionDelay: `${(index % 10) * 50}ms` }}
               >
                 <div className="p-4 text-center">
@@ -312,12 +309,12 @@ function Coverage() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

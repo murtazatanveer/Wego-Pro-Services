@@ -43,7 +43,7 @@ function AllServices() {
   };
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={
           "We provide professional security services tailored to meet the needs of clients across various sectors."
@@ -148,7 +148,7 @@ function AllServices() {
           "Let us design a security plan tailored to your organization."
         }
       />
-    </main>
+    </div>
   );
 }
 

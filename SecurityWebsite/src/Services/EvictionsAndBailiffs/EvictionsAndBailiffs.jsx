@@ -92,7 +92,7 @@ function EvictionsAndBailiffs() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={eviction}
@@ -155,7 +155,7 @@ function EvictionsAndBailiffs() {
           "Ensuring every operation is carried out safely, legally, and professionally."
         }
       />
-    </main>
+    </div>
   );
 }
 

@@ -99,7 +99,7 @@ function SchoolAndCollege() {
                   without concerns for safety and security.`,
   ];
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={school}
@@ -172,7 +172,7 @@ function SchoolAndCollege() {
           "Reliable security services designed for educational institutions."
         }
       />
-    </main>
+    </div>
   );
 }
 

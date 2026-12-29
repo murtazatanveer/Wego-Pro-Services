@@ -95,7 +95,7 @@ function Reception() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={recep1}
@@ -152,7 +152,7 @@ function Reception() {
         heading={"Enhance Your Guest Experience ?"}
         subHeading={"Let's create a welcoming experience for your visitors."}
       />
-    </main>
+    </div>
   );
 }
 

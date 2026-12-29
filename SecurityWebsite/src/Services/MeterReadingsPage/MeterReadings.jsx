@@ -97,7 +97,7 @@ function MeterReadings() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={meter}
@@ -170,7 +170,7 @@ function MeterReadings() {
         heading={"Simplify Your Property Meter Management"}
         subHeading={"Need accurate and timely meter readings?"}
       />
-    </main>
+    </div>
   );
 }
 

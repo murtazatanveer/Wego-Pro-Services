@@ -86,7 +86,7 @@ function EventSecurity() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={event}
@@ -194,7 +194,7 @@ function EventSecurity() {
           "Let us help you create a safe and secure environment for your guests"
         }
       />
-    </main>
+    </div>
   );
 }
 

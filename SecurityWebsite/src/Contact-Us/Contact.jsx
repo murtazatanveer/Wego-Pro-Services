@@ -25,7 +25,7 @@ function Contact() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       {/* Hero Section - Full Image Display */}
       <div className="relative h-auto md:h-[500px] lg:h-[600px] w-full overflow-hidden">
         {/* Skeleton Loader */}
@@ -246,7 +246,7 @@ function Contact() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

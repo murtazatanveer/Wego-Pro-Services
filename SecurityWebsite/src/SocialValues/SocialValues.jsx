@@ -52,7 +52,7 @@ function SocialValues() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       {/* Hero Section */}
       <div className="relative h-80 md:h-96 lg:h-[450px] overflow-hidden">
         {/* Skeleton Loader */}
@@ -304,7 +304,7 @@ function SocialValues() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

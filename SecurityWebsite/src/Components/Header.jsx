@@ -133,13 +133,13 @@ function Header() {
                 onLoad={() => setImageLoaded("logoImageLoaded")}
               />
               <div>
-                <h1 className="text-white font-bold text-lg leading-tight">
+                <span className="block text-white font-bold text-lg leading-tight">
                   Wego Pro
                   <br />
                   <span className="text-xs font-normal text-blue-300 tracking-wider">
                     LTD
                   </span>
-                </h1>
+                </span>
               </div>
             </Link>
 
@@ -220,13 +220,13 @@ function Header() {
                 onLoad={() => setImageLoaded("logoImageLoaded")}
               />
               <div>
-                <h1 className="text-white font-bold text-lg leading-tight">
+                <span className="block text-white font-bold text-lg leading-tight">
                   Wego Pro
                   <br />
                   <span className="text-xs font-normal text-blue-300 tracking-wider">
                     LTD
                   </span>
-                </h1>
+                </span>
               </div>
             </Link>
 

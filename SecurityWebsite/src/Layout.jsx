@@ -10,13 +10,13 @@ function Layout() {
   useScrollReveal();
 
   return (
-    <div className="bg-gray-50">
-      <main className="overflow-hidden">
-        <Header />
+    <div className="bg-gray-50 overflow-hidden">
+      <Header />
+      <main>
         <Outlet />
-        <GuardBanner />
-        <Footer />
       </main>
+      <GuardBanner />
+      <Footer />
     </div>
   );
 }

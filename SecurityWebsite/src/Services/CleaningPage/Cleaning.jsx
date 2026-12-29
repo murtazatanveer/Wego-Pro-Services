@@ -136,7 +136,7 @@ function Cleaning() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={cleaning}
@@ -300,7 +300,7 @@ function Cleaning() {
         heading={"Your Clean Space Starts Here"}
         subHeading={"Schedule your personalized cleaning plan today."}
       />
-    </main>
+    </div>
   );
 }
 

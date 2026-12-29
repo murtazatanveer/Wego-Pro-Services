@@ -102,7 +102,7 @@ function CctvSolarTower() {
   ];
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       <ServicesPageBanner
         pageDes={pageDes}
         pageLogo={cctv}
@@ -159,7 +159,7 @@ function CctvSolarTower() {
         heading={"24/7 Solar-Powered CCTV Protection for Any Location"}
         subHeading={"Let us design your security system"}
       />
-    </main>
+    </div>
   );
 }
 

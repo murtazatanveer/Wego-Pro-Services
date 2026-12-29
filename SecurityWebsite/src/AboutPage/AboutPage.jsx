@@ -47,7 +47,7 @@ function AboutPage() {
   };
 
   return (
-    <main className="bg-gray-50">
+    <div className="bg-gray-50">
       {/* Hero Section */}
       <div className="relative h-80 md:h-96 lg:h-[450px] overflow-hidden">
         {/* Skeleton Loader */}
@@ -101,8 +101,17 @@ function AboutPage() {
       {/* Tab Navigation */}
       <section className="py-8 px-4 md:px-8 bg-white border-b border-gray-200">
         <div className="container mx-auto max-w-4xl">
-          <div className="flex flex-wrap justify-center gap-4 reveal">
+          <div
+            role="tablist"
+            aria-label="About Wego Pro LTD"
+            className="flex flex-wrap justify-center gap-4 reveal"
+          >
             <button
+              type="button"
+              id="tab-mission"
+              role="tab"
+              aria-selected={activeTab === "mission"}
+              aria-controls="panel-mission"
               onClick={() => setActiveTab("mission")}
               className={`px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 ${
                 activeTab === "mission"
@@ -113,6 +122,11 @@ function AboutPage() {
               Our Mission
             </button>
             <button
+              type="button"
+              id="tab-vision"
+              role="tab"
+              aria-selected={activeTab === "vision"}
+              aria-controls="panel-vision"
               onClick={() => setActiveTab("vision")}
               className={`px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 ${
                 activeTab === "vision"
@@ -123,6 +137,11 @@ function AboutPage() {
               Vision & Values
             </button>
             <button
+              type="button"
+              id="tab-clients"
+              role="tab"
+              aria-selected={activeTab === "clients"}
+              aria-controls="panel-clients"
               onClick={() => setActiveTab("clients")}
               className={`px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 ${
                 activeTab === "clients"
@@ -138,105 +157,116 @@ function AboutPage() {
 
       {/* Tab Content Section */}
       <section className="py-16 px-4 md:px-8 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-12 items-start">
-            {/* Text Content */}
-            <div className="reveal">
-              {activeTab === "mission" && (
-                <>
-                  <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                    {tabContent.mission.title}
-                  </h2>
-                  <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
-                  <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
-                    {tabContent.mission.description}
-                  </p>
-                </>
-              )}
-
-              {activeTab === "vision" && (
-                <>
-                  {tabContent.vision.subSections.map((section, idx) => (
-                    <div key={idx} className={idx === 0 ? "mb-8" : ""}>
-                      <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                        {section.heading}
-                      </h2>
-                      <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
-                      <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
-                        {section.content}
-                      </p>
-                    </div>
-                  ))}
-                </>
-              )}
-
-              {activeTab === "clients" && (
-                <>
-                  <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                    {tabContent.clients.title}
-                  </h2>
-                  <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
-                  <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
-                    {tabContent.clients.description}
-                  </p>
-                </>
-              )}
+        <div className="container mx-auto max-w-6xl reveal">
+          {/* Mission Panel */}
+          <div
+            id="panel-mission"
+            role="tabpanel"
+            aria-labelledby="tab-mission"
+            className={
+              activeTab === "mission"
+                ? "grid md:grid-cols-2 gap-12 items-start"
+                : "hidden"
+            }
+          >
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                {tabContent.mission.title}
+              </h2>
+              <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
+                {tabContent.mission.description}
+              </p>
             </div>
+            <div className="relative">
+              {!logoLoaded && (
+                <div className="w-full h-96 animate-pulse bg-gray-300 rounded-2xl"></div>
+              )}
+              <img
+                src={tabContent.mission.image}
+                alt={tabContent.mission.imageAlt}
+                className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
+                  logoLoaded ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ filter: "none" }}
+                onLoad={() => setLogoLoaded(true)}
+              />
+            </div>
+          </div>
 
-            {/* Image Content - No filters, original as is, NO SHADOW */}
-            <div className="reveal" style={{ transitionDelay: "200ms" }}>
-              <div className="relative">
-                {activeTab === "mission" && (
-                  <>
-                    {!logoLoaded && (
-                      <div className="w-full h-96 animate-pulse bg-gray-300 rounded-2xl"></div>
-                    )}
-                    <img
-                      src={tabContent.mission.image}
-                      alt={tabContent.mission.imageAlt}
-                      className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
-                        logoLoaded ? "opacity-100" : "opacity-0"
-                      }`}
-                      style={{ filter: "none" }}
-                      onLoad={() => setLogoLoaded(true)}
-                    />
-                  </>
-                )}
+          {/* Vision & Values Panel */}
+          <div
+            id="panel-vision"
+            role="tabpanel"
+            aria-labelledby="tab-vision"
+            className={
+              activeTab === "vision"
+                ? "grid md:grid-cols-2 gap-12 items-start"
+                : "hidden"
+            }
+          >
+            <div>
+              {tabContent.vision.subSections.map((section, idx) => (
+                <div key={idx} className={idx === 0 ? "mb-8" : ""}>
+                  <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    {section.heading}
+                  </h2>
+                  <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
+                  <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
+                    {section.content}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="relative">
+              {!visionLoaded && (
+                <div className="w-full h-96 animate-pulse bg-gray-300 rounded-2xl"></div>
+              )}
+              <img
+                src={tabContent.vision.image}
+                alt={tabContent.vision.imageAlt}
+                className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
+                  visionLoaded ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ filter: "none" }}
+                onLoad={() => setVisionLoaded(true)}
+              />
+            </div>
+          </div>
 
-                {activeTab === "vision" && (
-                  <>
-                    {!visionLoaded && (
-                      <div className="w-full h-96 animate-pulse bg-gray-300 rounded-2xl"></div>
-                    )}
-                    <img
-                      src={tabContent.vision.image}
-                      alt={tabContent.vision.imageAlt}
-                      className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
-                        visionLoaded ? "opacity-100" : "opacity-0"
-                      }`}
-                      style={{ filter: "none" }}
-                      onLoad={() => setVisionLoaded(true)}
-                    />
-                  </>
-                )}
-
-                {activeTab === "clients" && (
-                  <>
-                    {!clientsLoaded && (
-                      <div className="w-full h-96 animate-pulse bg-gray-300 rounded-2xl"></div>
-                    )}
-                    <img
-                      src={tabContent.clients.image}
-                      alt={tabContent.clients.imageAlt}
-                      className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
-                        clientsLoaded ? "opacity-100" : "opacity-0"
-                      }`}
-                      style={{ filter: "none" }}
-                      onLoad={() => setClientsLoaded(true)}
-                    />
-                  </>
-                )}
-              </div>
+          {/* Clients Panel */}
+          <div
+            id="panel-clients"
+            role="tabpanel"
+            aria-labelledby="tab-clients"
+            className={
+              activeTab === "clients"
+                ? "grid md:grid-cols-2 gap-12 items-start"
+                : "hidden"
+            }
+          >
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                {tabContent.clients.title}
+              </h2>
+              <div className="w-16 h-1 bg-blue-600 mb-6 rounded-full"></div>
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed text-justify">
+                {tabContent.clients.description}
+              </p>
+            </div>
+            <div className="relative">
+              {!clientsLoaded && (
+                <div className="w-full h-96 animate-pulse bg-gray-300 rounded-2xl"></div>
+              )}
+              <img
+                src={tabContent.clients.image}
+                alt={tabContent.clients.imageAlt}
+                className={`w-full h-auto rounded-2xl transition-opacity duration-500 ${
+                  clientsLoaded ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ filter: "none" }}
+                onLoad={() => setClientsLoaded(true)}
+              />
             </div>
           </div>
         </div>
@@ -248,7 +278,7 @@ function AboutPage() {
           "Join satisfied clients who trust us for their security needs"
         }
       />
-    </main>
+    </div>
   );
 }
 
