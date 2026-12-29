@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 function NotFound() {
   useEffect(() => {
-    document.title = "Page Not Found | Wego Pro Security Services";
+    document.title = "Page Not Found | Wego Pro LTD";
 
     // Do not emit a canonical URL on 404 responses and mark noindex
     const existingCanonical = document.head.querySelector(

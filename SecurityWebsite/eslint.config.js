@@ -22,7 +22,10 @@ export default defineConfig([
     files: ['functions/**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: {
-      globals: globals.serviceworker,
+      globals: {
+        ...globals.serviceworker,
+        HTMLRewriter: 'readonly',
+      },
     },
     rules: {
       'no-unused-vars': ['error', { argsIgnorePattern: '^_|^context$' }],
